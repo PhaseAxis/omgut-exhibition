@@ -32,3 +32,9 @@ header nav{flex-wrap:wrap;gap:16px}.depth-section{border-top:1px solid #dce5e4}.
 @media(max-width:1000px){.reporter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}header nav{gap:10px;font-size:.875rem}}@media(max-width:650px){.depth-grid,.pricing-grid,.reporter-grid{grid-template-columns:1fr}.wide-science{overflow:auto}.wide-science img{min-width:760px}.pricing-grid strong{font-size:1.75rem}.budget-table th,.budget-table td{padding:12px 8px}header nav{display:flex!important;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:10px 0}header nav a{white-space:nowrap}header{flex-wrap:wrap}section[id]{scroll-margin-top:160px}}
 
 .step-visual.patch-from-ppt{height:auto;padding:0}
+
+/* Use the unmodified white patch artwork from final.pdf, page 16. */
+.ppt-patch{aspect-ratio:1367 / 1150}
+.ppt-patch img{position:static!important;width:100%!important;height:auto!important;left:auto!important;top:auto!important;object-fit:contain!important}
+.step-visual.patch-from-ppt{aspect-ratio:1367 / 1150;height:auto;padding:0}
+.step-visual.patch-from-ppt img{position:static;max-width:100%;width:100%;height:auto;left:auto;top:auto;object-fit:contain}
