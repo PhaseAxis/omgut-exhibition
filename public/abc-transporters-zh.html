@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC 转运蛋白如何控制运输方向？ · PhaseAxis</title>
+<meta name="description" content="一台泵把药物排出去，另一台把糖运进来。它们都在胞质侧结合 ATP，为什么运输方向相反？">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/abc-transporters-zh.html">
+<meta property="og:title" content="ABC 转运蛋白如何控制运输方向？ · PhaseAxis">
+<meta property="og:description" content="一台泵把药物排出去，另一台把糖运进来。它们都在胞质侧结合 ATP，为什么运输方向相反？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu04/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/abc-transporters-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/abc-transporters.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/abc-transporters-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/abc-transporters.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="abc-transporters.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>ABC 转运蛋白如何控制运输方向？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">一台泵把药物排出去，另一台把糖运进来。它们都在胞质侧结合 ATP，为什么运输方向相反？</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 04 期 · 5:08</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu04/cover-16x9.zh-Hans.webp" aria-label="ABC 转运蛋白如何控制运输方向？" aria-describedby="film-info">
+<source src="media/shu04/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu04/en.vtt">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu04/zh-Hans.vtt" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu04/zh-en.vtt">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>膜脂中的药物</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>一条多肽的两个半部</button><button type="button" data-time="39"><time datetime="PT39S">0:39</time>朝内开放的中央腔</button><button type="button" data-time="58"><time datetime="PT58S">0:58</time>两种药物，一个口袋</button><button type="button" data-time="80"><time datetime="PT80S">1:20</time>ATP 和镁离子</button><button type="button" data-time="98"><time datetime="PT98S">1:38</time>两个结构域共建一个位点</button><button type="button" data-time="122"><time datetime="PT122S">2:02</time>内侧入口怎样关闭？</button><button type="button" data-time="143"><time datetime="PT143S">2:23</time>对照载药态和释放后状态</button><button type="button" data-time="161"><time datetime="PT161S">2:41</time>口袋怎样收拢？</button><button type="button" data-time="183"><time datetime="PT183S">3:03</time>水解与复位</button><button type="button" data-time="211"><time datetime="PT211S">3:31</time>交替开放</button><button type="button" data-time="231"><time datetime="PT231S">3:51</time>多药耐药</button><button type="button" data-time="250"><time datetime="PT250S">4:10</time>麦芽糖向内运输</button><button type="button" data-time="271"><time datetime="PT271S">4:31</time>底物向哪一侧释放？</button><button type="button" data-time="290"><time datetime="PT290S">4:50</time>参考文献与结构来源</button></div></details>
+<noscript><a href="media/shu04/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>药物藏在膜的什么位置？</h2><p>有些药物能溶入脂双层的疏水区，还没到达胞质就可能遇到转运蛋白。人 P 糖蛋白也叫 ABCB1。看画面里金色的维拉帕米，它位于两束跨膜螺旋之间，深度大约在膜厚度的一半。此时蛋白质朝内开放，中央腔与胞质侧相通。</p><p>这条多肽折成两个半部，每一半都贡献六根跨膜螺旋和一个伸向胞质的核苷酸结合域（NBD）。药物在膜内结合，ATP 在膜下结合。这两处相隔一段距离，蛋白质怎样把动作从一处传到另一处？</p>
+<h2>两个半部怎样共同抓住 ATP？</h2><p>跟住一分子 ATP。一个 NBD 的 Walker A 环抓住磷酸基团，另一个 NBD 的 ABC 标志序列 LSGGQ 从对面靠过来。界面另一端还有一分子 ATP，两个结构域恰好交换分工。Mg²⁺ 参与磷酸基团的配位。</p><p>ABC 取自 ATP-binding cassette，指这套保守的核苷酸结合结构。短小的偶联螺旋把它和跨膜区域连起来。随着两个 NBD 靠拢，第 4、10 跨膜螺旋在维拉帕米下方向内弯折，封住通向胞质的入口。</p>
+<figure><img src="media/shu04/interface.webp" loading="lazy" width="1440" height="810" alt="ATP 位于 Walker A 环和对侧 ABC 标志序列之间。">
+<figcaption>01:52 · 两个结构域共同组成一个 ATP 结合位点。另一分子核苷酸暂时隐藏。</figcaption></figure><h2>对照同一台泵的两个状态</h2><p>左侧结构把维拉帕米包在里面，膜两侧都无法接触它，这就是闭塞态。右侧的中央口袋已经收拢。即使药物离开，两个 NBD 仍可以贴在一起。</p><p>看第 4、10 螺旋上的两个标记点。它们的距离从约 10 Å 增至约 30 Å。屏幕上看起来隔多远会受观察角度影响，因此这里用两份模型中同一对骨架原子的三维坐标计算距离。</p>
+<figure><img src="media/shu04/gate.webp" loading="lazy" width="1440" height="810" alt="两种构象中以橙色标出的第 4、10 螺旋。">
+<figcaption>02:46 · 左为 8SA0，右为 8GMJ。测量的是残基 237 与 880 的 Cα 间距。</figcaption></figure><h2>两根螺旋分开了，为什么口袋反而变小？</h2><p>换一对螺旋来看。第 4、10 螺旋伸直、向外弓起，腾出的空间让第 6、12 螺旋向内靠拢，占据原先容纳药物的区域。这两个结构显示了释放前后的差别，维拉帕米具体从哪条路径离开仍不确定。</p><p>ATP 水解和产物释放有助于泵恢复朝内开放的构象。构象循环与水解偶联，使泵能逆着梯度实现净外排。仅凭两个结合位点，无法推算每运输一个药物分子要消耗多少 ATP。</p>
+<figure><img src="media/shu04/pocket.webp" loading="lazy" width="1440" height="810" alt="第 6、12 螺旋在口袋收拢时靠近。">
+<figcaption>02:51 · 口袋收拢后，残基 338 与 980 的 Cα 更近了。这些距离不能用作孔径。</figcaption></figure><h2>为什么多种药物会同时受影响？</h2><p>维拉帕米与长春碱形状相差很大。它们各自占据中央口袋中部分重叠的区域，和周围侧链形成不同的接触。如果肿瘤细胞产生更多 ABCB1，多种能被它识别的药物都可能因外排加快而在细胞内浓度下降。这是多药耐药的一种机制。</p>
+<h2>同样利用 ATP，麦芽糖为什么向内走？</h2><p>大肠杆菌的结合蛋白 MalE 在周质中捕获麦芽糖，再与麦芽糖转运系统 MalFGK₂ 对接。在结构 3PUZ 中，糖还在 MalE 里。在 2R6G 中，糖已经位于转运蛋白的跨膜区域。转运蛋白恢复朝内开放时，麦芽糖就能进入胞质。</p><p>让两幅图的胞质都朝下。两台机器的 ATP 结合位点都在膜下方。要判断运输方向，就跟着底物走完一个循环，看它从哪一侧装入，又向哪一侧释放。</p>
+<figure><img src="media/shu04/maltose.webp" loading="lazy" width="1440" height="810" alt="麦芽糖位于 MalFG 内部，膜上方是 MalE。">
+<figcaption>04:29 · 位于 MalFG 内的麦芽糖。影片对照不同样品的结构，状态间的连续运动与时长用于示意。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/s41467-025-58561-4">Culbertson &amp; Liao · Human P-glycoprotein during active drug transport, figures 3–4</a></li><li><a href="https://doi.org/10.1126/science.aar7389">Kim &amp; Chen · ATP-bound human P-glycoprotein</a></li><li><a href="https://doi.org/10.1038/nrm2646">Rees et al. · ABC transporters and energy coupling</a></li><li><a href="https://doi.org/10.1126/science.1200767">Oldham &amp; Chen · The pretranslocation maltose complex</a></li><li><a href="https://doi.org/10.1038/nature06264">Oldham et al. · A catalytic intermediate of the maltose transporter</a></li><li><a href="https://doi.org/10.1016/j.molcel.2009.01.035">Khare et al. · Alternating access in the maltose transporter</a></li><li><a href="https://www.rcsb.org/structure/8SB7">RCSB PDB · 8SB7</a></li><li><a href="https://www.rcsb.org/structure/8SA1">RCSB PDB · 8SA1</a></li><li><a href="https://www.rcsb.org/structure/8SA0">RCSB PDB · 8SA0</a></li><li><a href="https://www.rcsb.org/structure/8GMJ">RCSB PDB · 8GMJ</a></li><li><a href="https://www.rcsb.org/structure/8SB9">RCSB PDB · 8SB9</a></li><li><a href="https://www.rcsb.org/structure/6C0V">RCSB PDB · 6C0V</a></li><li><a href="https://www.rcsb.org/structure/3PUZ">RCSB PDB · 3PUZ</a></li><li><a href="https://www.rcsb.org/structure/2R6G">RCSB PDB · 2R6G</a></li><li><a href="https://www.rcsb.org/structure/3FH6">RCSB PDB · 3FH6</a></li></ul></aside><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="abc-transporters.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
