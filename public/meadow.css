@@ -68,7 +68,18 @@ body:has(.hero) .home:after,body:has(article) nav a:nth-child(2):after{position:
 .byline{width:fit-content;margin-top:18px;gap:8px;font-size:16px;font-weight:600;color:var(--green)}
 .byline:hover{text-decoration:underline;text-underline-offset:4px}
 footer{padding:26px 0;font-size:14px;color:var(--muted)}
-footer a{gap:6px;min-height:42px}
+footer>a{gap:6px;min-height:42px}
+.locale-info{position:relative;margin:0 12px 0 auto}
+.locale-info summary{cursor:pointer;padding:8px 6px}
+.locale-info div{position:absolute;z-index:2;bottom:100%;right:0;width:min(345px,84vw);background:var(--paper);border:1px solid #cddccc;box-shadow:0 6px 24px #173f3617;border-radius:14px;padding:18px}
+.locale-info a{display:inline;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.locale-info .auto-language{display:inline-block;margin-top:10px;font-weight:600}
+@media(max-width:670px){
+ footer.wrap{position:relative;flex-wrap:wrap;font-size:13px;gap:4px}
+ .locale-info{position:static;order:3;flex-basis:100%;margin:0}
+ .locale-info summary{padding-left:0;width:fit-content}
+ .locale-info div{bottom:72px;left:0}
+}
 footer svg,.back svg{transform:rotate(180deg)}
 article{max-width:740px;width:86%;margin:30px auto 60px;font-size:19px;line-height:1.8}
 article h1{font-size:clamp(39px,4.4vw,64px);font-weight:normal;line-height:1.1}
