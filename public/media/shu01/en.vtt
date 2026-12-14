@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00.400 --> 00:04.650
+How does the sodium-potassium pump move ions in opposite directions
+
+00:04.660 --> 00:08.439
+without ever opening a passage all the way through?
+
+00:08.449 --> 00:12.768
+Follow the binding sites through one complete cycle.
+
+00:12.778 --> 00:17.947
+The pump uses energy from ATP to maintain two gradients.
+
+00:17.957 --> 00:21.177
+Sodium is more concentrated outside the cell,
+
+00:21.187 --> 00:24.566
+and potassium is more concentrated inside.
+
+00:24.576 --> 00:30.116
+The pump sends each ion toward the side where its concentration is already higher.
+
+00:30.126 --> 00:33.025
+The key is alternating access.
+
+00:33.035 --> 00:37.185
+As the pump changes shape, it controls access to the sites
+
+00:37.195 --> 00:40.945
+and changes how tightly they bind each ion.
+
+00:41.542 --> 00:46.013
+We start in E1, with the cytoplasmic gate open.
+
+00:46.023 --> 00:50.424
+The catalytic α subunit spans the membrane ten times.
+
+00:50.434 --> 00:53.835
+The β subunit helps stabilize the complex.
+
+00:53.845 --> 01:00.236
+A smaller partner, called FXYD1, modulates the pump's affinity for ions.
+
+01:00.245 --> 01:04.696
+Three domains of the α subunit extend into the cytoplasm.
+
+01:04.706 --> 01:07.747
+The N domain binds nucleotides.
+
+01:07.757 --> 01:10.958
+The P domain accepts the phosphoryl group.
+
+01:10.968 --> 01:16.838
+The actuator domain, called A, links the catalytic region to the membrane helices.
+
+01:16.849 --> 01:20.119
+ATP is already bound to the N domain.
+
+01:20.129 --> 01:23.810
+Its terminal phosphate points toward the P domain.
+
+01:23.820 --> 01:28.810
+Binding ATP and using its terminal phosphate are separate events.
+
+01:29.460 --> 01:34.670
+In this state, the pump can bind three sodium ions from the cytoplasm.
+
+01:34.715 --> 01:38.835
+Sites I and II can also bind potassium.
+
+01:38.880 --> 01:42.510
+Site III is selective for sodium.
+
+01:42.555 --> 01:49.346
+Amino acids on helices four, five, six and eight help form these sites.
+
+01:49.391 --> 01:55.871
+In this inward-facing state, ions enter between helices one, three and four.
+
+01:55.916 --> 02:02.736
+In one intermediate, sites I and II are occupied, and site III appears empty.
+
+02:02.781 --> 02:07.421
+An ion may shift deeper into site III as another enters.
+
+02:07.466 --> 02:12.826
+So the last ion to enter need not be the one that ends up in site III.
+
+02:12.872 --> 02:18.992
+Once all three sites are occupied, their cooperative interactions favor phosphorylation.
+
+02:19.772 --> 02:25.700
+As the third sodium ion binds, helix M1 shifts toward the cytoplasm.
+
+02:25.710 --> 02:29.839
+A shift of about 4 Å closes the inner gate.
+
+02:29.849 --> 02:34.807
+All three ions are now occluded, inaccessible from either side.
+
+02:34.817 --> 02:40.357
+At the same time, the cytoplasmic domains come together for phosphoryl transfer.
+
+02:40.928 --> 02:44.826
+Magnesium helps align ATP for the reaction.
+
+02:44.836 --> 02:47.816
+ATP transfers its terminal phosphoryl group
+
+02:47.826 --> 02:52.234
+to aspartate 366 on the human α3 subunit.
+
+02:52.244 --> 02:56.831
+That aspartate is part of a conserved sequence in the P domain.
+
+02:56.841 --> 03:02.289
+The phosphoryl group now forms a covalent bond with an oxygen on that side chain.
+
+03:02.299 --> 03:04.577
+ADP is still bound.
+
+03:04.587 --> 03:09.744
+This transient phosphoenzyme is the hallmark of a P-type ATPase.
+
+03:09.754 --> 03:15.755
+At this stage, called E1P, the transfer is still reversible.
+
+03:15.765 --> 03:21.635
+The pump can transfer the group back to ADP to form ATP.
+
+03:22.206 --> 03:27.917
+In the forward cycle, ADP dissociates and the N domain pulls away.
+
+03:27.927 --> 03:30.757
+The A domain rotates about 80°,
+
+03:30.767 --> 03:35.339
+bringing its conserved loop over the phosphorylated aspartate.
+
+03:35.349 --> 03:37.399
+Its four signature residues are
+
+03:37.409 --> 03:41.720
+threonine, glycine, glutamate, and serine.
+
+03:41.730 --> 03:45.452
+For now, this loop shields the phosphorylated residue.
+
+03:45.462 --> 03:51.144
+The nucleotide pocket is now too far away for direct transfer back to ADP.
+
+03:51.154 --> 03:58.707
+This loss of sensitivity to ADP distinguishes E2P from E1P.
+
+03:59.311 --> 04:03.541
+The pump has reached an E2P intermediate.
+
+04:03.569 --> 04:06.129
+Has the outer gate opened yet?
+
+04:06.138 --> 04:10.798
+No. All three sodium ions are still trapped.
+
+04:10.826 --> 04:13.806
+The cytoplasmic domains have rearranged,
+
+04:13.816 --> 04:18.326
+while much of the membrane region still resembles the earlier state.
+
+04:18.354 --> 04:24.054
+A short stretch of protein connects the A domain to helix M1.
+
+04:24.082 --> 04:28.242
+That link stretches while the outer gate remains closed.
+
+04:28.980 --> 04:32.100
+The transmembrane helices now rearrange.
+
+04:32.248 --> 04:37.408
+As the outer gate opens, the headpiece turns about 15° as a unit.
+
+04:37.556 --> 04:42.676
+Helices one through six shift relative to helices seven through ten.
+
+04:42.823 --> 04:46.653
+The outer segments of helices four and six separate.
+
+04:46.801 --> 04:51.491
+This changes how oxygen atoms surround the bound sodium ions.
+
+04:51.639 --> 04:53.579
+As sodium affinity falls,
+
+04:53.589 --> 04:56.759
+the three ions leave one at a time.
+
+04:56.907 --> 04:59.277
+As release proceeds, the exit widens.
+
+04:59.287 --> 05:02.457
+The cytoplasmic gate stays shut throughout.
+
+05:03.484 --> 05:06.947
+The outward-facing pump now favors potassium.
+
+05:06.957 --> 05:09.569
+Sites I and II have changed shape.
+
+05:09.579 --> 05:14.072
+Two potassium ions bind in succession at the shared sites.
+
+05:14.082 --> 05:18.875
+Oxygen atoms lining each site coordinate the potassium ion.
+
+05:18.885 --> 05:24.098
+The third site is selective for sodium, so it carries no potassium back.
+
+05:24.108 --> 05:28.331
+Then the outer gate closes, trapping both ions together.
+
+05:28.341 --> 05:31.101
+Two binding events. One closure.
+
+05:31.684 --> 05:35.281
+Potassium binding promotes dephosphorylation.
+
+05:35.291 --> 05:40.549
+The same loop that shielded the aspartate now helps catalyze hydrolysis.
+
+05:40.559 --> 05:45.247
+Water cleaves the bond between the aspartate and its phosphoryl group.
+
+05:45.257 --> 05:50.355
+Inorganic phosphate leaves. Both potassium ions remain trapped.
+
+05:50.365 --> 05:54.092
+Trace that phosphate back to the original ATP.
+
+05:54.102 --> 05:58.760
+It stayed on the pump throughout sodium release and potassium binding.
+
+05:58.770 --> 06:02.980
+Only after hydrolysis can it leave as inorganic phosphate.
+
+06:03.214 --> 06:08.571
+A new ATP molecule binds and speeds the return to E1.
+
+06:08.581 --> 06:13.718
+Contacts between the cytoplasmic domains loosen as the pump resets.
+
+06:13.728 --> 06:19.784
+As the binding sites face inward again, their affinity for potassium falls.
+
+06:19.794 --> 06:25.231
+The inner gate opens, and both potassium ions enter the cytoplasm.
+
+06:25.241 --> 06:30.677
+Did the pump hydrolyze a second ATP? Look at its three phosphates.
+
+06:30.687 --> 06:36.397
+All three are still attached. This ATP is ready for the next cycle.
+
+06:36.845 --> 06:39.455
+The pump is back where it started.
+
+06:39.508 --> 06:44.578
+In our example, each ion moves against its concentration gradient.
+
+06:44.630 --> 06:49.530
+In a cell with a negative interior, the electric field opposes sodium export
+
+06:49.540 --> 06:52.210
+but favors potassium entry.
+
+06:52.263 --> 06:56.163
+The pump exports one more positive charge than it imports,
+
+06:56.173 --> 06:59.773
+so moving that net charge still requires work.
+
+06:59.825 --> 07:05.275
+ATP hydrolysis supplies the free energy to drive the cycle forward.
+
+07:05.328 --> 07:08.078
+One ATP hydrolyzed.
+
+07:08.131 --> 07:12.861
+Three sodium ions out. Two potassium ions in.
+
+07:12.913 --> 07:17.043
+That moves one net positive charge outward per cycle.
+
+07:17.096 --> 07:19.589
+The pump is electrogenic.
+
+07:19.642 --> 07:23.202
+The two gates were never open at the same time.
