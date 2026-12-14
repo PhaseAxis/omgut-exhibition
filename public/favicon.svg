@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PhaseAxis" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>PhaseAxis</title>
+<style>@media(prefers-color-scheme:dark){#phase-axis{fill:#FCF8EC}#origin{fill:#FF4B37}}</style>
+<g transform="translate(512 512)">
+<g id="phase-axis" fill="#111415">
+<g id="half-wave">
+<path d="M -101 -436 C -310 -396 -463 -231 -463 -23 C -463 124 -366 250 -232 250 C -136 250 -67 154 -34 107 A112 112 0 0 1 -100 51 C -144 100 -175 137 -226 137 C -290 137 -337 64 -337 -33 C -337 -191 -240 -320 -96 -376 Q -69 -385 -73 -412 Q -77 -439 -101 -436 Z"/>
+<path d="M-32 -115 V-396 H32 V-115Z"/>
+<circle cx="0" cy="-396" r="62"/>
+</g>
+<g transform="rotate(180)">
+<path d="M -101 -436 C -310 -396 -463 -231 -463 -23 C -463 124 -366 250 -232 250 C -136 250 -67 154 -34 107 A112 112 0 0 1 -100 51 C -144 100 -175 137 -226 137 C -290 137 -337 64 -337 -33 C -337 -191 -240 -320 -96 -376 Q -69 -385 -73 -412 Q -77 -439 -101 -436 Z"/>
+<path d="M-32 -115 V-396 H32 V-115Z"/>
+<circle cx="0" cy="-396" r="62"/>
+</g>
+<circle id="origin" r="83" fill="#DA3021"/>
+</g>
+</g>
+</svg>
