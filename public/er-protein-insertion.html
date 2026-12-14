@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do Proteins Enter the ER or Embed in Its Membrane? · PhaseAxis</title>
+<meta name="description" content="The LDL receptor exposes its amino end at the cell surface. The transferrin receptor exposes its carboxyl end. Trace each chain back to the moment it entered the endoplasmic reticulum.">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/er-protein-insertion.html">
+<meta property="og:title" content="How Do Proteins Enter the ER or Embed in Its Membrane? · PhaseAxis">
+<meta property="og:description" content="The LDL receptor exposes its amino end at the cell surface. The transferrin receptor exposes its carboxyl end. Trace each chain back to the moment it entered the endoplasmic reticulum.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu05/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/er-protein-insertion.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/er-protein-insertion.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/er-protein-insertion-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/er-protein-insertion.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="er-protein-insertion-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>How Do Proteins Enter the ER or Embed in Its Membrane?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">The LDL receptor exposes its amino end at the cell surface. The transferrin receptor exposes its carboxyl end. Trace each chain back to the moment it entered the endoplasmic reticulum.</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 05 · 7:39</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu05/cover-16x9.en.webp" aria-label="How Do Proteins Enter the ER or Embed in Its Membrane?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu05/5f9e65d4e967c1b27d706b828ccea8c3fb144f248dc5d81d32865ddcb2b42fc9/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu05/en.vtt?v=0a18742a8e233f69">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu05/zh-Hans.vtt?v=0a18742a8e233f69">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu05/zh-en.vtt?v=0a18742a8e233f69">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Two receptors</button><button type="button" data-time="26"><time datetime="PT26S">0:26</time>The growing chain</button><button type="button" data-time="48"><time datetime="PT48S">0:48</time>Signal recognition</button><button type="button" data-time="79"><time datetime="PT79S">1:19</time>Docking at the ER</button><button type="button" data-time="110"><time datetime="PT110S">1:50</time>Inside Sec61</button><button type="button" data-time="142"><time datetime="PT142S">2:22</time>Signal peptide cleavage</button><button type="button" data-time="171"><time datetime="PT171S">2:51</time>A soluble protein</button><button type="button" data-time="197"><time datetime="PT197S">3:17</time>Type I · stop transfer</button><button type="button" data-time="226"><time datetime="PT226S">3:46</time>Tracing the mature chain</button><button type="button" data-time="248"><time datetime="PT248S">4:08</time>Type II · signal anchor</button><button type="button" data-time="277"><time datetime="PT277S">4:37</time>The positive-inside rule</button><button type="button" data-time="305"><time datetime="PT305S">5:05</time>Type III · EMC</button><button type="button" data-time="340"><time datetime="PT340S">5:40</time>Multiple crossings</button><button type="button" data-time="367"><time datetime="PT367S">6:07</time>P-glycoprotein</button><button type="button" data-time="389"><time datetime="PT389S">6:29</time>From the ER to the cell surface</button><button type="button" data-time="427"><time datetime="PT427S">7:07</time>References and structures</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu05/5f9e65d4e967c1b27d706b828ccea8c3fb144f248dc5d81d32865ddcb2b42fc9/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>Which end emerges first?</h2><p>At a cytosolic ribosome, amino acids join the carboxyl end of the chain. This growing end stays linked to a transfer RNA. The amino end emerges first. In the secretory protein shown here, it carries a signal peptide with a water-repelling core.</p><p>The signal recognition particle (SRP) can sample the ribosome early. A groove in SRP54 shields the hydrophobic segment. In mammals, another part of SRP can slow elongation during targeting.</p>
+<figure><img src="media/shu05/srp.webp" loading="lazy" width="1440" height="810" alt="SRP next to the ribosome.">
+<figcaption>01:05 · The 7OBR large subunit and SRP guide this reconstruction. The nascent chain is schematic.</figcaption></figure><h2>One channel, two ways out</h2><p>At the ER, the GTP-binding domains of SRP54 and the receptor’s alpha subunit pair and move away from the ribosomal exit. This leaves room for Sec61. GTP hydrolysis helps recycle the targeting factors.</p><p>Sec61α forms the channel. A plug and a narrow hydrophobic ring help seal the resting pore. A signal helix can engage a lateral gate that opens toward the lipid bilayer. The following segment can then pass through the central pore into the ER lumen.</p>
+<figure><img src="media/shu05/gate.webp" loading="lazy" width="1440" height="810" alt="A signal peptide in the lateral gate of Sec61.">
+<figcaption>02:17 · The lateral gate in the signal-engaged structure, PDB 3JC2.</figcaption></figure><h2>Where did the original N terminus go?</h2><p>In bovine preprolactin, the signal peptide comprises residues 1–30. Once the cleavage site is accessible on the lumenal side, a separate signal peptidase complex can cleave between Ser30 and Thr31. Thr31 becomes the mature N terminus.</p><p>The ribosome keeps adding amino acids on the cytosolic side as the chain passes into the lumen. At the stop codon, the polypeptide is released from its tRNA. Once the tail clears the channel, both ends are in the lumen.</p>
+<figure><img src="media/shu05/cut.webp" loading="lazy" width="1440" height="810" alt="Signal peptidase alongside Sec61.">
+<figcaption>02:41 · The signal peptide in 3JC2 is resolved at residues 12–30. The cleavage step and placement of the two complexes are illustrated.</figcaption></figure><h2>When does a helix stay in the membrane?</h2><p>In the type I LDL receptor, residues 1–21 are removed. A later segment, residues 789–810, stops transfer across the membrane. Translation continues, leaving a 50-residue cytosolic tail. The mature N terminus is in the lumen.</p><p>The type II transferrin receptor keeps its N terminus in the cytosol. Residues 68–88 act as both signal and anchor. The C-terminal domain enters the lumen. Positive charges near a signal anchor tend to remain cytosolic. Tail length and folding matter too.</p><p>Some type III proteins use the ER membrane protein complex (EMC) to move a short N-terminal tail into the lumen. The type I and type III chains shown here have the same orientation. Only the type I example lost a separate signal peptide.</p>
+<figure><img src="media/shu05/polarity.webp" loading="lazy" width="1440" height="810" alt="Type I and type III chains cross the membrane once.">
+<figcaption>05:36 · Compare the two N termini below the membrane. Their processing histories differ.</figcaption></figure><h2>Count complete crossings</h2><p>Follow a mature polypeptide from N to C. Each full membrane crossing changes sides. In human P-glycoprotein, each group of six crossings leads back to the cytosol, where the ATP-binding domains sit. This trace reads the finished fold. Adjacent helices can cooperate during assembly.</p>
+<figure><img src="media/shu05/pump.webp" loading="lazy" width="1440" height="810" alt="Both ATP-binding domains face the cytosol.">
+<figcaption>06:27 · The cytosol is above the membrane in this view of 8SB7.</figcaption></figure><h2>Which end can you touch from outside?</h2><p>When a transport vesicle buds, its interior encloses the lumenal parts of the receptors. Cytosolic tails remain on its outer surface. The proteins preserve their orientation on the way through the Golgi. When the final carrier fuses with the plasma membrane, its lumen opens to the exterior. This exposes the LDL receptor’s mature N terminus and the transferrin receptor’s C terminus.</p>
+<figure><img src="media/shu05/vesicle.webp" loading="lazy" width="1440" height="810" alt="Receptors in an ER-derived carrier.">
+<figcaption>06:40 · The lumenal domains face the vesicle interior.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1016/j.celrep.2021.109350">Jomaa et al. · Mammalian SRP targeting</a></li><li><a href="https://doi.org/10.1126/science.aar7924">Kobayashi et al. · Pre-handover complex</a></li><li><a href="https://doi.org/10.1126/science.aad4992">Voorhees &amp; Hegde · Sec61, figures 1–3</a></li><li><a href="https://doi.org/10.1016/j.molcel.2021.07.031">Liaci et al. · Signal peptidase complex</a></li><li><a href="https://doi.org/10.1016/j.molcel.2023.01.018">Wu &amp; Hegde · Signal anchors, figure 7</a></li><li><a href="https://doi.org/10.1038/s41580-021-00413-2">Hegde &amp; Keenan · Membrane topology, figure 3</a></li><li><a href="https://doi.org/10.1126/science.abb5008">Pleiner et al. · EMC</a></li><li><a href="https://doi.org/10.1038/s41586-022-05330-8">Sundaram et al. · Multipass translocon</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK9889/">Cooper · The Cell, figure 9.10</a></li><li><a href="https://www.rcsb.org/structure/7OBR">RCSB PDB · 7OBR</a></li><li><a href="https://www.rcsb.org/structure/6FRK">RCSB PDB · 6FRK</a></li><li><a href="https://www.rcsb.org/structure/7OBQ">RCSB PDB · 7OBQ</a></li><li><a href="https://www.rcsb.org/structure/3JC2">RCSB PDB · 3JC2</a></li><li><a href="https://www.rcsb.org/structure/7P2P">RCSB PDB · 7P2P</a></li><li><a href="https://www.rcsb.org/structure/9RJB">RCSB PDB · 9RJB</a></li><li><a href="https://www.rcsb.org/structure/6WW7">RCSB PDB · 6WW7</a></li><li><a href="https://www.rcsb.org/structure/8SB7">RCSB PDB · 8SB7</a></li><li><a href="https://www.uniprot.org/uniprotkb/P01239/entry">UniProt · P01239</a></li><li><a href="https://www.uniprot.org/uniprotkb/P01130/entry">UniProt · P01130</a></li><li><a href="https://www.uniprot.org/uniprotkb/P02786/entry">UniProt · P02786</a></li><li><a href="https://www.uniprot.org/uniprotkb/P08183/entry">UniProt · P08183</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="er-protein-insertion.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

@@ -23,5 +23,11 @@
     "revision": "?v=release-2",
     "bytes": 94542967,
     "sha256": "645090b0c01d5927587d5360abb243656736267ab01cac069ce7b6f0de482b0b"
+  },
+  "media/shu05/16x9.mp4": {
+    "bytes": 117513066,
+    "sha256": "5f9e65d4e967c1b27d706b828ccea8c3fb144f248dc5d81d32865ddcb2b42fc9",
+    "object": "media/shu05/5f9e65d4e967c1b27d706b828ccea8c3fb144f248dc5d81d32865ddcb2b42fc9/16x9.mp4",
+    "tracks": "0a18742a8e233f69"
   }
 }

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蛋白质怎样进入内质网，又怎样插入膜中？ · PhaseAxis</title>
+<meta name="description" content="低密度脂蛋白受体把氨基端伸向细胞外，转铁蛋白受体却把羧基端伸向外侧。沿两条多肽追溯到内质网，看看这个方向是怎样定下来的。">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/er-protein-insertion-zh.html">
+<meta property="og:title" content="蛋白质怎样进入内质网，又怎样插入膜中？ · PhaseAxis">
+<meta property="og:description" content="低密度脂蛋白受体把氨基端伸向细胞外，转铁蛋白受体却把羧基端伸向外侧。沿两条多肽追溯到内质网，看看这个方向是怎样定下来的。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu05/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/er-protein-insertion-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/er-protein-insertion.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/er-protein-insertion-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/er-protein-insertion.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="er-protein-insertion.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>蛋白质怎样进入内质网，又怎样插入膜中？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">低密度脂蛋白受体把氨基端伸向细胞外，转铁蛋白受体却把羧基端伸向外侧。沿两条多肽追溯到内质网，看看这个方向是怎样定下来的。</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 05 期 · 7:39</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu05/cover-16x9.zh-Hans.webp" aria-label="蛋白质怎样进入内质网，又怎样插入膜中？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu05/5f9e65d4e967c1b27d706b828ccea8c3fb144f248dc5d81d32865ddcb2b42fc9/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu05/en.vtt?v=0a18742a8e233f69">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu05/zh-Hans.vtt?v=0a18742a8e233f69" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu05/zh-en.vtt?v=0a18742a8e233f69">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>两个受体，两个朝向</button><button type="button" data-time="26"><time datetime="PT26S">0:26</time>新生链从哪端长出？</button><button type="button" data-time="48"><time datetime="PT48S">0:48</time>SRP 识别信号肽</button><button type="button" data-time="79"><time datetime="PT79S">1:19</time>受体对接与交接</button><button type="button" data-time="110"><time datetime="PT110S">1:50</time>Sec61 中央孔与侧门</button><button type="button" data-time="142"><time datetime="PT142S">2:22</time>信号肽切除与新 N 端</button><button type="button" data-time="171"><time datetime="PT171S">2:51</time>分泌蛋白进入内质网腔</button><button type="button" data-time="197"><time datetime="PT197S">3:17</time>I 型与停止转移序列</button><button type="button" data-time="226"><time datetime="PT226S">3:46</time>沿成熟链读朝向</button><button type="button" data-time="248"><time datetime="PT248S">4:08</time>II 型与信号锚</button><button type="button" data-time="277"><time datetime="PT277S">4:37</time>正电荷与朝向</button><button type="button" data-time="305"><time datetime="PT305S">5:05</time>III 型与 EMC</button><button type="button" data-time="340"><time datetime="PT340S">5:40</time>多跨膜拓扑</button><button type="button" data-time="367"><time datetime="PT367S">6:07</time>再看 P 糖蛋白</button><button type="button" data-time="389"><time datetime="PT389S">6:29</time>从内质网到细胞表面</button><button type="button" data-time="427"><time datetime="PT427S">7:07</time>参考文献与结构来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu05/5f9e65d4e967c1b27d706b828ccea8c3fb144f248dc5d81d32865ddcb2b42fc9/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>哪一端先露出来？</h2><p>核糖体在胞质中合成多肽。氨基酸依次加到羧基端，这个生长端仍连着转运 RNA。先从出口露出来的是氨基端。本片选用的分泌蛋白在这一端带有信号肽，中央是一段疏水序列。</p><p>信号识别颗粒（SRP）可以提前接触核糖体。SRP54 的凹槽包住疏水段。哺乳动物 SRP 的另一端可以减慢肽链延长的速度，为靶向争取时间。</p>
+<figure><img src="media/shu05/srp.webp" loading="lazy" width="1440" height="810" alt="核糖体旁的 SRP。">
+<figcaption>01:05 · 大亚基与 SRP 参照 7OBR，新生链路径为示意。</figcaption></figure><h2>中央孔通向腔内，侧门通向膜脂</h2><p>在内质网膜上，SRP54 和受体 α 亚基的 GTP 结合结构域配对，一起移开，为 Sec61 腾出核糖体出口附近的空间。GTP 水解帮助靶向因子解离、回收。</p><p>Sec61α 构成通道。静息时，塞子和狭窄的疏水孔环帮助封住通路。信号螺旋可以进入面向膜脂的侧门，后续的多肽则能通过中央孔进入内质网腔。</p>
+<figure><img src="media/shu05/gate.webp" loading="lazy" width="1440" height="810" alt="Sec61 侧门中的信号肽。">
+<figcaption>02:17 · 信号肽结合状态下的侧门，参考结构 3JC2。</figcaption></figure><h2>原来的 N 端去了哪里？</h2><p>牛催乳素前体的第 1–30 位是信号肽。当切点在腔侧可及时，独立的信号肽酶复合物可以切开 Ser30 与 Thr31 之间的肽键。原来的 N 端随信号肽离开，Thr31 成为新的 N 端。</p><p>肽链进入腔内的同时，核糖体仍在胞质侧加入氨基酸。遇到终止密码子时，多肽才从 tRNA 释放。最后一段通过通道后，成熟蛋白的两端都在腔内。</p>
+<figure><img src="media/shu05/cut.webp" loading="lazy" width="1440" height="810" alt="Sec61 旁边的信号肽酶。">
+<figcaption>02:41 · 3JC2 中信号肽已建模的部分为第 12–30 位。两个复合物的相对位置与切割过程为示意。</figcaption></figure><h2>哪一段会留在膜中？</h2><p>I 型低密度脂蛋白受体切除第 1–21 位信号肽。后来的第 789–810 位疏水段使跨膜转位停止。翻译仍在继续，形成长 50 个残基的胞质尾，成熟 N 端在腔内。</p><p>II 型转铁蛋白受体的 N 端留在胞质，第 68–88 位兼作靶向信号和膜锚，C 端结构域进入腔内。信号锚两侧，正电荷较多的一侧倾向留在胞质。尾长和折叠状态也会影响朝向。</p><p>部分 III 型蛋白可以借助内质网膜蛋白复合物（EMC）让短 N 尾进入腔内。图中的 I 型和 III 型最终朝向相同，只有 I 型这个例子切掉了另一段前导信号肽。</p>
+<figure><img src="media/shu05/polarity.webp" loading="lazy" width="1440" height="810" alt="I 型和 III 型主链各穿膜一次。">
+<figcaption>05:36 · 两个 N 端都朝下，只有左侧的 N 端由切割产生。</figcaption></figure><h2>数一数完整穿膜的次数</h2><p>从 N 端沿成熟多肽走向 C 端，每完整穿膜一次就换一侧。人 P 糖蛋白每组六根跨膜螺旋后都回到胞质侧，两个 ATP 结合域也都在这一侧。逐根点亮表示沿成品读图。装配时，相邻螺旋可以协同插入。</p>
+<figure><img src="media/shu05/pump.webp" loading="lazy" width="1440" height="810" alt="两个 ATP 结合域都在胞质侧。">
+<figcaption>06:27 · 本片将 8SB7 的胞质侧统一放在上方。</figcaption></figure><h2>从细胞外能接触到哪一端？</h2><p>运输囊泡出芽时，受体原来朝腔的一面被包进囊泡，胞质尾仍留在外表面。经过高尔基体时，膜两侧的对应关系保持不变。最后一个载体与质膜融合，囊泡内腔向外界开放。此时伸向细胞外的，分别是低密度脂蛋白受体的成熟 N 端和转铁蛋白受体的 C 端。</p>
+<figure><img src="media/shu05/vesicle.webp" loading="lazy" width="1440" height="810" alt="内质网出芽形成的载体及受体。">
+<figcaption>06:40 · 原来朝内质网腔的部分朝向囊泡内部。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1016/j.celrep.2021.109350">Jomaa et al. · Mammalian SRP targeting</a></li><li><a href="https://doi.org/10.1126/science.aar7924">Kobayashi et al. · Pre-handover complex</a></li><li><a href="https://doi.org/10.1126/science.aad4992">Voorhees &amp; Hegde · Sec61, figures 1–3</a></li><li><a href="https://doi.org/10.1016/j.molcel.2021.07.031">Liaci et al. · Signal peptidase complex</a></li><li><a href="https://doi.org/10.1016/j.molcel.2023.01.018">Wu &amp; Hegde · Signal anchors, figure 7</a></li><li><a href="https://doi.org/10.1038/s41580-021-00413-2">Hegde &amp; Keenan · Membrane topology, figure 3</a></li><li><a href="https://doi.org/10.1126/science.abb5008">Pleiner et al. · EMC</a></li><li><a href="https://doi.org/10.1038/s41586-022-05330-8">Sundaram et al. · Multipass translocon</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK9889/">Cooper · The Cell, figure 9.10</a></li><li><a href="https://www.rcsb.org/structure/7OBR">RCSB PDB · 7OBR</a></li><li><a href="https://www.rcsb.org/structure/6FRK">RCSB PDB · 6FRK</a></li><li><a href="https://www.rcsb.org/structure/7OBQ">RCSB PDB · 7OBQ</a></li><li><a href="https://www.rcsb.org/structure/3JC2">RCSB PDB · 3JC2</a></li><li><a href="https://www.rcsb.org/structure/7P2P">RCSB PDB · 7P2P</a></li><li><a href="https://www.rcsb.org/structure/9RJB">RCSB PDB · 9RJB</a></li><li><a href="https://www.rcsb.org/structure/6WW7">RCSB PDB · 6WW7</a></li><li><a href="https://www.rcsb.org/structure/8SB7">RCSB PDB · 8SB7</a></li><li><a href="https://www.uniprot.org/uniprotkb/P01239/entry">UniProt · P01239</a></li><li><a href="https://www.uniprot.org/uniprotkb/P01130/entry">UniProt · P01130</a></li><li><a href="https://www.uniprot.org/uniprotkb/P02786/entry">UniProt · P02786</a></li><li><a href="https://www.uniprot.org/uniprotkb/P08183/entry">UniProt · P08183</a></li></ul></aside><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="er-protein-insertion.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

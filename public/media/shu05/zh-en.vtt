@@ -1,0 +1,526 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:04.795
+两种受体从人细胞表面伸向外侧。
+Two receptors reach out from the surface of a human cell.
+
+2
+00:00:04.810 --> 00:00:08.345
+一种捕获运送胆固醇的颗粒。
+One picks up particles that carry cholesterol.
+
+3
+00:00:08.360 --> 00:00:11.895
+另一种结合运送铁的蛋白质。
+The other binds a protein that carries iron.
+
+4
+00:00:11.910 --> 00:00:15.445
+现在沿着两个受体，找到朝外的一端。
+Now find the end of each chain that faces outside.
+
+5
+00:00:15.460 --> 00:00:19.195
+低密度脂蛋白受体的氨基端朝外。
+On the LDL receptor, it's the amino end.
+
+6
+00:00:19.210 --> 00:00:22.845
+转铁蛋白受体的羧基端朝外。
+On the transferrin receptor, it's the carboxyl end.
+
+7
+00:00:22.860 --> 00:00:25.660
+这个朝向是在什么时候确定的？
+When did the cell make that choice?
+
+8
+00:00:27.020 --> 00:00:31.045
+这发生在更早的阶段，就在内质网。
+It happened earlier, at the endoplasmic reticulum, or ER.
+
+9
+00:00:31.060 --> 00:00:33.945
+我们先跟踪一种将要分泌的蛋白质。
+Let's start with a protein destined for secretion.
+
+10
+00:00:33.960 --> 00:00:36.905
+胞质中的核糖体正在合成这条肽链。
+A ribosome in the cytosol is making the chain.
+
+11
+00:00:36.920 --> 00:00:40.525
+氨基端，也就是 N 端，最先露出。
+The amino end, or N terminus, comes out first.
+
+12
+00:00:40.540 --> 00:00:43.845
+新的氨基酸逐个接到正在延长的羧基端。
+Each new amino acid joins the growing carboxyl end.
+
+13
+00:00:43.860 --> 00:00:48.490
+这一端仍连着核糖体内的转运 RNA。
+That end is still attached to a transfer RNA inside the ribosome.
+
+14
+00:00:49.300 --> 00:00:53.895
+靠近 N 端的一段疏水氨基酸露了出来。
+A stretch of hydrophobic amino acids emerges near the N terminus.
+
+15
+00:00:53.910 --> 00:00:57.325
+它构成信号肽的疏水核心。
+This is the water-repelling core of a signal peptide.
+
+16
+00:00:57.340 --> 00:01:02.515
+信号识别颗粒 SRP 可以提前接触核糖体。
+The signal recognition particle, or SRP, can sample the ribosome early.
+
+17
+00:01:02.530 --> 00:01:06.865
+哺乳动物的 SRP 由六种蛋白质和一条 RNA 组装而成。
+In mammals, six proteins assemble around a single RNA molecule.
+
+18
+00:01:06.880 --> 00:01:12.015
+SRP54 的凹槽遮住疏水核心，减少它与水的接触。
+A groove in the SRP54 protein shields that core from water.
+
+19
+00:01:12.030 --> 00:01:15.515
+另一端的 Alu 结构域能减慢翻译，
+At the other end, the Alu domain can slow translation,
+
+20
+00:01:15.530 --> 00:01:19.390
+给核糖体留出抵达内质网的时间。
+giving the ribosome time to reach the ER.
+
+21
+00:01:20.200 --> 00:01:23.765
+到达内质网后，SRP 与受体相遇。
+At the ER, SRP meets its receptor.
+
+22
+00:01:23.780 --> 00:01:27.065
+受体的 β 亚基把它锚定在膜上。
+The beta subunit anchors the receptor in the membrane.
+
+23
+00:01:27.080 --> 00:01:30.565
+两个结合 GTP 的结构域配对。
+Two domains that bind GTP now pair up.
+
+24
+00:01:30.580 --> 00:01:36.165
+一个来自 SRP54，另一个来自受体的 α 亚基。
+One belongs to SRP54, the other to the receptor's alpha subunit.
+
+25
+00:01:36.180 --> 00:01:39.965
+看这对结构域怎样移离核糖体的出口隧道。
+Watch that pair move away from the ribosome's exit tunnel.
+
+26
+00:01:39.980 --> 00:01:44.785
+这为名叫 Sec61 的蛋白质通道腾出了空间。
+This clears space for a protein channel called Sec61.
+
+27
+00:01:44.800 --> 00:01:50.070
+GTP 水解帮助靶向复合物解离，准备下一轮。
+GTP hydrolysis helps the targeting machinery come apart for another round.
+
+28
+00:01:50.880 --> 00:01:54.895
+核糖体从胞质侧对准通道。
+The ribosome docks over the channel on the cytosolic side.
+
+29
+00:01:54.910 --> 00:02:00.135
+刚才被 SRP 识别的信号，现在与 Sec61 结合。
+The same signal that SRP recognized now engages Sec61.
+
+30
+00:02:00.150 --> 00:02:04.245
+三个亚基中，α 亚基形成跨膜通路。
+Of its three subunits, alpha forms the passage through the membrane.
+
+31
+00:02:04.260 --> 00:02:07.075
+静息时，一小段螺旋塞住通道。
+A short helix plugs the resting channel.
+
+32
+00:02:07.090 --> 00:02:10.495
+一圈疏水残基形成通道的狭窄处。
+A ring of hydrophobic residues forms its narrow waist.
+
+33
+00:02:10.510 --> 00:02:13.825
+信号就位时，塞子让开。
+As the signal engages, the plug moves aside.
+
+34
+00:02:13.840 --> 00:02:18.045
+通道壁上的螺旋之间打开了一道侧门。
+A lateral gate opens between helices in the channel wall.
+
+35
+00:02:18.060 --> 00:02:21.760
+信号螺旋在这里能接触周围的膜脂。
+Here the signal helix can touch the surrounding lipids.
+
+36
+00:02:22.570 --> 00:02:25.145
+这时，带有信号肽的新生链呈一个折返的环。
+The growing chain now forms a loop.
+
+37
+00:02:25.160 --> 00:02:29.995
+信号肽后面的部分穿过中央孔，进入内质网腔。
+The part after the signal passes through the pore into the ER lumen.
+
+38
+00:02:30.010 --> 00:02:33.985
+在腔侧，酶可以接触到切割位点。
+On this side, an enzyme can reach the cleavage site.
+
+39
+00:02:34.000 --> 00:02:36.945
+以牛催乳素前体为例。
+Take the precursor of bovine prolactin.
+
+40
+00:02:36.960 --> 00:02:40.515
+前 30 个氨基酸组成信号肽。
+Its first thirty amino acids make up the signal peptide.
+
+41
+00:02:40.530 --> 00:02:45.825
+独立的信号肽酶在第 30 位残基之后切开肽链。
+A separate enzyme called signal peptidase cuts just after residue thirty.
+
+42
+00:02:45.840 --> 00:02:50.700
+第 31 位残基现在成了成熟激素的 N 端。
+Residue thirty-one is now the N terminus of the mature hormone.
+
+43
+00:02:51.510 --> 00:02:55.065
+翻译继续在胞质侧进行。
+Translation continues on the cytosolic side.
+
+44
+00:02:55.080 --> 00:02:58.295
+与此同时，更多肽链进入内质网腔。
+At the same time, more of the chain enters the lumen.
+
+45
+00:02:58.310 --> 00:03:00.165
+这就是共翻译转位。
+That's co-translational translocation.
+
+46
+00:03:00.180 --> 00:03:04.775
+遇到终止密码子时，核糖体让肽链脱离转运 RNA。
+At a stop codon, the chain is released from its transfer RNA.
+
+47
+00:03:04.790 --> 00:03:07.915
+最后一段穿过通道。
+The last stretch clears the channel.
+
+48
+00:03:07.930 --> 00:03:12.075
+成熟蛋白的两端现在都在腔内。
+Both ends of the mature protein are now in the lumen.
+
+49
+00:03:12.090 --> 00:03:16.540
+怎样才能让一段肽链留在膜里？
+How could a protein stay anchored in the membrane instead?
+
+50
+00:03:17.900 --> 00:03:21.565
+回到开场的低密度脂蛋白受体，看看它是怎么合成的。
+Let's build the LDL receptor we saw at the start.
+
+51
+00:03:21.580 --> 00:03:25.875
+起始信号肽引导生长中的肽链进入内质网。
+Its signal peptide directs the growing chain into the ER.
+
+52
+00:03:25.890 --> 00:03:29.135
+信号肽切除后，受体的大段肽链继续进入腔内。
+Once it's cut off, a large part of the receptor continues into the lumen.
+
+53
+00:03:29.150 --> 00:03:33.565
+过了一段时间，第二段疏水序列到达通道。
+Much later, a second hydrophobic segment arrives at the channel.
+
+54
+00:03:33.580 --> 00:03:35.815
+这一次它充当停转移序列。
+This one acts as a stop-transfer sequence.
+
+55
+00:03:35.830 --> 00:03:39.905
+这根螺旋经侧门进入脂双层。
+The helix slips through the lateral gate into the lipid bilayer.
+
+56
+00:03:39.920 --> 00:03:45.730
+跨膜转移停下了，翻译仍在继续。
+Transfer across the membrane stops. Translation continues.
+
+57
+00:03:46.540 --> 00:03:50.175
+最后 50 个残基形成胞质侧的尾部。
+The final fifty residues form a tail on the cytosolic side.
+
+58
+00:03:50.190 --> 00:03:53.875
+现在从成熟 N 端沿着整条受体走一遍。
+Now trace the finished receptor from its mature N terminus.
+
+59
+00:03:53.890 --> 00:03:58.705
+从腔内出发，穿膜一次，到胞质侧结束。
+Start in the lumen, cross the membrane once, and finish in the cytosol.
+
+60
+00:03:58.720 --> 00:04:00.775
+这是一种 I 型膜蛋白。
+That's a type one membrane protein.
+
+61
+00:04:00.790 --> 00:04:04.805
+第一段启动转位，第二段让转位停止。
+The first sequence started transfer. The second stopped it.
+
+62
+00:04:04.820 --> 00:04:07.810
+只有第二段留在成熟受体中。
+Only the second one remains in the receptor.
+
+63
+00:04:09.170 --> 00:04:12.195
+转铁蛋白受体走的是另一条路线。
+The transferrin receptor takes a different route.
+
+64
+00:04:12.210 --> 00:04:16.895
+前 67 个残基构成胞质尾。
+Its first sixty-seven residues form a cytosolic tail.
+
+65
+00:04:16.910 --> 00:04:20.185
+随后一段疏水序列露出来。
+Then a hydrophobic segment emerges.
+
+66
+00:04:20.200 --> 00:04:24.595
+它既是靶向信号，也成为保留在膜里的锚。
+It serves as both a targeting signal and a permanent anchor.
+
+67
+00:04:24.610 --> 00:04:27.485
+N 端留在胞质侧。
+The N terminus stays in the cytosol.
+
+68
+00:04:27.500 --> 00:04:31.175
+后续肽链通过 Sec61 进入内质网腔。
+The chain that follows passes through Sec61 into the lumen.
+
+69
+00:04:31.190 --> 00:04:37.470
+这样，II 型受体的羧基端就位于腔内。
+This puts the carboxyl end of the type two receptor in the lumen.
+
+70
+00:04:38.280 --> 00:04:41.285
+能提前判断哪一端会留在胞质侧吗？
+Can we predict which end stays in the cytosol?
+
+71
+00:04:41.300 --> 00:04:44.845
+看信号锚两侧紧邻的氨基酸。
+Look at the amino acids on either side of a signal anchor.
+
+72
+00:04:44.860 --> 00:04:48.045
+赖氨酸和精氨酸带正电。
+Lysine and arginine carry positive charges.
+
+73
+00:04:48.060 --> 00:04:52.445
+正电荷较多的一侧倾向于留在胞质。
+The more positively charged flank tends to stay in the cytosol.
+
+74
+00:04:52.460 --> 00:04:57.175
+这叫正电荷内侧规则。内侧指胞质侧。
+That's the positive-inside rule. Inside means the cytosolic side.
+
+75
+00:04:57.190 --> 00:05:00.445
+N 端区域的长度和折叠状态也很重要。
+The length and folding of the N-terminal region matter too.
+
+76
+00:05:00.460 --> 00:05:04.560
+体积大的已折叠结构域很难跨膜。
+A bulky folded domain is hard to move across the membrane.
+
+77
+00:05:05.920 --> 00:05:09.645
+有些信号锚以相反的朝向插入。
+Some signal anchors insert with the opposite orientation.
+
+78
+00:05:09.660 --> 00:05:14.495
+一段短而柔软的 N 端尾部可以进入腔内。
+A short, flexible N-terminal tail can cross into the lumen.
+
+79
+00:05:14.510 --> 00:05:20.205
+内质网膜蛋白复合物 EMC 具有插入酶活性，
+An insertase called the ER membrane protein complex, or EMC,
+
+80
+00:05:20.220 --> 00:05:22.975
+能帮助这段尾部穿过脂双层。
+can help this tail cross the bilayer.
+
+81
+00:05:22.990 --> 00:05:28.415
+锚留在膜中，C 端朝向胞质。
+The anchor stays in the membrane. The C terminus faces the cytosol.
+
+82
+00:05:28.430 --> 00:05:33.445
+把这种 III 型蛋白与 LDL 受体放在一起。
+Compare this type three protein with the type one LDL receptor.
+
+83
+00:05:33.460 --> 00:05:39.260
+两者朝向相同，只有 LDL 受体切掉了信号肽。
+Same orientation. Only the LDL receptor lost a signal peptide.
+
+84
+00:05:40.620 --> 00:05:44.555
+如果一条链多次穿膜呢？
+What if the chain crosses the membrane many times?
+
+85
+00:05:44.570 --> 00:05:48.275
+设这条链的 N 端在胞质侧。
+Start with its N terminus in the cytosol.
+
+86
+00:05:48.290 --> 00:05:51.185
+沿第一根螺旋向下，到达腔侧。
+Trace the first helix down into the lumen.
+
+87
+00:05:51.200 --> 00:05:55.405
+沿着环走过下一根螺旋，就回到胞质侧。
+Follow the loop, then trace the next helix back to the cytosol.
+
+88
+00:05:55.420 --> 00:05:58.205
+每完整穿膜一次，就换到另一侧。
+Each full crossing switches sides.
+
+89
+00:05:58.220 --> 00:06:02.135
+装配时，相邻的螺旋可以成对协作，
+During assembly, neighboring helices can work as a pair,
+
+90
+00:06:02.150 --> 00:06:06.650
+更大的多跨膜蛋白转位复合物也能参与。
+with help from a larger complex called the multipass translocon.
+
+91
+00:06:08.010 --> 00:06:11.735
+用外排药物的 P 糖蛋白试一试。
+Try this on the drug pump P-glycoprotein.
+
+92
+00:06:11.750 --> 00:06:14.205
+它的 N 端朝向胞质。
+Its N terminus faces the cytosol.
+
+93
+00:06:14.220 --> 00:06:17.345
+穿膜六次，链回到胞质侧，
+Six crossings bring the chain back to that side,
+
+94
+00:06:17.360 --> 00:06:20.575
+在这里形成第一个 ATP 结合域。
+where it forms the first ATP-binding domain.
+
+95
+00:06:20.590 --> 00:06:22.905
+再穿六次，又回到同一侧。
+Six more bring it back again.
+
+96
+00:06:22.920 --> 00:06:28.750
+两个 ATP 结合域和肽链两端都朝向胞质。
+Both ATP-binding domains and both ends of the chain face the cytosol.
+
+97
+00:06:30.110 --> 00:06:32.565
+现在再看开场的两种受体。
+Now return to our two receptors.
+
+98
+00:06:32.580 --> 00:06:37.075
+运输囊泡出芽时，内质网腔内的结构域进入囊泡内部。
+When a vesicle buds, the parts in the ER lumen end up inside it.
+
+99
+00:06:37.090 --> 00:06:41.715
+胞质尾留在囊泡外，仍面对胞质。
+The cytosolic tails stay outside the vesicle, facing the cytosol.
+
+100
+00:06:41.730 --> 00:06:45.755
+受体经过高尔基体时仍保持这个朝向。
+The receptors keep that orientation as they travel through the Golgi.
+
+101
+00:06:45.770 --> 00:06:51.205
+运输载体与质膜融合，内腔与细胞外相通。
+A carrier fuses with the plasma membrane. Its lumen opens to the outside.
+
+102
+00:06:51.220 --> 00:06:54.335
+从细胞外能接触到哪一端？
+Which end can you reach from outside the cell?
+
+103
+00:06:54.350 --> 00:06:56.855
+低密度脂蛋白受体的氨基端。
+The amino end of the LDL receptor.
+
+104
+00:06:56.870 --> 00:06:59.785
+转铁蛋白受体的羧基端。
+The carboxyl end of the transferrin receptor.
+
+105
+00:06:59.800 --> 00:07:04.710
+两条链各自在插入内质网膜时确定了朝向。
+Each chain acquired that orientation as it entered the ER membrane.
