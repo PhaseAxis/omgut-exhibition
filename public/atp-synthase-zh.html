@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATP 合酶如何工作？ · PhaseAxis</title>
+<meta name="description" content="质子穿过线粒体内膜，远处的一个口袋随之打开，释放出 ATP。隔着这么一段距离，两个动作是怎样联系起来的？">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/atp-synthase-zh.html">
+<meta property="og:title" content="ATP 合酶如何工作？ · PhaseAxis">
+<meta property="og:description" content="质子穿过线粒体内膜，远处的一个口袋随之打开，释放出 ATP。隔着这么一段距离，两个动作是怎样联系起来的？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu03/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/atp-synthase-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/atp-synthase.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/atp-synthase-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/atp-synthase.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="atp-synthase.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>ATP 合酶如何工作？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">质子穿过线粒体内膜，远处的一个口袋随之打开，释放出 ATP。隔着这么一段距离，两个动作是怎样联系起来的？</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 03 期 · 7:16</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu03/cover-16x9.zh-Hans.webp" aria-label="ATP 合酶如何工作？" aria-describedby="film-info">
+<source src="media/shu03/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu03/en.vtt">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu03/zh-Hans.vtt" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu03/zh-en.vtt">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>释放 ATP 的口袋</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>质子动力势从哪里来？</button><button type="button" data-time="42"><time datetime="PT42S">0:42</time>中央轴与外周柄</button><button type="button" data-time="67"><time datetime="PT67S">1:07</time>八个 c 亚基围成环</button><button type="button" data-time="89"><time datetime="PT89S">1:29</time>错开的两条半通道</button><button type="button" data-time="109"><time datetime="PT109S">1:49</time>跟踪第 58 位谷氨酸</button><button type="button" data-time="130"><time datetime="PT130S">2:10</time>电荷怎样影响旋转？</button><button type="button" data-time="154"><time datetime="PT154S">2:34</time>向基质释放质子</button><button type="button" data-time="181"><time datetime="PT181S">3:01</time>从基质看旋转方向</button><button type="button" data-time="204"><time datetime="PT204S">3:24</time>三个催化位点</button><button type="button" data-time="225"><time datetime="PT225S">3:45</time>结合变化模型</button><button type="button" data-time="253"><time datetime="PT253S">4:13</time>有了 ATP，为什么还要转？</button><button type="button" data-time="276"><time datetime="PT276S">4:36</time>三个口袋轮换分工</button><button type="button" data-time="297"><time datetime="PT297S">4:57</time>八个位点与三个口袋怎样配合？</button><button type="button" data-time="323"><time datetime="PT323S">5:23</time>一圈的质子与 ATP 收支</button><button type="button" data-time="354"><time datetime="PT354S">5:54</time>反向运行与 IF₁</button><button type="button" data-time="379"><time datetime="PT379S">6:19</time>溶酶体上的质子泵</button><button type="button" data-time="400"><time datetime="PT400S">6:40</time>同时看膜和催化头</button><button type="button" data-time="418"><time datetime="PT418S">6:58</time>参考文献与结构来源</button></div></details>
+<noscript><a href="media/shu03/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>先看质子为什么往回走</h2><p>电子沿呼吸链传递时，复合物 I、III 和 IV 利用释放的部分能量，把质子从线粒体基质泵向膜间隙。相对于膜的另一侧，基质侧电势更低，通常也略偏碱。这两种差异都推动质子返回基质，共同形成质子动力势。</p><p>质子返回基质的一条路径经过 ATP 合酶的膜内部分 Fₒ。这里有一圈小蛋白，每个称为 c 亚基。影片采用牛心线粒体的酶，环上一共有八个 c 亚基。紧贴环外缘的 a 亚基提供两条可通水的半通道，一条开向膜间隙，另一条开向基质。它们在环上的端点彼此错开。</p>
+<h2>质子为什么要绕行？</h2><p>找到片中标成金色的亚基。它来到入口时，第 58 位谷氨酸的侧链可以接受一个质子。原来带负电的羧酸根变成了中性的羧基，朝向膜内疏水环境所需的能量就小得多。随着环转动，这个位点要绕行大半圈才来到出口。</p><p>在出口，局部环境有利于质子释放到基质中。a 亚基中带正电的精氨酸参与隔开两条通路，也有助于释放质子。环本身一直有微小的热运动。在足够的质子动力势下，质子的结合与释放使环产生朝合成方向的净转动。</p>
+<figure><img src="media/shu03/glutamate.webp" loading="lazy" width="1440" height="810" alt="金色 c 亚基上的第 58 位谷氨酸，侧链带负电。">
+<figcaption>跟住环上的一个位点。在入口，COO⁻ 可以接受一个质子，变成 COOH。</figcaption></figure><h2>先确定你站在哪一侧</h2><p>到 3 分 10 秒，镜头从基质朝线粒体内膜看。合成 ATP 时，从这里看中央轴逆时针旋转。换到膜的另一侧，同一个动作看起来就成了顺时针。外周柄支撑着头部，抵抗中央轴施加的转矩。</p><p>在头部 F₁，三个 α 亚基和三个 β 亚基交替排列。每个催化位点都位于 α 与 β 的界面，口袋主要由 β 构成。盯住绿色的 β 亚基。当形状不对称的 γ 亚基在中央转动时，这个 β 仍然留在头部的同一侧。</p>
+<figure><img src="media/shu03/rotation.webp" loading="lazy" width="1440" height="810" alt="从基质侧看中央轴和环绕它的 α、β 亚基。">
+<figcaption>从基质朝膜看，合成 ATP 时中央轴逆时针转动。</figcaption></figure><h2>已经形成 ATP，为什么还要转？</h2><p>结合变化模型把一个口袋的循环概括为开放、松结合、紧结合三种状态。ADP 和无机磷酸结合到位点上，镁离子帮助核苷酸定位。口袋收紧，稳定在这里形成的 ATP。此刻，刚生成的 ATP 还被牢牢抓在口袋里。</p><p>轴继续转动，口袋打开，对 ATP 的亲和力下降，产物才能扩散到基质中。三个口袋同时处在不同阶段。每转约 120 度，它们就轮换一次分工。转完一整圈，每个口袋各释放一个 ATP。</p>
+<figure><img src="media/shu03/pocket.webp" loading="lazy" width="1440" height="810" alt="ATP 结合在 α 和 β 亚基的界面处。">
+<figcaption>紧结合的口袋抓住 ATP，轴继续转动有助于产物释放。</figcaption></figure><h2>转一整圈再算</h2><p>环上八个质子结合位点相隔 45 度，催化头上却只有三个轮换工作的口袋。蛋白质局部可以发生小幅弹性形变，让两端在步幅不同的情况下仍能协同工作。紧密耦联时，这个 c₈ 环转一圈，八个质子跨膜，三个 ATP 释放。</p><p>平均下来，每个 ATP 对应约 2.7 个质子。这个平均值只算这套酶本身。其他物种的环大小可能不同，供应底物和输出 ATP 也另有能量代价。</p>
+<h2>当 ATP 反过来驱动转子</h2><p>当质子动力势降得足够低，又有 ATP 可用时，线粒体 ATP 合酶可以反向运行。ATP 水解驱动质子排出基质，抑制蛋白 IF₁ 可以限制这种 ATP 损耗。</p><p>在溶酶体膜上，另一种相关的 V 型 ATP 酶平时就靠水解 ATP 来驱动旋转。水解发生在胞质侧，膜内部分将质子泵入溶酶体腔，帮助维持腔内酸性。</p>
+<h2>哪些细节来自结构数据？</h2><p>用于配准的三份牛源结构都含有 IF₁。合成镜头中隐去了它，在受抑状态中再把它显示出来。人源 V 型泵的画面省略了结构中结合的细菌蛋白 SidK。蛋白质的空间形态以原子坐标为依据，构象之间的连续变化、质子传递、配体路径和时间尺度是教学示意。影片采用合成英文旁白。</p>
+<aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1073/pnas.2013998117">Spikes et al. · Structure of the dimeric ATP synthase from bovine mitochondria</a></li><li><a href="https://doi.org/10.1073/pnas.1011099107">Watt et al. · Bioenergetic cost of making an adenosine triphosphate molecule in animal mitochondria</a></li><li><a href="https://doi.org/10.1038/370621a0">Abrahams et al. · Bovine F₁ structure</a></li><li><a href="https://doi.org/10.1146/annurev.biochem.66.1.717">Boyer · The ATP synthase and binding change</a></li><li><a href="https://doi.org/10.1021/acs.jpclett.1c03358">Marciniak et al. · Directionality of the Fₒ motor</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/10225416/">Junge et al. · Elastic coupling</a></li><li><a href="https://doi.org/10.1038/s41467-023-37182-9">Kobayashi et al. · ATPase inhibitory factor 1</a></li><li><a href="https://doi.org/10.1016/j.molcel.2020.09.029">Wang et al. · Human V-ATPase</a></li><li><a href="https://www.rcsb.org/structure/6ZPO">RCSB PDB · 6ZPO</a></li><li><a href="https://www.rcsb.org/structure/6ZQM">RCSB PDB · 6ZQM</a></li><li><a href="https://www.rcsb.org/structure/6ZQN">RCSB PDB · 6ZQN</a></li><li><a href="https://www.rcsb.org/structure/1BMF">RCSB PDB · 1BMF</a></li><li><a href="https://www.rcsb.org/structure/6WM2">RCSB PDB · 6WM2</a></li></ul></aside><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="atp-synthase.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

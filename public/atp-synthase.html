@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does ATP synthase work? · PhaseAxis</title>
+<meta name="description" content="Protons cross a membrane. Some distance away, a pocket opens and releases ATP. What connects these two events?">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/atp-synthase.html">
+<meta property="og:title" content="How does ATP synthase work? · PhaseAxis">
+<meta property="og:description" content="Protons cross a membrane. Some distance away, a pocket opens and releases ATP. What connects these two events?">
+<meta property="og:image" content="https://phaseaxis.org/media/shu03/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/atp-synthase.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/atp-synthase.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/atp-synthase-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/atp-synthase.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="atp-synthase-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>How does ATP synthase work?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">Protons cross a membrane. Some distance away, a pocket opens and releases ATP. What connects these two events?</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 03 · 7:16</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu03/cover-16x9.en.webp" aria-label="How does ATP synthase work?" aria-describedby="film-info">
+<source src="media/shu03/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu03/en.vtt">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu03/zh-Hans.vtt">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu03/zh-en.vtt">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>The pocket that releases ATP</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>The proton motive force</button><button type="button" data-time="42"><time datetime="PT42S">0:42</time>A shaft and a brace</button><button type="button" data-time="67"><time datetime="PT67S">1:07</time>Eight subunits in a ring</button><button type="button" data-time="89"><time datetime="PT89S">1:29</time>Two offset half-channels</button><button type="button" data-time="109"><time datetime="PT109S">1:49</time>Follow glutamate 58</button><button type="button" data-time="130"><time datetime="PT130S">2:10</time>How charge affects rotation</button><button type="button" data-time="154"><time datetime="PT154S">2:34</time>Release into the matrix</button><button type="button" data-time="181"><time datetime="PT181S">3:01</time>Which way does the shaft turn?</button><button type="button" data-time="204"><time datetime="PT204S">3:24</time>The three catalytic sites</button><button type="button" data-time="225"><time datetime="PT225S">3:45</time>The binding change model</button><button type="button" data-time="253"><time datetime="PT253S">4:13</time>Why keep turning?</button><button type="button" data-time="276"><time datetime="PT276S">4:36</time>Three pockets trade roles</button><button type="button" data-time="297"><time datetime="PT297S">4:57</time>Eight sites and three pockets</button><button type="button" data-time="323"><time datetime="PT323S">5:23</time>Counting one full turn</button><button type="button" data-time="354"><time datetime="PT354S">5:54</time>Running in reverse</button><button type="button" data-time="379"><time datetime="PT379S">6:19</time>The lysosomal proton pump</button><button type="button" data-time="400"><time datetime="PT400S">6:40</time>Watch both ends at once</button><button type="button" data-time="418"><time datetime="PT418S">6:58</time>References and structures</button></div></details>
+<noscript><a href="media/shu03/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>Follow the charge</h2><p>As electrons move along the respiratory chain, complexes I, III and IV use some of the released energy to pump protons from the mitochondrial matrix toward the intermembrane space. The matrix becomes electrically negative relative to the other side and usually a little more alkaline. Both differences favor proton entry into the matrix. Together they provide the proton motive force.</p><p>One route back passes through the membrane sector of ATP synthase, Fₒ. At its heart is a ring of small proteins called c subunits. In the bovine heart enzyme shown here, there are eight. Beside the ring, subunit a provides two water-accessible paths. One opens to the intermembrane space, the other to the matrix. The paths reach the ring at different positions.</p>
+<h2>A long way around</h2><p>Find the gold subunit in the film. At the inlet, the side chain of glutamate 58 can accept a proton. Its negatively charged carboxylate becomes neutral, making it much less costly to face the oily interior of the membrane. As the ring turns, this site travels most of the way around before meeting the outlet.</p><p>At the outlet, the local environment favors proton release into the matrix. A positively charged arginine in subunit a helps separate the two paths and promotes release. The ring fluctuates with thermal motion. Under a sufficient proton motive force, binding and release favor net rotation in the direction that drives ATP synthesis.</p>
+<figure><img src="media/shu03/glutamate.webp" loading="lazy" width="1440" height="810" alt="Glutamate 58 on the gold c subunit, with its negatively charged side chain.">
+<figcaption>Follow one site on the ring. At the inlet, COO⁻ can take up a proton to form COOH.</figcaption></figure><h2>Fix your viewpoint</h2><p>At 3:10, look from the matrix toward the inner membrane. During synthesis the central shaft turns counterclockwise from this viewpoint. Look from the opposite side and the same motion appears clockwise. The peripheral stalk braces the head against the torque of the shaft.</p><p>In the head, F₁, three α subunits alternate with three β subunits. Each catalytic site lies at an α–β interface, with most of the pocket formed by β. Follow the green β subunit. It stays on the same side of the head as the asymmetric γ subunit turns inside it.</p>
+<figure><img src="media/shu03/rotation.webp" loading="lazy" width="1440" height="810" alt="Matrix-side view of the shaft and the surrounding ring of α and β subunits.">
+<figcaption>Looking from the matrix, the shaft turns counterclockwise during synthesis.</figcaption></figure><h2>ATP has formed. Why keep turning?</h2><p>In the binding change model, one pocket cycles through open, loose and tight states. ADP and inorganic phosphate bind, and magnesium helps position the nucleotide. As the pocket tightens, it stabilizes the ATP formed there. The newly made ATP is still held firmly.</p><p>Further rotation opens the pocket and lowers its affinity for ATP. The product can now diffuse into the matrix. The three pockets work out of phase. Roughly every 120 degrees they trade roles, so each pocket releases one ATP over a full turn.</p>
+<figure><img src="media/shu03/pocket.webp" loading="lazy" width="1440" height="810" alt="ATP held at the interface between α and β subunits.">
+<figcaption>The tight pocket holds ATP. Further rotation helps release it.</figcaption></figure><h2>Count a complete revolution</h2><p>Eight binding sites on the ring are spaced 45 degrees apart. The catalytic head has a threefold rhythm. Small elastic deformations allow these motions to stay coupled even when their individual steps differ. With tight coupling, a complete turn of this c₈ ring transfers eight protons and yields three ATP molecules.</p><p>The ratio of about 2.7 protons per ATP is an average for this enzyme. Ring size varies across species. Supplying substrates and exporting ATP also have energetic costs that this count leaves out.</p>
+<h2>When ATP powers the rotor</h2><p>If the proton motive force falls sufficiently and ATP is available, mitochondrial ATP synthase can reverse. Hydrolyzing ATP drives proton export from the matrix. The inhibitor IF₁ can limit this loss of ATP.</p><p>In a lysosome, a related V-type ATPase normally uses ATP hydrolysis on the cytosolic side to drive rotation. Its membrane sector pumps protons into the lumen, helping maintain an acidic interior.</p>
+<h2>What the structures show</h2><p>The three bovine structures used for alignment contained IF₁. The film omits it during synthesis and shows it in the inhibited state. The human V-type pump is shown without the bound bacterial protein SidK. The atomic models constrain the geometry. Motion between poses, proton transfer, ligand paths and timing are illustrations. The English narration is synthesized.</p>
+<aside><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1073/pnas.2013998117">Spikes et al. · Structure of the dimeric ATP synthase from bovine mitochondria</a></li><li><a href="https://doi.org/10.1073/pnas.1011099107">Watt et al. · Bioenergetic cost of making an adenosine triphosphate molecule in animal mitochondria</a></li><li><a href="https://doi.org/10.1038/370621a0">Abrahams et al. · Bovine F₁ structure</a></li><li><a href="https://doi.org/10.1146/annurev.biochem.66.1.717">Boyer · The ATP synthase and binding change</a></li><li><a href="https://doi.org/10.1021/acs.jpclett.1c03358">Marciniak et al. · Directionality of the Fₒ motor</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/10225416/">Junge et al. · Elastic coupling</a></li><li><a href="https://doi.org/10.1038/s41467-023-37182-9">Kobayashi et al. · ATPase inhibitory factor 1</a></li><li><a href="https://doi.org/10.1016/j.molcel.2020.09.029">Wang et al. · Human V-ATPase</a></li><li><a href="https://www.rcsb.org/structure/6ZPO">RCSB PDB · 6ZPO</a></li><li><a href="https://www.rcsb.org/structure/6ZQM">RCSB PDB · 6ZQM</a></li><li><a href="https://www.rcsb.org/structure/6ZQN">RCSB PDB · 6ZQN</a></li><li><a href="https://www.rcsb.org/structure/1BMF">RCSB PDB · 1BMF</a></li><li><a href="https://www.rcsb.org/structure/6WM2">RCSB PDB · 6WM2</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="atp-synthase.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

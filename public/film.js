@@ -1,9 +1,10 @@
 (() => {
   const root = document.getElementById('watch');
   const video = root.querySelector('video');
-  const [portrait, landscape] = video.querySelectorAll('source');
+  const portrait = video.querySelector('source[media], source[data-format="9x16"]');
+  const landscape = video.querySelector('source:not([media]):not([data-format="9x16"])');
   const landscapePoster = video.poster;
-  const vertical = matchMedia(portrait.media);
+  const vertical = portrait && landscape ? matchMedia(portrait.media) : null;
   const formats = root.querySelector('.formats');
   const chapters = root.querySelector('.chapters');
   const start = root.querySelector('.start-film');
@@ -74,7 +75,7 @@
   });
   video.addEventListener('loadedmetadata', syncTracks);
   video.addEventListener('emptied', () => captionBox.replaceChildren());
-  const selected = () => vertical.matches ? '9x16' : '16x9';
+  const selected = () => !landscape || vertical?.matches ? '9x16' : '16x9';
   let manual = false;
   let resume;
 
@@ -86,7 +87,7 @@
     const rate = video.playbackRate;
     root.dataset.format = format;
     video.poster = source.dataset.poster || landscapePoster;
-    for (const button of formats.children) {
+    for (const button of formats?.children ?? []) {
       button.setAttribute('aria-pressed', button.dataset.format === format);
     }
     screen.classList.toggle('show-cover', !position && !playing);
@@ -113,7 +114,8 @@
 
   loadFormat(selected());
   syncTracks();
-  formats.hidden = chapters.hidden = false;
+  if (formats) formats.hidden = !vertical;
+  chapters.hidden = false;
   start.addEventListener('click', () => { video.focus({preventScroll:true}); play(); });
   function showFilm() {
     screen.classList.remove('show-cover');
@@ -123,14 +125,14 @@
   video.addEventListener('seeked', showFilm);
   video.addEventListener('ended', () => { start.hidden = false; });
   video.addEventListener('error', () => { start.hidden = true; });
-  for (const button of formats.children) {
+  for (const button of formats?.children ?? []) {
     button.addEventListener('click', () => {
       manual = true;
       loadFormat(button.dataset.format);
     });
   }
   // Keep an active session stable on rotation and when entering fullscreen.
-  vertical.addEventListener('change', () => {
+  vertical?.addEventListener('change', () => {
     if (!manual && video.paused && !video.currentTime) loadFormat(selected());
   });
   for (const jump of chapters.querySelectorAll('button')) {
