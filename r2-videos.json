@@ -31,9 +31,8 @@
     "tracks": "0a18742a8e233f69"
   },
   "media/shu06/16x9.mp4": {
-    "bytes": 127055305,
-    "sha256": "09da5ecf3f25608abd14013e0eab033262f062aa2c285cd1ded021c4aab0fe87",
-    "object": "media/shu06/09da5ecf3f25608abd14013e0eab033262f062aa2c285cd1ded021c4aab0fe87/16x9.mp4",
-    "tracks": "2e976f835c2a3dd6"
+    "bytes": 127048643,
+    "sha256": "4f9857151c93e564d2de146f03e5ae177da1e78a01c42bb3669e31a689003645",
+    "object": "media/shu06/4f9857151c93e564d2de146f03e5ae177da1e78a01c42bb3669e31a689003645/16x9.mp4"
   }
 }
