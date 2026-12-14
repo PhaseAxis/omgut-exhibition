@@ -2,7 +2,7 @@
   const root = document.getElementById('watch');
   const video = root.querySelector('video');
   const [portrait, landscape] = video.querySelectorAll('source');
-  const small = matchMedia(portrait.media);
+  const vertical = matchMedia(portrait.media);
   const formats = root.querySelector('.formats');
   const chapters = root.querySelector('.chapters');
   const start = root.querySelector('.start-film');
@@ -73,13 +73,13 @@
   });
   video.addEventListener('loadedmetadata', syncTracks);
   video.addEventListener('emptied', () => captionBox.replaceChildren());
-  const selected = () => small.matches ? '9x16' : '16x9';
+  const selected = () => vertical.matches ? '9x16' : '16x9';
   let manual = false;
   let resume;
 
   function loadFormat(format) {
     if (root.dataset.format === format) return;
-    const src = format === '9x16' ? portrait.src : landscape.src;
+    const source = format === '9x16' ? portrait : landscape;
     const position = video.ended ? 0 : video.currentTime;
     const playing = !video.paused;
     const rate = video.playbackRate;
@@ -87,10 +87,10 @@
     for (const button of formats.children) {
       button.setAttribute('aria-pressed', button.dataset.format === format);
     }
-    video.poster = src.replace(/\.mp4$/, '.webp');
+    screen.classList.toggle('show-cover', !position && !playing);
     if (resume) video.removeEventListener('loadedmetadata', resume);
     video.preload = position ? 'metadata' : 'none';
-    video.src = src;
+    video.src = source.src;
     if (position || playing) {
       resume = () => {
         video.currentTime = Math.min(position, video.duration);
@@ -113,8 +113,12 @@
   syncTracks();
   formats.hidden = chapters.hidden = false;
   start.addEventListener('click', () => { video.focus({preventScroll:true}); play(); });
-  video.addEventListener('play', () => { start.hidden = true; });
-  video.addEventListener('seeked', () => { start.hidden = true; });
+  function showFilm() {
+    screen.classList.remove('show-cover');
+    start.hidden = true;
+  }
+  video.addEventListener('playing', showFilm);
+  video.addEventListener('seeked', showFilm);
   video.addEventListener('ended', () => { start.hidden = false; });
   video.addEventListener('error', () => { start.hidden = true; });
   for (const button of formats.children) {
@@ -124,7 +128,7 @@
     });
   }
   // Keep an active session stable on rotation and when entering fullscreen.
-  small.addEventListener('change', () => {
+  vertical.addEventListener('change', () => {
     if (!manual && video.paused && !video.currentTime) loadFormat(selected());
   });
   for (const jump of chapters.querySelectorAll('button')) {
