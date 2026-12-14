@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does a Cell Know When a Protein Is Properly Folded? · PhaseAxis</title>
+<meta name="description" content="Two copies of the same protein carry identical trees of eleven sugars. One can leave the endoplasmic reticulum. Why does the other get a glucose back?">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/er-glycoprotein-quality-control.html">
+<meta property="og:title" content="How Does a Cell Know When a Protein Is Properly Folded? · PhaseAxis">
+<meta property="og:description" content="Two copies of the same protein carry identical trees of eleven sugars. One can leave the endoplasmic reticulum. Why does the other get a glucose back?">
+<meta property="og:image" content="https://phaseaxis.org/media/shu06/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/er-glycoprotein-quality-control.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/er-glycoprotein-quality-control.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/er-glycoprotein-quality-control-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/er-glycoprotein-quality-control.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="er-glycoprotein-quality-control-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>How Does a Cell Know When a Protein Is Properly Folded?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">Two copies of the same protein carry identical trees of eleven sugars. One can leave the endoplasmic reticulum. Why does the other get a glucose back?</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 06 · 8:15</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu06/cover-16x9.en.webp" aria-label="How Does a Cell Know When a Protein Is Properly Folded?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu06/09da5ecf3f25608abd14013e0eab033262f062aa2c285cd1ded021c4aab0fe87/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu06/en.vtt?v=2e976f835c2a3dd6">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu06/zh-Hans.vtt?v=2e976f835c2a3dd6">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu06/zh-en.vtt?v=2e976f835c2a3dd6">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Two copies</button><button type="button" data-time="28"><time datetime="PT28S">0:28</time>The lipid anchor</button><button type="button" data-time="55"><time datetime="PT55S">0:55</time>Seven sugars cross</button><button type="button" data-time="82"><time datetime="PT82S">1:22</time>Two branches</button><button type="button" data-time="112"><time datetime="PT112S">1:52</time>Three glucoses</button><button type="button" data-time="142"><time datetime="PT142S">2:22</time>Transfer to Asn</button><button type="button" data-time="179"><time datetime="PT179S">2:59</time>Two cuts</button><button type="button" data-time="212"><time datetime="PT212S">3:32</time>The binding groove</button><button type="button" data-time="243"><time datetime="PT243S">4:03</time>The last glucose</button><button type="button" data-time="270"><time datetime="PT270S">4:30</time>UGGT1</button><button type="button" data-time="305"><time datetime="PT305S">5:05</time>Export or another round</button><button type="button" data-time="332"><time datetime="PT332S">5:32</time>Branch B</button><button type="button" data-time="363"><time datetime="PT363S">6:03</time>An exposed mannose</button><button type="button" data-time="397"><time datetime="PT397S">6:37</time>ER-associated degradation</button><button type="button" data-time="432"><time datetime="PT432S">7:12</time>The fate of the glycan</button><button type="button" data-time="463"><time datetime="PT463S">7:43</time>References and structures</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu06/09da5ecf3f25608abd14013e0eab033262f062aa2c285cd1ded021c4aab0fe87/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>Look below the sugars</h2><p>Follow a single occupied site on a soluble mammalian glycoprotein. Each copy starts this comparison with nine mannoses and two N-acetylglucosamines. Look below the point of attachment. On one copy a normally buried patch of the polypeptide remains exposed. That difference can determine whether a new glucose is added.</p>
+<figure><img src="media/shu06/pair.webp" loading="lazy" width="1440" height="810" alt="Two proteins with different folds.">
+<figcaption>00:21 · A glucose has just returned to the right-hand copy.</figcaption></figure><h2>Which seven sugars cross the membrane?</h2><p>A lipid called dolichol anchors the precursor. On the cytosolic side, the first donor supplies GlcNAc together with a phosphate. A second GlcNAc joins it. Five mannoses from GDP-mannose follow. The lipid-linked tree crosses to the lumen as one unit. Count two blue squares and five green circles. The phosphate bridge stays out of the count.</p>
+<figure><img src="media/shu06/flip.webp" loading="lazy" width="1440" height="810" alt="Seven sugars on dolichol.">
+<figcaption>01:10 · The tree just before it crosses the ER membrane.</figcaption></figure><h2>One enzyme visits two branches</h2><p>On the lumenal side, ALG3 and ALG9 extend branch B. ALG12 starts branch C, and ALG9 acts again. Three glucose residues then extend arm A. Read their linkages in the order of addition, α1→3, α1→3 and α1→2. Each of these seven new sugars arrives on its own lipid donor.</p><p>Beside Sec61, an oligosaccharyltransferase containing STT3A can transfer the entire precursor to the side-chain nitrogen of asparagine. The common sequence Asn–X–Ser/Thr, with X other than proline, marks a possible site. Some sites remain empty.</p>
+<figure><img src="media/shu06/donor.webp" loading="lazy" width="1440" height="810" alt="Fourteen sugars on a lipid.">
+<figcaption>02:19 · Follow the three blue circles outwards on arm A.</figcaption></figure><h2>What does the chaperone recognize?</h2><p>Glucosidase I removes the outer glucose. Glucosidase II removes the next. A single glucose now caps three consecutive mannoses. These four sugars can fit the binding groove of calreticulin. Calnexin is its membrane-anchored relative. While a chaperone holds the glycan, ERp57 can help rearrange disulfide bonds in the protein. When the tip is accessible, glucosidase II can remove the final glucose.</p>
+<figure><img src="media/shu06/contact.webp" loading="lazy" width="1440" height="810" alt="The terminal tetrasaccharide.">
+<figcaption>03:28 · Four highlighted sugars within a chain of twelve.</figcaption></figure><h2>Why put glucose back?</h2><p>Both copies now have eleven sugars. UGGT1 can recognize a non-native surface and transfer a fresh glucose from UDP-glucose to arm A. The twelve-sugar glycan can bind a chaperone again. This distinction explains the opening scene. The enzyme senses a feature of the protein, and the chaperone recognizes the sugar it adds. There is no fixed number of rounds.</p>
+<figure><img src="media/shu06/retry.webp" loading="lazy" width="1440" height="810" alt="Calnexin and the reglucosylated substrate.">
+<figcaption>04:57 · The right-hand copy can bind a chaperone again.</figcaption></figure><h2>Which mannose is left exposed?</h2><p>Mannose trimming can overlap with folding. In the route shown, EDEM2 with TXNDC11 removes the cap on branch B. Trimming branch C by EDEM3 or EDEM1 exposes an α1→6-linked mannose that OS9 can recognize. Seven mannoses and two GlcNAc residues remain. The positions matter as much as the count.</p><p>For this substrate, part of the chain reaches the cytosol before ubiquitin is attached. The ATPase p97 helps extract the protein. Cytosolic NGLY1 can release the intact glycan as a glycosylamine, leaving aspartate in place of asparagine. The proteasome cuts the polypeptide into peptides. The substrate, motions and relative timing are illustrated.</p>
+<figure><img src="media/shu06/lectin.webp" loading="lazy" width="1440" height="810" alt="The exposed C arm and OS9.">
+<figcaption>06:33 · The α1→6 bond was already there. Contact is schematic.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK453020/">Essentials of Glycobiology · N-Glycans</a></li><li><a href="https://doi.org/10.1038/s42003-022-03066-9">Xiang et al. · ALG2</a></li><li><a href="https://doi.org/10.1038/s41589-026-02164-7">Alexander et al. · ALG9</a></li><li><a href="https://doi.org/10.1038/s41467-022-35067-x">Ramírez et al. · OST</a></li><li><a href="https://doi.org/10.1126/science.aar7899">Braunger et al. · Sec61 and OST</a></li><li><a href="https://doi.org/10.1038/srep20575">Satoh et al. · Glucosidase II</a></li><li><a href="https://doi.org/10.1074/jbc.M110.168294">Kozlov et al. · Calreticulin</a></li><li><a href="https://doi.org/10.1073/pnas.2621329123">Aparicio et al. · UGGT1</a></li><li><a href="https://doi.org/10.7554/eLife.53455">George et al. · EDEM2</a></li><li><a href="https://doi.org/10.7554/eLife.70357">George et al. · Mannose trimming</a></li><li><a href="https://doi.org/10.1038/s41467-026-68777-7">Lin et al. · OS9 and SEL1L</a></li><li><a href="https://iubmb.qmul.ac.uk/enzyme/EC3/5/1/52.html">IUBMB · EC 3.5.1.52</a></li><li><a href="https://www.rcsb.org/structure/6FTI">RCSB PDB · 6FTI</a></li><li><a href="https://www.rcsb.org/structure/8AGB">RCSB PDB · 8AGB</a></li><li><a href="https://www.rcsb.org/structure/1JHN">RCSB PDB · 1JHN</a></li><li><a href="https://www.rcsb.org/structure/3O0W">RCSB PDB · 3O0W</a></li><li><a href="https://www.rcsb.org/structure/5DL0">RCSB PDB · 5DL0</a></li><li><a href="https://www.rcsb.org/structure/9TV4">RCSB PDB · 9TV4</a></li><li><a href="https://www.rcsb.org/structure/9OG0">RCSB PDB · 9OG0</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="er-glycoprotein-quality-control.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

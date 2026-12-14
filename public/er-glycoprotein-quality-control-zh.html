@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>细胞如何判断一个蛋白质折叠正确了？ · PhaseAxis</title>
+<meta name="description" content="同一个蛋白质的两份拷贝，在同一位点都挂着一棵十一糖的树。一份可以离开内质网，另一份为什么又被补上一颗葡萄糖？">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/er-glycoprotein-quality-control-zh.html">
+<meta property="og:title" content="细胞如何判断一个蛋白质折叠正确了？ · PhaseAxis">
+<meta property="og:description" content="同一个蛋白质的两份拷贝，在同一位点都挂着一棵十一糖的树。一份可以离开内质网，另一份为什么又被补上一颗葡萄糖？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu06/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/er-glycoprotein-quality-control-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/er-glycoprotein-quality-control.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/er-glycoprotein-quality-control-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/er-glycoprotein-quality-control.html">
+<link rel="stylesheet" href="meadow.css?v=9">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="er-glycoprotein-quality-control.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>细胞如何判断一个蛋白质折叠正确了？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">同一个蛋白质的两份拷贝，在同一位点都挂着一棵十一糖的树。一份可以离开内质网，另一份为什么又被补上一颗葡萄糖？</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 06 期 · 8:15</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu06/cover-16x9.zh-Hans.webp" aria-label="细胞如何判断一个蛋白质折叠正确了？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu06/09da5ecf3f25608abd14013e0eab033262f062aa2c285cd1ded021c4aab0fe87/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu06/en.vtt?v=2e976f835c2a3dd6">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu06/zh-Hans.vtt?v=2e976f835c2a3dd6" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu06/zh-en.vtt?v=2e976f835c2a3dd6">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>同样的十一颗糖</button><button type="button" data-time="28"><time datetime="PT28S">0:28</time>脂质载体与前两颗糖</button><button type="button" data-time="55"><time datetime="PT55S">0:55</time>七糖翻膜</button><button type="button" data-time="82"><time datetime="PT82S">1:22</time>B、C 两条分支</button><button type="button" data-time="112"><time datetime="PT112S">1:52</time>A 臂上的三颗葡萄糖</button><button type="button" data-time="142"><time datetime="PT142S">2:22</time>整树转移给 Asn</button><button type="button" data-time="179"><time datetime="PT179S">2:59</time>先剪两次</button><button type="button" data-time="212"><time datetime="PT212S">3:32</time>伴侣识别四糖</button><button type="button" data-time="243"><time datetime="PT243S">4:03</time>最后一颗葡萄糖</button><button type="button" data-time="270"><time datetime="PT270S">4:30</time>感知折叠与重新加糖</button><button type="button" data-time="305"><time datetime="PT305S">5:05</time>离开还是再试一次</button><button type="button" data-time="332"><time datetime="PT332S">5:32</time>修剪 B 臂</button><button type="button" data-time="363"><time datetime="PT363S">6:03</time>C 臂露出的甘露糖</button><button type="button" data-time="397"><time datetime="PT397S">6:37</time>内质网相关降解</button><button type="button" data-time="432"><time datetime="PT432S">7:12</time>糖与肽链的去向</button><button type="button" data-time="463"><time datetime="PT463S">7:43</time>参考文献与结构来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu06/09da5ecf3f25608abd14013e0eab033262f062aa2c285cd1ded021c4aab0fe87/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>先看糖链下方</h2><p>在哺乳动物内质网腔里，我们只跟踪一种可溶性糖蛋白上已经接糖的一个位点。比较开始时，两份拷贝都带着九颗甘露糖和两颗 N-乙酰葡萄糖胺。把目光移到连接点下方。右侧多肽有一块本应埋在内部的区域仍暴露在外，这会影响它是否被重新加糖。</p>
+<figure><img src="media/shu06/pair.webp" loading="lazy" width="1440" height="810" alt="折叠程度不同的两份蛋白质。">
+<figcaption>00:21 · 右侧刚刚补回一颗葡萄糖。</figcaption></figure><h2>翻膜时带着哪七颗糖？</h2><p>长醇把前体固定在膜上。胞质侧的第一份供体连同一枚磷酸一起转入第一颗 GlcNAc。第二颗 GlcNAc 接上，随后 GDP-甘露糖逐颗提供五颗甘露糖。整棵树随脂质翻向腔侧。数一数，两枚蓝方加五个绿圆，连接糖和脂质的两枚磷酸不计入糖数。</p>
+<figure><img src="media/shu06/flip.webp" loading="lazy" width="1440" height="810" alt="长醇上的七糖。">
+<figcaption>01:10 · 即将翻到腔侧的七颗糖。</figcaption></figure><h2>同一种酶先后到达两条分支</h2><p>在内质网腔侧，ALG3 和 ALG9 先延长 B 臂，ALG12 开始构建 C 臂，接着 ALG9 又来一次。三颗葡萄糖都加在 A 臂上，按加入顺序依次形成 α1→3、α1→3 和 α1→2 键。腔侧新添的这七颗糖各有自己的脂质供体。</p><p>在 Sec61 旁，含 STT3A 的寡糖基转移酶可以把十四糖整体转给天冬酰胺的侧链氮。Asn–X–Ser/Thr 是常见的候选序列，X 不能是脯氨酸。有些候选位点会被跳过。</p>
+<figure><img src="media/shu06/donor.webp" loading="lazy" width="1440" height="810" alt="脂质上的十四糖前体。">
+<figcaption>02:19 · 沿 A 臂向外读三个蓝圆。</figcaption></figure><h2>伴侣识别哪一段？</h2><p>葡萄糖苷酶 I 去掉最外侧的葡萄糖，葡萄糖苷酶 II 再去掉一颗。剩下的一颗葡萄糖与相邻的三颗甘露糖可以嵌入钙网蛋白的结合槽。它的近亲钙联蛋白锚定在膜上。伴侣结合糖链时，ERp57 可以协助重排蛋白质中的二硫键。末端再次可及时，葡萄糖苷酶 II 还能去掉最后一颗葡萄糖。</p>
+<figure><img src="media/shu06/contact.webp" loading="lazy" width="1440" height="810" alt="末端的四糖。">
+<figcaption>03:28 · 十二颗糖中被圈出的四颗。</figcaption></figure><h2>为什么又补一颗？</h2><p>现在两份拷贝都剩十一颗糖。UGGT1 可以识别蛋白质的非天然表面，从 UDP-葡萄糖取一颗新的葡萄糖加到 A 臂上。恢复十二糖的拷贝又有机会结合伴侣。这就解释了开场的分歧。酶感知蛋白质的构象，伴侣识别酶补回的糖。循环次数没有固定值。</p>
+<figure><img src="media/shu06/retry.webp" loading="lazy" width="1440" height="810" alt="钙联蛋白与重新加糖的底物。">
+<figcaption>04:57 · 右侧拷贝再次获得结合伴侣的机会。</figcaption></figure><h2>最后露出的是哪一颗甘露糖？</h2><p>修剪甘露糖可以与折叠交错进行。在片中这条路径上，EDEM2 与 TXNDC11 协作，先剪掉 B 臂的末端。EDEM3 或 EDEM1 再修剪 C 臂，露出 OS9 能识别的 α1→6 连接的甘露糖。七颗甘露糖加两颗 GlcNAc，一共九颗。留下的是哪七颗也很重要。</p><p>本例中，一段肽链先到达胞质侧，随后才接上泛素。ATP 酶 p97 帮助抽提出蛋白质。胞质中的 NGLY1 可以把整棵九糖树以糖基胺的形式释放，原位的天冬酰胺转为天冬氨酸。蛋白酶体把多肽切成短肽。底物、运动路径和相对用时均为教学示意。</p>
+<figure><img src="media/shu06/lectin.webp" loading="lazy" width="1440" height="810" alt="露出的 C 臂末端与 OS9。">
+<figcaption>06:33 · α1→6 键原本就存在。接触位置为示意。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK453020/">Essentials of Glycobiology · N-Glycans</a></li><li><a href="https://doi.org/10.1038/s42003-022-03066-9">Xiang et al. · ALG2</a></li><li><a href="https://doi.org/10.1038/s41589-026-02164-7">Alexander et al. · ALG9</a></li><li><a href="https://doi.org/10.1038/s41467-022-35067-x">Ramírez et al. · OST</a></li><li><a href="https://doi.org/10.1126/science.aar7899">Braunger et al. · Sec61 and OST</a></li><li><a href="https://doi.org/10.1038/srep20575">Satoh et al. · Glucosidase II</a></li><li><a href="https://doi.org/10.1074/jbc.M110.168294">Kozlov et al. · Calreticulin</a></li><li><a href="https://doi.org/10.1073/pnas.2621329123">Aparicio et al. · UGGT1</a></li><li><a href="https://doi.org/10.7554/eLife.53455">George et al. · EDEM2</a></li><li><a href="https://doi.org/10.7554/eLife.70357">George et al. · Mannose trimming</a></li><li><a href="https://doi.org/10.1038/s41467-026-68777-7">Lin et al. · OS9 and SEL1L</a></li><li><a href="https://iubmb.qmul.ac.uk/enzyme/EC3/5/1/52.html">IUBMB · EC 3.5.1.52</a></li><li><a href="https://www.rcsb.org/structure/6FTI">RCSB PDB · 6FTI</a></li><li><a href="https://www.rcsb.org/structure/8AGB">RCSB PDB · 8AGB</a></li><li><a href="https://www.rcsb.org/structure/1JHN">RCSB PDB · 1JHN</a></li><li><a href="https://www.rcsb.org/structure/3O0W">RCSB PDB · 3O0W</a></li><li><a href="https://www.rcsb.org/structure/5DL0">RCSB PDB · 5DL0</a></li><li><a href="https://www.rcsb.org/structure/9TV4">RCSB PDB · 9TV4</a></li><li><a href="https://www.rcsb.org/structure/9OG0">RCSB PDB · 9OG0</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持枢</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="枢的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="er-glycoprotein-quality-control.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

@@ -1,0 +1,433 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:07.195
+Inside the endoplasmic reticulum, or ER, are two copies of the same protein.
+
+2
+00:00:07.210 --> 00:00:11.395
+Look at the sugar chain attached to the same site on each copy.
+
+3
+00:00:11.410 --> 00:00:15.095
+Eleven sugars on the left. Eleven on the right.
+
+4
+00:00:15.110 --> 00:00:17.895
+One copy is ready to leave for the Golgi.
+
+5
+00:00:17.910 --> 00:00:21.095
+The other gets a single glucose added back.
+
+6
+00:00:21.110 --> 00:00:24.035
+What did the cell detect that we missed?
+
+7
+00:00:24.050 --> 00:00:27.670
+To find out, let's follow that sugar chain from the start.
+
+8
+00:00:29.030 --> 00:00:33.155
+Start on the side of the ER membrane that faces the cytosol.
+
+9
+00:00:33.170 --> 00:00:37.415
+A long lipid called dolichol anchors the growing sugar chain.
+
+10
+00:00:37.430 --> 00:00:40.125
+It starts with one phosphate at its tip.
+
+11
+00:00:40.140 --> 00:00:43.825
+The first donor transfers a sugar together with a second phosphate.
+
+12
+00:00:43.840 --> 00:00:47.325
+Now two phosphates link the sugar to the lipid.
+
+13
+00:00:47.340 --> 00:00:50.925
+That blue square is N-acetylglucosamine.
+
+14
+00:00:50.940 --> 00:00:54.640
+A second copy joins it, giving us the base of the tree.
+
+15
+00:00:55.450 --> 00:00:58.945
+Now follow the green circles. Each one is a mannose.
+
+16
+00:00:58.960 --> 00:01:02.135
+The first mannose attaches to the second blue square.
+
+17
+00:01:02.150 --> 00:01:06.145
+Two more attach to different positions on that first mannose.
+
+18
+00:01:06.160 --> 00:01:09.865
+One arm grows longer by two more mannoses.
+
+19
+00:01:09.880 --> 00:01:13.675
+Count five green circles and two blue squares.
+
+20
+00:01:13.690 --> 00:01:18.545
+The lipid flips, carrying all seven sugars to the lumenal side.
+
+21
+00:01:18.560 --> 00:01:21.800
+The rest of the tree will grow on this side.
+
+22
+00:01:22.610 --> 00:01:25.985
+Four more mannoses arrive, one at a time.
+
+23
+00:01:26.000 --> 00:01:30.035
+Each rides in on a separate lipid carrying one phosphate.
+
+24
+00:01:30.050 --> 00:01:33.955
+Watch the shorter arm. Two branches will grow from it.
+
+25
+00:01:33.970 --> 00:01:38.235
+ALG3 starts branch B. ALG9 adds its tip.
+
+26
+00:01:38.250 --> 00:01:41.885
+Only then does ALG12 start branch C.
+
+27
+00:01:41.900 --> 00:01:46.305
+And here's ALG9 again, finishing a different branch.
+
+28
+00:01:46.320 --> 00:01:51.890
+Three enzymes have made four additions. We now have nine mannoses.
+
+29
+00:01:52.700 --> 00:01:56.495
+Three sugars are still missing. All three are glucose.
+
+30
+00:01:56.510 --> 00:02:00.775
+They arrive on lipid donors, and all three go onto arm A.
+
+31
+00:02:00.790 --> 00:02:04.475
+The first glucose links to carbon three of the terminal mannose.
+
+32
+00:02:04.490 --> 00:02:07.745
+The next links to carbon three of the first glucose.
+
+33
+00:02:07.760 --> 00:02:11.765
+The last glucose joins at carbon two of the second glucose.
+
+34
+00:02:11.780 --> 00:02:15.115
+Remember that change. It matters when the trimming begins.
+
+35
+00:02:15.130 --> 00:02:19.315
+Two blue squares, nine green circles, three blue circles.
+
+36
+00:02:19.330 --> 00:02:22.340
+Fourteen sugars, ready to move as one.
+
+37
+00:02:23.150 --> 00:02:26.805
+Here's the channel we followed last time, Sec61.
+
+38
+00:02:26.820 --> 00:02:31.565
+Beside it sits oligosaccharyltransferase, or OST.
+
+39
+00:02:31.580 --> 00:02:34.085
+A stretch of the growing protein emerges into the lumen.
+
+40
+00:02:34.100 --> 00:02:39.335
+Find asparagine, then any residue except proline, then serine or threonine.
+
+41
+00:02:39.350 --> 00:02:43.975
+This sequence makes the site a candidate. Some sites are skipped.
+
+42
+00:02:43.990 --> 00:02:49.545
+Here, OST transfers the entire tree to the side-chain nitrogen of asparagine.
+
+43
+00:02:49.560 --> 00:02:52.835
+That nitrogen gives N-linked glycosylation its name.
+
+44
+00:02:52.850 --> 00:02:59.140
+The lipid keeps both phosphates. The protein gets all fourteen sugars.
+
+45
+00:02:59.950 --> 00:03:05.325
+Why build a chain of fourteen sugars only to start cutting it back?
+
+46
+00:03:05.340 --> 00:03:07.905
+Look at that last linkage on arm A.
+
+47
+00:03:07.920 --> 00:03:12.405
+Glucosidase one cuts the alpha one-to-two linkage.
+
+48
+00:03:12.420 --> 00:03:15.825
+One glucose leaves. Two remain.
+
+49
+00:03:15.840 --> 00:03:20.525
+Glucosidase two cuts the next bond, an alpha one-to-three linkage.
+
+50
+00:03:20.540 --> 00:03:26.035
+Pause here. One glucose sits at the tip of a chain of three mannoses.
+
+51
+00:03:26.050 --> 00:03:31.050
+Those four sugars now fit a binding site on a molecular chaperone.
+
+52
+00:03:32.410 --> 00:03:37.365
+One such chaperone is calnexin. A helix anchors it in the ER membrane.
+
+53
+00:03:37.380 --> 00:03:41.175
+Its relative, calreticulin, is soluble in the lumen.
+
+54
+00:03:41.190 --> 00:03:44.395
+Let's look inside calreticulin's binding groove.
+
+55
+00:03:44.410 --> 00:03:49.005
+The glucose sits at one end. Three mannoses run along the groove.
+
+56
+00:03:49.020 --> 00:03:53.085
+Holding the glycan helps keep the protein from clumping with its neighbors.
+
+57
+00:03:53.100 --> 00:03:58.135
+A partner called ERp57 can help rearrange disulfide bonds.
+
+58
+00:03:58.150 --> 00:04:02.940
+The chaperone holds the sugar while its partner works on the protein.
+
+59
+00:04:03.750 --> 00:04:07.565
+We left one glucose on the chain. What happens to it?
+
+60
+00:04:07.580 --> 00:04:10.655
+Glucosidase two can reach that tip again.
+
+61
+00:04:10.670 --> 00:04:14.035
+This time it cuts between glucose and mannose.
+
+62
+00:04:14.050 --> 00:04:18.495
+The last glucose is gone, and so is the chaperone's binding signal.
+
+63
+00:04:18.510 --> 00:04:21.695
+Nine mannoses and two blue squares remain.
+
+64
+00:04:21.710 --> 00:04:24.505
+We're back to the two copies we saw at the start.
+
+65
+00:04:24.520 --> 00:04:29.500
+Their glycans match. Look underneath, at the protein itself.
+
+66
+00:04:30.860 --> 00:04:34.635
+On the left, the protein has packed into its native shape.
+
+67
+00:04:34.650 --> 00:04:39.635
+On the right, a patch normally buried inside is still exposed.
+
+68
+00:04:39.650 --> 00:04:46.035
+An enzyme called UGGT1 can sense such folding defects.
+
+69
+00:04:46.050 --> 00:04:49.635
+It takes a fresh glucose from UDP-glucose.
+
+70
+00:04:49.650 --> 00:04:54.905
+It attaches that glucose to the tip of arm A and releases UDP.
+
+71
+00:04:54.920 --> 00:04:59.835
+With twelve sugars again, this copy can bind calnexin for another round.
+
+72
+00:04:59.850 --> 00:05:05.520
+The enzyme senses the shape of the protein. The chaperone reads the sugar.
+
+73
+00:05:06.330 --> 00:05:10.845
+Glucosidase two can remove that new glucose, too.
+
+74
+00:05:10.860 --> 00:05:14.145
+The protein may have finished folding during that round.
+
+75
+00:05:14.160 --> 00:05:18.445
+Follow the copy on the left. Its exposed patch has closed up.
+
+76
+00:05:18.460 --> 00:05:22.295
+It can enter a transport carrier bound for the Golgi.
+
+77
+00:05:22.310 --> 00:05:25.145
+The other copy still hasn't folded correctly.
+
+78
+00:05:25.160 --> 00:05:27.045
+How many tries does it get?
+
+79
+00:05:27.060 --> 00:05:31.800
+There's no fixed number. Another change can happen while it waits.
+
+80
+00:05:33.160 --> 00:05:36.755
+So far, we've been watching the blue circles on arm A.
+
+81
+00:05:36.770 --> 00:05:39.875
+Now watch a green circle on branch B.
+
+82
+00:05:39.890 --> 00:05:44.275
+In one mammalian pathway, two proteins work together on this branch.
+
+83
+00:05:44.290 --> 00:05:49.175
+One of them, EDEM2, removes the outermost mannose from branch B.
+
+84
+00:05:49.190 --> 00:05:52.885
+Eight mannoses remain, along with the two sugars at the base.
+
+85
+00:05:52.900 --> 00:05:57.695
+That gives us ten sugars in all. Branch C still has its cap.
+
+86
+00:05:57.710 --> 00:06:02.490
+Trimming can overlap with folding. Its pace varies from protein to protein.
+
+87
+00:06:03.850 --> 00:06:07.385
+On this copy, trimming continues on branch C.
+
+88
+00:06:07.400 --> 00:06:13.485
+EDEM3 or EDEM1 can remove its outermost mannose.
+
+89
+00:06:13.500 --> 00:06:17.405
+That mannose was linked through an alpha one-to-two bond.
+
+90
+00:06:17.420 --> 00:06:19.505
+Look at the mannose it uncovered.
+
+91
+00:06:19.520 --> 00:06:22.245
+This one has an alpha one-to-six linkage.
+
+92
+00:06:22.260 --> 00:06:26.695
+Seven mannoses remain. Exactly which seven matters.
+
+93
+00:06:26.710 --> 00:06:31.205
+A lectin called OS9 can recognize the newly exposed tip.
+
+94
+00:06:31.220 --> 00:06:36.250
+Together with the folding defect, this can steer the protein toward disposal.
+
+95
+00:06:37.610 --> 00:06:43.165
+This pathway is called ER-associated degradation, or ERAD.
+
+96
+00:06:43.180 --> 00:06:47.995
+OS9 helps deliver the protein to a complex in the ER membrane.
+
+97
+00:06:48.010 --> 00:06:51.955
+Disulfide bonds that block unfolding can be reduced.
+
+98
+00:06:51.970 --> 00:06:55.195
+Part of the chain emerges on the cytosolic side.
+
+99
+00:06:55.210 --> 00:07:00.875
+There, a ubiquitin ligase called HRD1 helps attach ubiquitin.
+
+100
+00:07:00.890 --> 00:07:05.235
+A chain of ubiquitin molecules helps recruit an extraction machine.
+
+101
+00:07:05.250 --> 00:07:11.400
+That machine, p97, uses ATP to pull the protein into the cytosol.
+
+102
+00:07:12.760 --> 00:07:17.015
+Once the glycan reaches the cytosol, another enzyme can act.
+
+103
+00:07:17.030 --> 00:07:22.265
+NGLY1 can release all nine remaining sugars as a single unit.
+
+104
+00:07:22.280 --> 00:07:25.495
+At that site, asparagine becomes aspartate.
+
+105
+00:07:25.510 --> 00:07:30.375
+Ubiquitin is recycled. The proteasome cuts the protein into peptides.
+
+106
+00:07:30.390 --> 00:07:32.675
+Remember those two identical sugar chains?
+
+107
+00:07:32.690 --> 00:07:36.195
+The difference was in the shape of the protein beneath them.
+
+108
+00:07:36.210 --> 00:07:40.920
+One extra glucose gave the unfinished copy another chance to fold.
