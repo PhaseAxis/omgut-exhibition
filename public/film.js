@@ -7,6 +7,72 @@
   const chapters = root.querySelector('.chapters');
   const start = root.querySelector('.start-film');
   const screen = root.querySelector('.screen');
+  const captionBox = root.querySelector('.captions');
+  const language = root.querySelector('.language-pick');
+  const size = root.querySelector('.size-pick');
+  const tracks = Array.from(video.textTracks);
+  let inNativePlayer = false;
+  let chosen = language.value;
+  function renderCaption() {
+    const track = tracks.find(item => item.language === chosen);
+    const text = Array.from(track?.activeCues || [], cue => cue.text).join('\n');
+    captionBox.replaceChildren();
+    if (!text || inNativePlayer) return;
+    const lines = text.split('\n');
+    for (const [i, line] of lines.entries()) {
+      const row = document.createElement('span');
+      row.lang = chosen === 'mul' ? (i ? 'en' : 'zh-Hans') : chosen;
+      row.textContent = line;
+      captionBox.append(row);
+    }
+  }
+  function syncTracks() {
+    for (const track of tracks) {
+      const mode = track.language !== chosen ? 'disabled' : inNativePlayer ? 'showing' : 'hidden';
+      if (track.mode !== mode) track.mode = mode;
+    }
+    language.value = chosen;
+    captionBox.hidden = chosen === 'off' || inNativePlayer;
+    captionBox.dataset.language = chosen;
+    size.disabled = chosen === 'off';
+    renderCaption();
+  }
+  for (const track of tracks) track.addEventListener('cuechange', renderCaption);
+  language.addEventListener('change', () => {
+    chosen = language.value;
+    syncTracks();
+  });
+  function applySize() {
+    root.dataset.size = size.value;
+    try { localStorage.setItem('phaseaxis.captionSize', size.value); } catch {}
+  }
+  try {
+    const saved = localStorage.getItem('phaseaxis.captionSize');
+    if (['small','medium','large'].includes(saved)) size.value = saved;
+  } catch {}
+  size.addEventListener('change', applySize);
+  applySize();
+  root.querySelector('.caption-tools').hidden = false;
+  // Keep inline captions outside the picture. Native fullscreen uses WebVTT.
+  function nativeMode(enabled) {
+    if (enabled === inNativePlayer) return;
+    if (!enabled) chosen = tracks.find(t => t.mode === 'showing')?.language || 'off';
+    inNativePlayer = enabled;
+    syncTracks();
+  }
+  document.addEventListener('fullscreenchange', () => nativeMode(document.fullscreenElement === video));
+  video.addEventListener('webkitbeginfullscreen', () => nativeMode(true));
+  video.addEventListener('webkitendfullscreen', () => nativeMode(false));
+  video.addEventListener('enterpictureinpicture', () => nativeMode(true));
+  video.addEventListener('leavepictureinpicture', () => nativeMode(false));
+  video.textTracks.addEventListener('change', () => {
+    const showing = tracks.find(t => t.mode === 'showing');
+    if (inNativePlayer || !showing) return;
+    chosen = showing.language;
+    syncTracks();
+  });
+  video.addEventListener('loadedmetadata', syncTracks);
+  video.addEventListener('emptied', () => captionBox.replaceChildren());
   const selected = () => small.matches ? '9x16' : '16x9';
   let manual = false;
   let resume;
@@ -17,7 +83,6 @@
     const position = video.ended ? 0 : video.currentTime;
     const playing = !video.paused;
     const rate = video.playbackRate;
-    const modes = Array.from(video.textTracks, track => track.mode);
     root.dataset.format = format;
     for (const button of formats.children) {
       button.setAttribute('aria-pressed', button.dataset.format === format);
@@ -30,7 +95,6 @@
       resume = () => {
         video.currentTime = Math.min(position, video.duration);
         video.playbackRate = rate;
-        modes.forEach((mode, i) => { video.textTracks[i].mode = mode; });
       };
       video.addEventListener('loadedmetadata', resume, { once: true });
     }
@@ -46,6 +110,7 @@
   }
 
   loadFormat(selected());
+  syncTracks();
   formats.hidden = chapters.hidden = false;
   start.addEventListener('click', () => { video.focus({preventScroll:true}); play(); });
   video.addEventListener('play', () => { start.hidden = true; });

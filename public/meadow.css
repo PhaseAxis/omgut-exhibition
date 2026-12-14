@@ -41,6 +41,14 @@ body:has(.hero) .home:after,body:has(article) nav a:nth-child(2):after{position:
 .cover{overflow:hidden;border-radius:22px;box-shadow:0 4px 14px #5a604019}
 .cover img{width:100%;transition:transform .65s}
 .entry{position:relative;min-width:0}
+@media(min-width:761px){
+ .grid:has(.entry:only-child){display:block}
+ .entry:only-child .card{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(26px,3.5vw,58px);grid-template-rows:1fr auto auto 1fr;align-items:start}
+ .entry:only-child .cover{grid-row:1/5;align-self:center}
+ .entry:only-child .category{align-self:end;margin-top:0}
+ .entry:only-child .read{margin-top:0}
+ .entry:only-child .watch-link{top:max(14px,calc(50% - 11vw + 12px))}
+}
 .card{display:flex;flex-direction:column;align-items:flex-start;height:100%}
 .card:hover img,.card:focus-visible img{transform:scale(1.035)}
 .category{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:24px 0 10px;color:#28644e}
@@ -115,13 +123,28 @@ body:has(article) footer{border-top:1px solid #dbe2ce}
 .formats button{padding:5px 15px;border:0;background:none;border-radius:28px;color:var(--ink)}
 .formats button[aria-pressed=true]{background:var(--green);color:white}
 .screen{position:relative;width:100%;aspect-ratio:16/9;margin:auto}
-#watch[data-format="9x16"] .screen{width:min(100%,46vh);width:min(100%,46svh);aspect-ratio:9/16}
+#watch[data-format="9x16"] .screen{width:min(100%,41vh);width:min(100%,41svh);aspect-ratio:9/16}
 .screen video{display:block;background:#eeeee7;width:100%;height:100%;object-fit:contain;border-radius:18px;box-shadow:0 3px 18px #143e3315}
 video:fullscreen{border-radius:0;background:#111}
-video::cue{color:white;background:#112a24e6}
+video::cue{color:#fffdf7;background:transparent;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-weight:500;text-shadow:0 1px 3px #000,0 0 2px #000,0 0 5px #0009;font-size:clamp(12px,2.9vmin,30px)}
+#watch[data-size="medium"] video::cue{font-size:clamp(14px,3.5vmin,38px)}
+#watch[data-size="large"] video::cue{font-size:clamp(16px,4.2vmin,48px)}
 .start-film{position:absolute;inset:0;margin:auto;width:64px;height:64px;padding:0;justify-content:center;border-radius:50%;border:2px solid #fffdf5de;background:#164f43ed;color:white;box-shadow:0 3px 14px #0c302d45}
 .start-film svg{width:30px;height:30px}
-.film-info{font-size:14px;color:var(--muted);text-align:center;margin:10px 0 14px;text-wrap:balance}
+.captions{display:grid;align-content:center;gap:2px;text-align:center;text-wrap:balance;color:#203f37;font-size:15px;font-weight:500;line-height:1.45;min-height:3.35em;padding:5px 0;margin:4px auto 0}
+.captions:lang(zh-Hans){letter-spacing:.02em}
+.captions[data-language="mul"]{min-height:4.95em}
+.captions[data-language="mul"] span:lang(en){font-size:.93em;font-weight:400;color:#436156;letter-spacing:0}
+#watch[data-size="medium"] .captions{font-size:17px}
+#watch[data-size="large"] .captions{font-size:20px}
+.film-info,.caption-tools,.caption-tools label{display:flex;align-items:center}
+.film-info{font-size:14px;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--muted);margin:10px 0 14px}
+.captions:not([hidden])+.film-info{margin-top:0}
+.caption-tools{flex-wrap:wrap;gap:12px}
+.caption-tools label{gap:6px}
+.caption-tools select{border:1px solid #cfdccc;border-radius:9px;background:#f5f8ef;color:var(--ink);padding:5px 6px;font:inherit;cursor:pointer;min-height:34px}
+.caption-tools select:disabled{opacity:.55;cursor:default}
+.caption-tools select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .chapters{border-block:1px solid #dbe2ce;font-size:16px;color:var(--green)}
 .chapters summary{padding:10px 0;font-weight:600}
 .chapters div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:2px;padding-bottom:12px}
@@ -133,5 +156,12 @@ video::cue{color:white;background:#112a24e6}
  .watch-link{top:10px;left:10px;font-size:14px}
  .formats button{padding:6px 12px}
  .screen video{border-radius:14px}
- .film-info{font-size:13px}
+ .film-info{font-size:13px;justify-content:center}
+ .film-info>span{display:none}
+ .captions{font-size:13px}
+ #watch[data-size="medium"] .captions{font-size:15px}
+ #watch[data-size="large"] .captions{font-size:17px}
+ .caption-tools{gap:10px;justify-content:center}
+ .caption-tools label{gap:4px}
+ .caption-tools select{padding:4px}
 }
