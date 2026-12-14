@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does glucose get from your gut into your blood? · PhaseAxis</title>
+<meta name="description" content="A pump on the far side of an intestinal cell helps draw glucose in from the gut. How can it do that without ever touching the sugar?">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/intestinal-glucose-transport.html">
+<meta property="og:title" content="How does glucose get from your gut into your blood? · PhaseAxis">
+<meta property="og:description" content="A pump on the far side of an intestinal cell helps draw glucose in from the gut. How can it do that without ever touching the sugar?">
+<meta property="og:image" content="https://phaseaxis.org/glucose.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/intestinal-glucose-transport.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/intestinal-glucose-transport.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/intestinal-glucose-transport-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/intestinal-glucose-transport.html">
+<link rel="stylesheet" href="meadow.css?v=6">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="intestinal-glucose-transport-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>How does glucose get from your gut into your blood?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">A pump on the far side of an intestinal cell helps draw glucose in from the gut. How can it do that without ever touching the sugar?</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 02 · 8:18</strong>
+<div class="formats" role="group" aria-label="Video format" hidden>
+<button type="button" data-format="16x9" aria-label="Landscape 16:9">16:9</button>
+<button type="button" data-format="9x16" aria-label="Portrait 9:16">9:16</button>
+</div></div>
+<div class="screen">
+<video controls playsinline preload="none" aria-label="How does glucose get from your gut into your blood?" aria-describedby="film-info">
+<source media="(max-width: 760px), (pointer: coarse) and (max-height: 540px) and (max-width: 1000px)" src="media/shu02/9x16.mp4" type="video/mp4">
+<source src="media/shu02/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu02/en.vtt">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu02/zh-Hans.vtt">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu02/zh-en.vtt">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>The pump from Film 01</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>Two surfaces, one cytosol</button><button type="button" data-time="38"><time datetime="PT38S">0:38</time>The brush border</button><button type="button" data-time="78"><time datetime="PT78S">1:18</time>Three glucose concentrations</button><button type="button" data-time="99"><time datetime="PT99S">1:39</time>What drives Na⁺ inward?</button><button type="button" data-time="138"><time datetime="PT138S">2:18</time>K⁺ recycling</button><button type="button" data-time="156"><time datetime="PT156S">2:36</time>Two Na⁺ per glucose</button><button type="button" data-time="176"><time datetime="PT176S">2:56</time>Binding order in the kinetic model</button><button type="button" data-time="197"><time datetime="PT197S">3:17</time>F453 and the outer gate</button><button type="button" data-time="220"><time datetime="PT220S">3:40</time>The occluded state</button><button type="button" data-time="236"><time datetime="PT236S">3:56</time>Release and reset</button><button type="button" data-time="257"><time datetime="PT257S">4:17</time>Adding up free energies</button><button type="button" data-time="295"><time datetime="PT295S">4:55</time>Net charge transfer</button><button type="button" data-time="313"><time datetime="PT313S">5:13</time>The gradient at the exit</button><button type="button" data-time="331"><time datetime="PT331S">5:31</time>GLUT2 and facilitated diffusion</button><button type="button" data-time="368"><time datetime="PT368S">6:08</time>Across the capillary wall</button><button type="button" data-time="386"><time datetime="PT386S">6:26</time>Balancing the sodium fluxes</button><button type="button" data-time="426"><time datetime="PT426S">7:06</time>What if the pump stops?</button><button type="button" data-time="450"><time datetime="PT450S">7:30</time>How the two membranes work together</button><button type="button" data-time="480"><time datetime="PT480S">8:00</time>Sources and structures</button></div></details>
+<noscript><a href="media/shu02/16x9.mp4">16:9</a> · <a href="media/shu02/9x16.mp4">9:16</a></noscript>
+</section>
+<script src="film.js?v=4" defer></script><h2>One cell, two crossings</h2><p>Follow one glucose molecule in the small intestine. It first meets a dense fringe of microvilli, the brush border of an absorptive cell called an enterocyte. Here it must cross the apical membrane. To leave the cell on the tissue side, it must cross the basolateral membrane. Different proteins handle the two crossings.</p><p>Try putting numbers on the journey. Suppose free glucose measures 1 mM in the gut lumen, 8 mM in the cytosol and 5 mM in the fluid around the cell. At the exit, glucose can move downhill from 8 to 5. The puzzle is the first step. How does it get from 1 to 8?</p>
+<figure><img src="media/shu02/gradient.webp" loading="lazy" width="1440" height="810" alt="From right to left, glucose moves from the lumen into an enterocyte and then into interstitial fluid.">
+<figcaption>Read from right to left. The 1, 8 and 5 mM values are a teaching example. The capillary is at far left.</figcaption></figure><h2>The pump works at the other end</h2><p>Look across the cell to the sodium–potassium pump from Film 01. With each ATP it hydrolyzes, the pump exports three Na⁺ and imports two K⁺. The pump keeps sodium scarce throughout the cytosol, right up to the brush border. Some K⁺ flows back out through channels, helping keep the cell interior electrically negative.</p><p>At the brush border, both the concentration difference and the voltage favor Na⁺ entry. Together they give sodium an electrochemical gradient that another protein can use.</p>
+<h2>Watch the outer gate close</h2><p>The sodium–glucose cotransporter SGLT1 sits in the brush border. In the classic kinetic model, the outward-facing protein binds two Na⁺ before it binds one glucose. Part of transmembrane helix 10 swings toward helix 2. A phenylalanine side chain, F453, helps seal the path back to the lumen.</p><p>Pause here. The sugar is still inside the protein, but neither side can reach it. This is the occluded state. The cytosolic pathway then opens, the substrates dissociate into the cell and the empty transporter returns to face the lumen. The binding pocket takes turns facing the two solutions.</p>
+<figure><img src="media/shu02/gate.webp" loading="lazy" width="1440" height="810" alt="F453 approaches I98 on helix 2 above the sugar pocket of SGLT1.">
+<figcaption>After alignment, the α-carbon of F453 shifts by about 3.8 Å between the outward-open and occluded models. Its side chain also rotates.</figcaption></figure><h2>Can two sodium ions cover the cost?</h2><p>At 310 K, moving a mole of glucose from 1 to 8 mM costs about 5.36 kJ. Suppose sodium is ten times as concentrated in the lumen as in the cell, and the inside is 50 mV more negative. Each mole of Na⁺ moving in contributes about −10.76 kJ. Add the three contributions for one mole of glucose transported.</p><p><strong>ΔG ≈ 5.36 + 2 × (−10.76) = −16.16 kJ/mol</strong></p><p>The negative sum favors uptake. It tells us the direction, not the speed. SGLT1 draws on the gradient sustained by ATP consumption elsewhere. This is secondary active transport. Glucose is neutral, so the two Na⁺ carry a net two positive charges into the cell per coupled cycle.</p>
+<h2>Out of the cell, then into the blood</h2><p>At the basolateral membrane, compare just two values. The cytosol contains 8 mM glucose and the interstitial fluid contains 5 mM. GLUT2 alternately exposes its binding site to one side and then the other. Glucose can move either way, but more leaves the cell than enters it. This is facilitated diffusion. Reverse the gradient and the net flux reverses too.</p><p>The molecule is now in the interstitial fluid. It still has to cross the wall of a capillary in the intestinal villus. Once in the bloodstream, it travels toward the liver through the hepatic portal vein.</p>
+<figure><img src="media/shu02/capillary.webp" loading="lazy" width="1440" height="810" alt="Glucose inside a capillary, separated from the enterocyte by the capillary wall and interstitial space.">
+<figcaption>The pale gap between the enterocyte and the capillary contains interstitial fluid. The highlighted glucose molecule has reached the blood plasma.</figcaption></figure><h2>What if the pump stops?</h2><p>Count three complete SGLT1 cycles. Six Na⁺ come in with three glucose molecules. Two pump cycles can send six Na⁺ back out. This balances sodium for these two pathways alone. Other ion movements and cellular work also consume energy, so the count cannot give the total ATP cost of absorption.</p><p>If the pump stops, the existing gradient can still drive uptake for a while. As sodium accumulates and the voltage changes, that driving force weakens. The link between the pump and the sugar is the sodium gradient they share.</p>
+<h2>How to read the molecular close-ups</h2><p>The film aligns three human SGLT1 structures. An inhibitor holds 7WMV open toward the outside. A sugar analogue occupies the occluded structure 7YNI. The inward-facing reference is 7SL8. The two sodium ions were not resolved in 7YNI, so their positions are illustrative. The transitions show a proposed sequence between snapshots.</p><p>For GLUT2, the film uses related GLUT1 and GLUT3 structures to illustrate alternating access. The animation conveys the family mechanism. It does not measure the motion of human GLUT2.</p>
+<aside><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1007/s00424-020-02439-5">Koepsell · Glucose transporters in the small intestine in health and disease</a></li><li><a href="https://doi.org/10.1152/physrev.00055.2009">Wright, Loo &amp; Hirayama · Biology of human sodium glucose transporters</a></li><li><a href="https://doi.org/10.1016/S0006-3495(95)80110-4">Chen et al. · Sodium-to-glucose coupling in SGLT1</a></li><li><a href="https://doi.org/10.1038/s41467-023-38720-1">Cui et al. · SGLT1 gate closure, figures 2–4</a></li><li><a href="https://www.rcsb.org/structure/7WMV">RCSB PDB · SGLT1 · 7WMV</a></li><li><a href="https://www.rcsb.org/structure/7YNI">RCSB PDB · SGLT1 · 7YNI</a></li><li><a href="https://www.rcsb.org/structure/7SL8">RCSB PDB · SGLT1 · 7SL8</a></li><li><a href="https://doi.org/10.1152/ajpendo.00712.2009">Thorens &amp; Mueckler · Glucose transporters in the 21st century</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="intestinal-glucose-transport.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
