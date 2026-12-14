@@ -137,7 +137,7 @@ body:has(article) footer{border-top:1px solid #dbe2ce}
 .formats button[aria-pressed=true]{background:var(--green);color:white}
 .screen{position:relative;width:100%;aspect-ratio:16/9;margin:auto}
 #watch[data-format="9x16"] .screen{width:min(100%,41vh);width:min(100%,41svh);aspect-ratio:9/16}
-#watch[data-format] .screen.show-cover{width:100%;aspect-ratio:4/3}
+#watch[data-format="9x16"] .screen.show-cover{width:100%;aspect-ratio:4/3}
 .screen video{display:block;background:#eeeee7;width:100%;height:100%;object-fit:contain;border-radius:18px;box-shadow:0 3px 18px #143e3315}
 video:fullscreen{border-radius:0;background:#111}
 video::cue{color:#fffdf7;background:transparent;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-weight:500;text-shadow:0 1px 3px #000,0 0 2px #000,0 0 5px #0009;font-size:clamp(12px,2.9vmin,30px)}

@@ -2,6 +2,7 @@
   const root = document.getElementById('watch');
   const video = root.querySelector('video');
   const [portrait, landscape] = video.querySelectorAll('source');
+  const landscapePoster = video.poster;
   const vertical = matchMedia(portrait.media);
   const formats = root.querySelector('.formats');
   const chapters = root.querySelector('.chapters');
@@ -84,6 +85,7 @@
     const playing = !video.paused;
     const rate = video.playbackRate;
     root.dataset.format = format;
+    video.poster = source.dataset.poster || landscapePoster;
     for (const button of formats.children) {
       button.setAttribute('aria-pressed', button.dataset.format === format);
     }
