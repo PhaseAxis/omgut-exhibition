@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蛋白质如何离开内质网，又如何被送回来？ · PhaseAxis</title>
+<meta name="description" content="两种蛋白质一起离开内质网。一种要分泌到细胞外，另一种却得留在内质网里帮助蛋白质折叠。细胞怎样找回后者？">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/er-export-and-retrieval-zh.html">
+<meta property="og:title" content="蛋白质如何离开内质网，又如何被送回来？ · PhaseAxis">
+<meta property="og:description" content="两种蛋白质一起离开内质网。一种要分泌到细胞外，另一种却得留在内质网里帮助蛋白质折叠。细胞怎样找回后者？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu08/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/er-export-and-retrieval-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/er-export-and-retrieval.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/er-export-and-retrieval-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/er-export-and-retrieval.html">
+<link rel="stylesheet" href="meadow.css?v=9">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="er-export-and-retrieval.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>蛋白质如何离开内质网，又如何被送回来？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">两种蛋白质一起离开内质网。一种要分泌到细胞外，另一种却得留在内质网里帮助蛋白质折叠。细胞怎样找回后者？</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 08 期 · 8:16</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu08/cover-16x9.zh-Hans.webp" aria-label="蛋白质如何离开内质网，又如何被送回来？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu08/373343114db01a07fa16d9dd485e4a62391cc3843f000222dce077f78dd09819/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu08/en.vtt?v=8521c1bd396243e5">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu08/zh-Hans.vtt?v=8521c1bd396243e5" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu08/zh-en.vtt?v=8521c1bd396243e5">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>一起出发</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>隔着一层膜</button><button type="button" data-time="72"><time datetime="PT72S">1:12</time>受体尾端的四个字母</button><button type="button" data-time="117"><time datetime="PT117S">1:57</time>COPII 组装</button><button type="button" data-time="175"><time datetime="PT175S">2:55</time>出芽与分离</button><button type="button" data-time="238"><time datetime="PT238S">3:58</time>进入中间区室</button><button type="button" data-time="277"><time datetime="PT277S">4:37</time>识别 KDEL</button><button type="button" data-time="354"><time datetime="PT354S">5:54</time>同一条尾巴的第二种信号</button><button type="button" data-time="416"><time datetime="PT416S">6:56</time>回到内质网</button><button type="button" data-time="464"><time datetime="PT464S">7:44</time>结构与文献</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu08/373343114db01a07fa16d9dd485e4a62391cc3843f000222dce077f78dd09819/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>随腔液离开的 BiP</h2><p>蓝色蛋白质已经折叠完毕。紫色的分子伴侣 BiP 游离在内质网腔里。货物离开时，运输载体也带走了一小部分腔液。偶尔，常驻蛋白会随之离开。我们跟踪的就是这样一次偶然的出走。</p>
+<figure><img src="media/shu08/pair.webp" loading="lazy" width="1440" height="810" alt="同一个载体中的两种蛋白质。">
+<figcaption>同一个载体中的两种蛋白质。</figcaption></figure><h2>胞质侧的包被怎样选择腔内货物？</h2><p>COPII 包被在膜的胞质侧组装，可溶性蛋白却没有伸向胞质的尾巴。一些糖蛋白借助跨膜受体 ERGIC-53 与包被建立联系。受体的腔内结构域识别糖链上的甘露糖，钙离子有助于维持结合位点的构型。</p>
+<figure><img src="media/shu08/mannose.webp" loading="lazy" width="1440" height="810" alt="甘露糖识别局部，PDB 3WHU。">
+<figcaption>甘露糖识别局部，PDB 3WHU。</figcaption></figure><h2>先读末尾的 FF</h2><p>Sec12 促进 Sar1 释放 GDP。GTP 结合后，一段两亲性螺旋露出，浅插到膜的胞质侧单层。Sar1 招募 Sec23 和 Sec24。Sec24A 有一个能容纳 ERGIC-53 末端两个苯丙氨酸的位点。受体在出口富集时，另一侧与它结合的货物也随之集中。</p>
+<figure><img src="media/shu08/ff.webp" loading="lazy" width="1440" height="810" alt="Sec24A 结合末端 FF 肽，PDB 5VNJ。">
+<figcaption>Sec24A 结合末端 FF 肽，PDB 5VNJ。</figcaption></figure><h2>出芽时，包被还在更新</h2><p>Sec13 和 Sec31 形成外层支架。Sec23 加快 Sar1 水解 GTP，Sec31 的一段结构进一步促进这一过程，有助于包被组分更新。片中的小芽体用来说明膜的空间关系。载体形态与包被分布会有差异，不能把某一次水解等同于膜颈断离。</p>
+<figure><img src="media/shu08/bud.webp" loading="lazy" width="1440" height="810" alt="内质网上出芽的小型载体示意。">
+<figcaption>内质网上出芽的小型载体示意。</figcaption></figure><h2>膜融合以后，腔面仍然朝内</h2><p>载体和中间区室融合，两个腔随之连通。蓝色货物可以与受体分离，继续向前。内质网常驻蛋白在这里就有机会被回收。片中的 BiP 又走了一段，抵达了高尔基体入口一侧。</p>
+<figure><img src="media/shu08/ergic.webp" loading="lazy" width="1440" height="810" alt="内质网与高尔基体之间的中间区室。">
+<figcaption>内质网与高尔基体之间的中间区室。</figcaption></figure><h2>同一段 KDEL，为什么有时抓紧，有时松开？</h2><p>KDEL 受体识别以赖氨酸、天冬氨酸、谷氨酸和亮氨酸结尾的游离肽链末端。高尔基体入口处的腔液比内质网腔液略酸。受体 His12 的质子化有助于稳定结合。回到 pH 较高的内质网后，释放更有利，KDEL 依然留在 BiP 上。</p>
+<figure><img src="media/shu08/kdel.webp" loading="lazy" width="1440" height="810" alt="鸡 KDEL 受体与结合肽，PDB 6I6H。">
+<figcaption>鸡 KDEL 受体与结合肽，PDB 6I6H。</figcaption></figure><h2>再从尾端倒着数</h2><p>从 KKFF 的末端倒数，第三、第四位都是赖氨酸。这正是 KKXX 回收信号。COPI 可以直接识别 ERGIC-53 胞质尾上的这类信号。BiP 的信号在腔内，需要 KDEL 受体跨膜传递信息。Arf1 协助在胞质侧招募包被蛋白复合物。</p>
+<figure><img src="media/shu08/kk.webp" loading="lazy" width="1440" height="810" alt="同一条尾巴也包含二赖氨酸信号。">
+<figcaption>同一条尾巴也包含二赖氨酸信号。</figcaption></figure><h2>回来以后</h2><p>BiP 可以接触下一条需要帮助的肽链，ERGIC-53 可以再接一份货物，分泌蛋白则继续经过高尔基体。它们的去向已经分开，而腔内的两种蛋白在整个过程中始终没有穿过脂质双分子层。</p>
+<figure><img src="media/shu08/return.webp" loading="lazy" width="1440" height="810" alt="BiP 回到内质网。">
+<figcaption>BiP 回到内质网。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26941/">Alberts et al. · ER to Golgi</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/9395526/">ERGIC-53 recycling</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3552504/">COPII export</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8054201/">ER exit sites</a></li><li><a href="https://doi.org/10.1126/science.aaw2859">KDEL recognition</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7617889/">pH sensing</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5482573/">Arf1 and COPI</a></li><li><a href="https://www.rcsb.org/structure/3WHU">RCSB PDB · 3WHU</a></li><li><a href="https://www.rcsb.org/structure/5VNJ">RCSB PDB · 5VNJ</a></li><li><a href="https://www.rcsb.org/structure/2QTV">RCSB PDB · 2QTV</a></li><li><a href="https://www.rcsb.org/structure/6I6H">RCSB PDB · 6I6H</a></li><li><a href="https://www.rcsb.org/structure/6I6B">RCSB PDB · 6I6B</a></li><li><a href="https://www.rcsb.org/structure/4J82">RCSB PDB · 4J82</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持枢</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="枢的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="er-export-and-retrieval.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
