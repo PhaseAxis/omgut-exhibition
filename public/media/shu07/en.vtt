@@ -1,0 +1,409 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:03.185
+Look at the two ends of this protein.
+
+2
+00:00:03.200 --> 00:00:06.825
+One end is already inside the mitochondrial matrix.
+
+3
+00:00:06.840 --> 00:00:09.595
+The other is still out in the cytosol.
+
+4
+00:00:09.610 --> 00:00:14.445
+Follow the chain between them, and you’ll find it crossing two membranes at once.
+
+5
+00:00:14.460 --> 00:00:16.645
+How did the first end get through?
+
+6
+00:00:16.660 --> 00:00:22.100
+And once it did, what kept the rest of the chain moving in the same direction?
+
+7
+00:00:23.460 --> 00:00:26.145
+Let’s go back to the moment this chain was made.
+
+8
+00:00:26.160 --> 00:00:28.655
+Mitochondria have DNA of their own.
+
+9
+00:00:28.670 --> 00:00:32.636
+Yet most of the proteins they use are encoded in the nucleus
+
+10
+00:00:32.651 --> 00:00:35.065
+and made by ribosomes in the cytosol.
+
+11
+00:00:35.080 --> 00:00:38.555
+Our ribosome has just released a full-length chain.
+
+12
+00:00:38.570 --> 00:00:42.515
+If it folded now into the compact shape it will eventually need,
+
+13
+00:00:42.530 --> 00:00:46.125
+it would be too bulky to pass through the import machinery.
+
+14
+00:00:46.140 --> 00:00:50.880
+In the cytosol, molecular chaperones can bind exposed stretches of the chain,
+
+15
+00:00:50.895 --> 00:00:56.320
+keeping them from sticking together while the protein finds its way to the mitochondrion.
+
+16
+00:00:57.130 --> 00:01:02.155
+The first part of the chain carries a targeting signal called a presequence.
+
+17
+00:01:02.170 --> 00:01:06.385
+Read the amino acids in order, and the ones highlighted here look scattered.
+
+18
+00:01:06.400 --> 00:01:08.755
+Now look down the axis of a helix.
+
+19
+00:01:08.770 --> 00:01:13.375
+Several of those same side chains line up along one face.
+
+20
+00:01:13.390 --> 00:01:16.985
+Here’s a real example from a rat mitochondrial protein.
+
+21
+00:01:17.000 --> 00:01:19.685
+The highlighted side chains are leucines.
+
+22
+00:01:19.700 --> 00:01:25.225
+They fit against a hydrophobic patch in a groove on the receptor Tom20.
+
+23
+00:01:25.240 --> 00:01:31.555
+Turn the helix slightly and you can see the other face exposed to water.
+
+24
+00:01:31.570 --> 00:01:34.575
+Different sequences can present a similar surface.
+
+25
+00:01:34.590 --> 00:01:39.105
+That helps explain how one receptor recognizes so many different proteins.
+
+26
+00:01:39.120 --> 00:01:42.355
+Keep an eye on the positive charges in our signal.
+
+27
+00:01:42.370 --> 00:01:45.040
+They’ll matter again at the inner membrane.
+
+28
+00:01:45.850 --> 00:01:49.505
+Tom20 is part of a larger assembly called TOM.
+
+29
+00:01:49.520 --> 00:01:53.695
+Its receptors help guide the presequence to Tom40.
+
+30
+00:01:53.710 --> 00:01:55.315
+Look at the wall of Tom40.
+
+31
+00:01:55.330 --> 00:01:58.735
+Strands of protein wrap around to form a barrel.
+
+32
+00:01:58.750 --> 00:02:02.630
+The chain can pass through the space inside that barrel,
+
+33
+00:02:02.645 --> 00:02:05.925
+shielded from the oily interior of the membrane.
+
+34
+00:02:05.940 --> 00:02:11.415
+In yeast, researchers have captured the incoming chain in several positions inside Tom40.
+
+35
+00:02:11.430 --> 00:02:14.575
+Different parts of the inner wall can make contact with it.
+
+36
+00:02:14.590 --> 00:02:16.555
+The route has room for movement.
+
+37
+00:02:16.570 --> 00:02:20.145
+Now the tip emerges into the narrow space between the membranes.
+
+38
+00:02:20.160 --> 00:02:23.010
+Most of the protein is still outside.
+
+39
+00:02:23.820 --> 00:02:29.026
+On the far side of Tom40, the presequence comes within reach of Tim50,
+
+40
+00:02:29.041 --> 00:02:34.115
+a receptor associated with the inner membrane machinery called TIM23.
+
+41
+00:02:34.130 --> 00:02:38.745
+The two assemblies can work together while the same chain passes through both.
+
+42
+00:02:38.760 --> 00:02:42.095
+Why does the tip tend to move toward the matrix?
+
+43
+00:02:42.110 --> 00:02:44.645
+Across the inner membrane there’s a voltage.
+
+44
+00:02:44.660 --> 00:02:49.845
+The matrix side is electrically negative relative to the space between the membranes.
+
+45
+00:02:49.860 --> 00:02:55.505
+For a signal carrying a net positive charge, moving inward is energetically favorable.
+
+46
+00:02:55.520 --> 00:02:57.145
+Watch the gold segment.
+
+47
+00:02:57.160 --> 00:03:01.995
+As it enters the matrix, the blue part behind it still spans both membranes.
+
+48
+00:03:02.010 --> 00:03:04.320
+We’re back at the moment we started with.
+
+49
+00:03:05.130 --> 00:03:09.325
+Let’s look more closely at the second crossing.
+
+50
+00:03:09.340 --> 00:03:12.765
+TIM23 is the name of the whole complex.
+
+51
+00:03:12.780 --> 00:03:16.955
+One of its proteins is also called Tim23.
+
+52
+00:03:16.970 --> 00:03:20.665
+So which surfaces actually touch the chain?
+
+53
+00:03:20.680 --> 00:03:27.835
+In this structure from yeast, the chain runs between two other components, Tim17 and Mgr2.
+
+54
+00:03:27.850 --> 00:03:32.985
+Four hydrophobic side chains form a narrow point along the route.
+
+55
+00:03:33.000 --> 00:03:37.225
+Here you can see just how closely the machinery surrounds its cargo.
+
+56
+00:03:37.240 --> 00:03:39.655
+This is one captured arrangement.
+
+57
+00:03:39.670 --> 00:03:44.140
+The contacts can change as different stretches of a protein arrive.
+
+58
+00:03:44.950 --> 00:03:47.735
+Now for the second half of our question.
+
+59
+00:03:47.750 --> 00:03:51.365
+The positively charged tip has already crossed.
+
+60
+00:03:51.380 --> 00:03:53.955
+The next stretch may carry very little net charge.
+
+61
+00:03:53.970 --> 00:03:56.005
+How does the rest get in?
+
+62
+00:03:56.020 --> 00:03:59.525
+Watch one small patch of blue just inside the matrix.
+
+63
+00:03:59.540 --> 00:04:04.055
+Thermal motion can move it forward a little, then back again.
+
+64
+00:04:04.070 --> 00:04:06.894
+If something binds that patch while it’s exposed,
+
+65
+00:04:06.909 --> 00:04:09.465
+sliding all the way back becomes much harder.
+
+66
+00:04:09.480 --> 00:04:13.035
+That’s one way to understand the import motor, called PAM.
+
+67
+00:04:13.050 --> 00:04:19.825
+Near the exit, Tim44 helps position a molecular chaperone called mitochondrial Hsp70.
+
+68
+00:04:19.840 --> 00:04:24.845
+With ATP bound, the chaperone can rapidly bind and release passing segments.
+
+69
+00:04:24.860 --> 00:04:29.065
+A partner called Pam18 stimulates ATP hydrolysis.
+
+70
+00:04:29.080 --> 00:04:33.285
+In the ADP-bound state, the chaperone holds on much longer.
+
+71
+00:04:33.300 --> 00:04:36.175
+Now another stretch can emerge and be captured.
+
+72
+00:04:36.190 --> 00:04:40.675
+A nucleotide exchange factor called Mge1 helps release ADP.
+
+73
+00:04:40.690 --> 00:04:44.565
+Fresh ATP binds, and the chaperone can let go and be used again.
+
+74
+00:04:44.580 --> 00:04:49.755
+Over many cycles, these temporary holds can give random motion a direction.
+
+75
+00:04:49.770 --> 00:04:53.535
+This model explains how the chain can be kept from slipping back.
+
+76
+00:04:53.550 --> 00:04:58.310
+How much force the motor also generates directly is a separate question.
+
+77
+00:04:59.670 --> 00:05:02.635
+There’s one more change to the end we’ve been following.
+
+78
+00:05:02.650 --> 00:05:06.728
+As soon as the cleavage site becomes accessible in the matrix,
+
+79
+00:05:06.743 --> 00:05:11.225
+processing can begin, even while the far end is still coming through.
+
+80
+00:05:11.240 --> 00:05:13.555
+Remember the helix that fit into Tom20?
+
+81
+00:05:13.570 --> 00:05:17.958
+Look at how a targeting peptide sits in a different protein,
+
+82
+00:05:17.973 --> 00:05:21.365
+the mitochondrial processing peptidase, or MPP.
+
+83
+00:05:21.380 --> 00:05:25.455
+Here the peptide lies extended across the active site.
+
+84
+00:05:25.470 --> 00:05:29.445
+That brings a particular bond in the backbone into position for cleavage.
+
+85
+00:05:29.460 --> 00:05:33.205
+On our chain, cutting that bond releases the gold segment.
+
+86
+00:05:33.220 --> 00:05:36.745
+The first blue residue now marks the new beginning of the protein.
+
+87
+00:05:36.760 --> 00:05:42.607
+Once the tail clears the inner membrane, the imported protein can complete its folding,
+
+88
+00:05:42.622 --> 00:05:45.420
+sometimes with help from other chaperones.
+
+89
+00:05:46.230 --> 00:05:49.425
+What if we followed a different protein through Tom40?
+
+90
+00:05:49.440 --> 00:05:55.785
+A hydrophobic segment can divert a chain sideways from TIM23 into the inner membrane.
+
+91
+00:05:55.800 --> 00:06:00.725
+Many carrier proteins take a different route through TIM22.
+
+92
+00:06:00.740 --> 00:06:06.925
+Some proteins enter the matrix first and then use Oxa1 to insert into the inner membrane.
+
+93
+00:06:06.940 --> 00:06:09.175
+Other chains never cross the inner membrane.
+
+94
+00:06:09.190 --> 00:06:15.015
+Some fold in the space between the membranes as Mia40 helps them form disulfide bonds.
+
+95
+00:06:15.030 --> 00:06:18.981
+And a protein destined to form a barrel in the outer membrane
+
+96
+00:06:18.996 --> 00:06:22.770
+can reach it from the inside, through a complex called SAM.
+
+97
+00:06:24.130 --> 00:06:26.595
+Let’s return to our original chain.
+
+98
+00:06:26.610 --> 00:06:31.035
+For a brief time, its two ends were in different compartments,
+
+99
+00:06:31.050 --> 00:06:33.305
+with two membranes between them.
+
+100
+00:06:33.320 --> 00:06:38.665
+The voltage across the inner membrane favored entry of the positively charged tip.
+
+101
+00:06:38.680 --> 00:06:43.925
+On the matrix side, ATP-powered chaperones helped the rest follow.
+
+102
+00:06:43.940 --> 00:06:48.330
+And the signal that helped the protein get here is now gone.

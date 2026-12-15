@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蛋白质如何穿过两层膜进入线粒体？ · PhaseAxis</title>
+<meta name="description" content="一条蛋白质的前端已经进入线粒体基质，尾端还留在胞质里。前端过去以后，余下的肽链靠什么继续向前？">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/mitochondrial-protein-import-zh.html">
+<meta property="og:title" content="蛋白质如何穿过两层膜进入线粒体？ · PhaseAxis">
+<meta property="og:description" content="一条蛋白质的前端已经进入线粒体基质，尾端还留在胞质里。前端过去以后，余下的肽链靠什么继续向前？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu07/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/mitochondrial-protein-import-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/mitochondrial-protein-import.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/mitochondrial-protein-import-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/mitochondrial-protein-import.html">
+<link rel="stylesheet" href="meadow.css?v=9">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="mitochondrial-protein-import.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>蛋白质如何穿过两层膜进入线粒体？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">一条蛋白质的前端已经进入线粒体基质，尾端还留在胞质里。前端过去以后，余下的肽链靠什么继续向前？</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 07 期 · 7:22</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu07/cover-16x9.zh-Hans.webp" aria-label="蛋白质如何穿过两层膜进入线粒体？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu07/beff7cc60b8662fb98251bc90f6ca607158d8f1e20acfccb61ccfcf5502c3a39/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu07/en.vtt?v=eb88ca6406f1789f">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu07/zh-Hans.vtt?v=eb88ca6406f1789f" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu07/zh-en.vtt?v=eb88ca6406f1789f">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>一条肽链横跨两层膜</button><button type="button" data-time="23"><time datetime="PT23S">0:23</time>在胞质合成</button><button type="button" data-time="56"><time datetime="PT56S">0:56</time>识别前序列</button><button type="button" data-time="105"><time datetime="PT105S">1:45</time>外膜的 Tom40 桶</button><button type="button" data-time="143"><time datetime="PT143S">2:23</time>内膜电势</button><button type="button" data-time="184"><time datetime="PT184S">3:04</time>走进 TIM23</button><button type="button" data-time="224"><time datetime="PT224S">3:44</time>导入马达</button><button type="button" data-time="299"><time datetime="PT299S">4:59</time>切除前序列与折叠</button><button type="button" data-time="345"><time datetime="PT345S">5:45</time>其他分选路线</button><button type="button" data-time="383"><time datetime="PT383S">6:23</time>回看肽链两端</button><button type="button" data-time="410"><time datetime="PT410S">6:50</time>参考文献与结构来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu07/beff7cc60b8662fb98251bc90f6ca607158d8f1e20acfccb61ccfcf5502c3a39/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>同一条链的两端</h2><p>从胞质里的蓝色 C 端出发，沿肽链一直走到基质里的金色 N 端，途中会穿过两套转位装置。尾端还没有离开外膜，前端就能到达内膜。这里跟踪的是一条走经典前序列途径的可溶性基质蛋白，转位装置以酵母为例。</p>
+<figure><img src="media/shu07/bridge.webp" loading="lazy" width="1440" height="810" alt="金色 N 端已经到达基质。">
+<figcaption>金色 N 端已经到达基质。</figcaption></figure><h2>不同序列怎样贴合同一个受体？</h2><p>只看氨基酸的排列，很难判断哪些侧链在空间上彼此靠近。在大鼠 Tom20 结合的醛脱氢酶短肽中，按这段肽的编号，第 4、7、8 位亮氨酸聚在螺旋的同一侧。它们共同形成的疏水表面贴合受体沟槽。序列可以不同，表面的疏水分布却可以相似。</p>
+<figure><img src="media/shu07/recognition.webp" loading="lazy" width="1440" height="810" alt="大鼠 Tom20 与 ALDH 短肽，PDB 1OM2。">
+<figcaption>大鼠 Tom20 与 ALDH 短肽，PDB 1OM2。</figcaption></figure><h2>外膜里的 β 桶</h2><p>Tom40 的多条 β 链围成桶，为肽链提供穿过外膜的通路。局部图依据酵母 Tom40 的坐标绘制。该坐标文件没有独立建模的底物链，因此总图中的运动只表示通过的方向。</p>
+<figure><img src="media/shu07/barrel.webp" loading="lazy" width="1440" height="810" alt="酵母 Tom40 主链，PDB 9J99。">
+<figcaption>酵母 Tom40 主链，PDB 9J99。</figcaption></figure><h2>电势能帮助哪一段？</h2><p>基质电势低于膜间隙。净带正电的前序列进入基质，电势能随之降低。这个优势取决于穿过电场的那一段带多少电荷。前序列之后的肽段未必具有同样的优势。</p>
+<figure><img src="media/shu07/voltage.webp" loading="lazy" width="1440" height="810" alt="电势差标在内膜两侧。">
+<figcaption>电势差标在内膜两侧。</figcaption></figure><h2>TIM23 的哪一部分贴着底物？</h2><p>在一份结合底物的酵母结构中，通路位于 Tim17 和 Mgr2 之间。剖面图沿着 15 个已建模的底物残基位置绘制。坐标没有指明它们的氨基酸身份，因此只展示主链。不同底物到达时，这个界面的接触关系可以发生变化。</p>
+<figure><img src="media/shu07/path.webp" loading="lazy" width="1440" height="810" alt="底物两侧的 Tim17 和 Mgr2，PDB 9J9B。">
+<figcaption>底物两侧的 Tim17 和 Mgr2，PDB 9J9B。</figcaption></figure><h2>短暂抓住肽链有什么用？</h2><p>刚到基质的肽段仍可能向膜内回滑。出口附近的线粒体 Hsp70 可以结合露出的肽段。Pam18 促进 ATP 水解，使结合维持得更久。Mge1 协助 ADP 离开，新的 ATP 结合又促使伴侣松手。多次捕获就能限制回滑。这个布朗棘轮模型没有规定每消耗一个 ATP 就前进多少距离。</p>
+<figure><img src="media/shu07/motor.webp" loading="lazy" width="1440" height="810" alt="基质侧导入马达示意。">
+<figcaption>基质侧导入马达示意。</figcaption></figure><h2>前序列何时离开？</h2><p>切割位点在基质中可被接触后，线粒体加工肽酶 MPP 就有机会切除前序列，这时尾端可能还在穿膜。酵母 MPP 突变体中的肽以伸展构象结合。局部图展示结合姿态，总图中的切割过程属于教学示意。</p>
+<figure><img src="media/shu07/processing.webp" loading="lazy" width="1440" height="810" alt="酵母 MPP 突变体结合的短肽，PDB 1HR8。">
+<figcaption>酵母 MPP 突变体结合的短肽，PDB 1HR8。</figcaption></figure><h2>同一个入口，不同的去向</h2><p>疏水片段可以从 TIM23 侧向进入内膜。许多载体经 TIM22 插膜。部分前体先进入基质，再通过 Oxa1 插入内膜。另一些在膜间隙借助 Mia40 折叠，或从膜间隙一侧抵达外膜组装装置 SAM。图里的每条路径代表一种不同的前体。</p>
+<figure><img src="media/shu07/sorting.webp" loading="lazy" width="1440" height="810" alt="经过 Tom40 后的五种去向。">
+<figcaption>经过 Tom40 后的五种去向。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26828/">Alberts et al. · Molecular Biology of the Cell</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4099469/">Chacinska et al. · Mitochondrial import</a></li><li><a href="https://doi.org/10.1038/s41594-023-01103-7">TOM–TIM23 · 2023</a></li><li><a href="https://doi.org/10.1038/s41586-023-06239-6">TIM23 · 2023</a></li><li><a href="https://doi.org/10.1038/s41594-025-01662-x">Dynamic TOM–TIM23 · 2025</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC126104/">Mitochondrial import motor</a></li><li><a href="https://www.rcsb.org/structure/1OM2">RCSB PDB · 1OM2</a></li><li><a href="https://www.rcsb.org/structure/9J99">RCSB PDB · 9J99</a></li><li><a href="https://www.rcsb.org/structure/9J9B">RCSB PDB · 9J9B</a></li><li><a href="https://www.rcsb.org/structure/1HR8">RCSB PDB · 1HR8</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持枢</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="枢的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="mitochondrial-protein-import.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
