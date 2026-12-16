@@ -1,511 +1,816 @@
 WEBVTT
 
 1
-00:00:00.510 --> 00:00:03.185
-看这条蛋白质的两端。
-Look at the two ends of this protein.
+00:00:00.470 --> 00:00:05.100
+左边是酵母细胞的核糖体刚合成的蛋白质。
+A yeast ribosome has just released the protein on the left.
 
 2
-00:00:03.200 --> 00:00:06.825
-一端已经到了线粒体基质里，
-One end is already inside the mitochondrial matrix.
+00:00:05.116 --> 00:00:09.274
+右边，同一种蛋白质已经在线粒体里工作了。
+On the right is a copy at work inside a mitochondrion.
 
 3
-00:00:06.840 --> 00:00:09.595
-另一端还留在细胞质基质中。
-The other is still out in the cytosol.
+00:00:09.290 --> 00:00:12.470
+从末端把两条链一一对齐。
+Match the two chains from the far end.
 
 4
-00:00:09.610 --> 00:00:14.445
-沿着中间的肽链看过去，你会发现，它同时穿过了两层膜。
-Follow the chain between them, and you’ll find it crossing two membranes at once.
+00:00:12.486 --> 00:00:16.203
+开头那二十五个氨基酸，到哪儿去了？
+What happened to the first twenty-five amino acids?
 
 5
-00:00:14.460 --> 00:00:16.645
-最先进去的那一端是怎么过去的？
-How did the first end get through?
+00:00:17.670 --> 00:00:22.374
+这是细胞色素 c 氧化酶的一个亚基，叫 Cox4。
+This is Cox4, a subunit of cytochrome c oxidase.
 
 6
-00:00:16.660 --> 00:00:22.100
-它进去以后，又是什么让后面的肽链继续朝同一个方向移动？
-And once it did, what kept the rest of the chain moving in the same direction?
+00:00:22.390 --> 00:00:24.240
+它的基因在细胞核里，
+Its gene is in the nucleus.
 
 7
-00:00:23.460 --> 00:00:26.145
-我们回到这条肽链刚合成的时候。
-Let’s go back to the moment this chain was made.
+00:00:24.256 --> 00:00:27.424
+合成它的核糖体在胞质中。
+The ribosome that made it sits in the cytosol.
 
 8
-00:00:26.160 --> 00:00:28.655
-线粒体有自己的 DNA，
-Mitochondria have DNA of their own.
+00:00:27.440 --> 00:00:31.924
+它最终要到达线粒体内膜朝向基质的一侧。
+Its destination is on the matrix side of the inner membrane.
 
 9
-00:00:28.670 --> 00:00:32.636
-但它用到的大多数蛋白质都由核基因编码，
-Yet most of the proteins they use are encoded in the nucleus
+00:00:31.940 --> 00:00:35.777
+一路上，它得穿过两层膜。
+To get there, Cox4 has to cross two membranes.
 
 10
-00:00:32.651 --> 00:00:35.065
-在细胞质基质的核糖体上合成。
-and made by ribosomes in the cytosol.
+00:00:35.793 --> 00:00:38.257
+跟着金色的一端走。
+Follow the gold end.
 
 11
-00:00:35.080 --> 00:00:38.555
-眼前这条肽链已经合成完毕，刚从核糖体释放。
-Our ribosome has just released a full-length chain.
+00:00:39.403 --> 00:00:42.383
+看这两块表面，它们快要靠在一起了。
+Watch these two patches come together.
 
 12
-00:00:38.570 --> 00:00:42.515
-如果现在就折成最终紧凑的形状，
-If it folded now into the compact shape it will eventually need,
+00:00:42.399 --> 00:00:44.794
+如果肽链现在就折紧，
+If the chain folds tightly now,
 
 13
-00:00:42.530 --> 00:00:46.125
-它会太大，无法穿过导入装置。
-it would be too bulky to pass through the import machinery.
+00:00:44.810 --> 00:00:47.906
+进入通道会困难得多。
+getting it through the entrance becomes much harder.
 
 14
-00:00:46.140 --> 00:00:50.880
-胞质中的分子伴侣可以暂时结合肽链上暴露的片段，
-In the cytosol, molecular chaperones can bind exposed stretches of the chain,
+00:00:47.922 --> 00:00:52.952
+胞质里的分子伴侣能暂时结合暴露的片段，把它们隔开。
+Cytosolic chaperones can bind exposed patches and keep them apart.
 
 15
-00:00:50.895 --> 00:00:56.320
-在它抵达线粒体之前，减少这些片段相互黏连的机会。
-keeping them from sticking together while the protein finds its way to the mitochondrion.
+00:00:52.968 --> 00:00:55.076
+一台分子伴侣松手，
+As one chaperone lets go,
 
 16
-00:00:57.130 --> 00:01:02.155
-肽链开头带着一段靶向信号，叫作前序列。
-The first part of the chain carries a targeting signal called a presequence.
+00:00:55.092 --> 00:00:58.960
+肽链前端就能接近线粒体表面。
+the beginning of the chain is free to reach the surface.
 
 17
-00:01:02.170 --> 00:01:06.385
-按顺序读氨基酸时，标出的几个残基看起来很分散。
-Read the amino acids in order, and the ones highlighted here look scattered.
+00:01:00.437 --> 00:01:03.045
+从金色这段的起点读起。
+Read the gold segment from its starting end.
 
 18
-00:01:06.400 --> 00:01:08.755
-现在沿着螺旋轴看过去，
-Now look down the axis of a helix.
+00:01:03.061 --> 00:01:05.932
+这里有四个精氨酸和一个赖氨酸。
+Here are four arginines and a lysine.
 
 19
-00:01:08.770 --> 00:01:13.375
-其中几个侧链却排在了同一面。
-Several of those same side chains line up along one face.
+00:01:05.948 --> 00:01:10.521
+通常，它们的侧链各带一个正电荷。
+Each of those side chains usually carries a positive charge.
 
 20
-00:01:13.390 --> 00:01:16.985
-这是大鼠线粒体蛋白的一个真实例子。
-Here’s a real example from a rat mitochondrial protein.
+00:01:10.537 --> 00:01:15.165
+再找找亮氨酸、异亮氨酸和苯丙氨酸。
+Now pick out the leucines, isoleucine and phenylalanines.
 
 21
-00:01:17.000 --> 00:01:19.685
-标出来的是亮氨酸侧链，
-The highlighted side chains are leucines.
+00:01:15.181 --> 00:01:20.555
+这么多性质不同的基团，受体究竟认得其中哪一部分？
+What can a receptor recognize in a chain with such different chemical groups?
 
 22
-00:01:19.700 --> 00:01:25.225
-它们贴合在受体 Tom20 沟槽中的一片疏水表面上。
-They fit against a hydrophobic patch in a groove on the receptor Tom20.
+00:01:21.703 --> 00:01:26.431
+要看清结合面，请看 Cox4 旁边这段更短的信号。
+To see a binding surface in detail, look beside Cox4.
 
 23
-00:01:25.240 --> 00:01:31.555
-把视角稍微转一下，就能看见朝向水环境的另一面。
-Turn the helix slightly and you can see the other face exposed to water.
+00:01:26.447 --> 00:01:31.207
+它来自另一种蛋白质，是大鼠肝脏里的一种酶。
+This shorter signal comes from a different protein, a rat liver enzyme.
 
 24
-00:01:31.570 --> 00:01:34.575
-不同的序列可以呈现相似的表面。
-Different sequences can present a similar surface.
+00:01:31.223 --> 00:01:33.875
+看这三个亮氨酸。
+Trace the three highlighted leucines.
 
 25
-00:01:34.590 --> 00:01:39.105
-这有助于解释同一种受体为什么能识别许多不同的蛋白质。
-That helps explain how one receptor recognizes so many different proteins.
+00:01:33.891 --> 00:01:38.322
+在序列里，一个和另外两个隔开了几位。
+In the amino acid sequence, one is separated from the other two.
 
 26
-00:01:39.120 --> 00:01:42.355
-记住主图中信号携带的正电荷，
-Keep an eye on the positive charges in our signal.
+00:01:38.338 --> 00:01:41.429
+信号的一部分形成螺旋时，
+When part of this signal coils into a helix,
 
 27
-00:01:42.370 --> 00:01:45.040
-到了内膜，它们还会发挥作用。
-They’ll matter again at the inner membrane.
+00:01:41.445 --> 00:01:44.700
+三个侧链却朝向了同一面。
+all three project toward the same face.
 
 28
-00:01:45.850 --> 00:01:49.505
-Tom20 属于一个更大的复合物，叫作 TOM。
-Tom20 is part of a larger assembly called TOM.
+00:01:45.837 --> 00:01:48.428
+把受体表面显示出来。
+Bring back the receptor surface.
 
 29
-00:01:49.520 --> 00:01:53.695
-受体协助把前序列引向 Tom40。
-Its receptors help guide the presequence to Tom40.
+00:01:48.444 --> 00:01:53.749
+这几个侧链嵌进 Tom20 的疏水沟槽。
+Those side chains nestle into a hydrophobic groove on Tom20.
 
 30
-00:01:53.710 --> 00:01:55.315
-仔细看 Tom40 的管壁，
-Look at the wall of Tom40.
+00:01:53.765 --> 00:01:56.283
+让受体和肽段一起转过来，
+Turn the whole pair together.
 
 31
-00:01:55.330 --> 00:01:58.735
-多条 β 链围成一个桶。
-Strands of protein wrap around to form a barrel.
+00:01:56.299 --> 00:01:59.239
+另一面仍朝向水环境。
+The opposite face stays exposed to water.
 
 32
-00:01:58.750 --> 00:02:02.630
-肽链从桶内的空间通过，
-The chain can pass through the space inside that barrel,
+00:01:59.255 --> 00:02:01.994
+不同的靶向信号都能贴合这个沟槽，
+Different targeting signals can fit this groove
 
 33
-00:02:02.645 --> 00:02:05.925
-避开了膜内部的疏水环境。
-shielded from the oily interior of the membrane.
+00:02:02.010 --> 00:02:06.394
+只要它们把疏水侧链排成相近的图案。
+if they present a similar pattern of hydrophobic side chains.
 
 34
-00:02:05.940 --> 00:02:11.415
-研究人员在酵母 Tom40 内捕捉到了肽链处在不同位置的状态。
-In yeast, researchers have captured the incoming chain in several positions inside Tom40.
+00:02:07.537 --> 00:02:12.929
+回到酵母线粒体表面，Tom20 只短暂握住这段信号。
+Back at the yeast mitochondrion, Tom20 holds the signal only briefly.
 
 35
-00:02:11.430 --> 00:02:14.575
-孔内壁的不同区域都能与它接触。
-Different parts of the inner wall can make contact with it.
+00:02:12.945 --> 00:02:18.455
+另一个受体 Tom22 帮助前体靠近入口。
+A second receptor, Tom22, helps guide the precursor to the entrance.
 
 36
-00:02:14.590 --> 00:02:16.555
-肽链在这里有活动的余地。
-The route has room for movement.
+00:02:18.471 --> 00:02:23.714
+孔口附近开始形成新的接触，先前的接触就可以松开。
+As new contacts form closer to the pore, the earlier contacts can let go.
 
 37
-00:02:16.570 --> 00:02:20.145
-现在，前端露在两层膜之间的狭窄空间里，
-Now the tip emerges into the narrow space between the membranes.
+00:02:23.730 --> 00:02:26.092
+肽链又能往前移动了。
+The chain is free to move again.
 
 38
-00:02:20.160 --> 00:02:23.010
-蛋白质的大部分还在外面。
-Most of the protein is still outside.
+00:02:27.570 --> 00:02:30.011
+肽链过膜时，困难在哪里？
+Here is the obstacle the protein faces.
 
 39
-00:02:23.820 --> 00:02:29.026
-从 Tom40 出来后，前序列就能接触到 Tim50，
-On the far side of Tom40, the presequence comes within reach of Tim50,
+00:02:30.027 --> 00:02:34.008
+肽链主链能和水形成有利的相互作用。
+A peptide backbone makes favorable contacts with water.
 
 40
-00:02:29.041 --> 00:02:34.115
-它是内膜转位复合物 TIM23 的受体。
-a receptor associated with the inner membrane machinery called TIM23.
+00:02:34.024 --> 00:02:39.194
+直接把它推到膜中央的疏水环境里，需要付出能量。
+Pushing it straight into the oily center of the membrane would cost energy.
 
 41
-00:02:34.130 --> 00:02:38.745
-同一条肽链经过两套装置时，它们可以协同工作。
-The two assemblies can work together while the same chain passes through both.
+00:02:39.210 --> 00:02:43.893
+Tom40 的一张 β 折叠片卷成了桶。
+In Tom40, a sheet of protein wraps around to form a barrel.
 
 42
-00:02:38.760 --> 00:02:42.095
-为什么前端倾向于朝基质移动？
-Why does the tip tend to move toward the matrix?
+00:02:43.909 --> 00:02:45.989
+桶的外面朝向膜，
+The outside faces the membrane.
 
 43
-00:02:42.110 --> 00:02:44.645
-内膜两侧存在电势差。
-Across the inner membrane there’s a voltage.
+00:02:46.005 --> 00:02:50.139
+里面的通路却提供了另一种化学环境。
+The passage inside offers a very different chemical environment.
 
 44
-00:02:44.660 --> 00:02:49.845
-与膜间隙相比，基质一侧的电势更低。
-The matrix side is electrically negative relative to the space between the membranes.
+00:02:51.270 --> 00:02:53.996
+盯住前端后面的这个弯。
+Follow the bend just behind the tip.
 
 45
-00:02:49.860 --> 00:02:55.505
-对于净带正电的信号，向内移动在能量上更有利。
-For a signal carrying a net positive charge, moving inward is energetically favorable.
+00:02:54.012 --> 00:03:00.101
+它贴上一处桶壁，离开，又碰到另一处。
+It touches one part of the barrel wall, moves away, then touches another.
 
 46
-00:02:55.520 --> 00:02:57.145
-看这段金色的前序列。
-Watch the gold segment.
+00:03:00.117 --> 00:03:05.607
+酵母 TOM 的结构里能看到肽链在孔内有几种不同的位置。
+Structures of yeast TOM show a chain in several positions inside the pore.
 
 47
-00:02:57.160 --> 00:03:01.995
-它进入基质时，后面的蓝色肽链仍横跨两层膜。
-As it enters the matrix, the blue part behind it still spans both membranes.
+00:03:05.623 --> 00:03:09.099
+随着链往前走，接触点也能换。
+The contacts can change as the chain moves.
 
 48
-00:03:02.010 --> 00:03:04.320
-我们回到了开头的那一刻。
-We’re back at the moment we started with.
+00:03:09.115 --> 00:03:12.830
+画面演示的是其中一种可能的走法。
+The order shown here is one possible route.
 
 49
-00:03:05.130 --> 00:03:09.325
-仔细看第二处穿膜点。
-Let’s look more closely at the second crossing.
+00:03:13.970 --> 00:03:19.378
+第一个残基出来了，进入了膜间隙。
+There goes the first residue, out into the intermembrane space.
 
 50
-00:03:09.340 --> 00:03:12.765
-TIM23 是整个复合物的名字，
-TIM23 is the name of the whole complex.
+00:03:19.394 --> 00:03:20.477
+往上看，
+Look up.
 
 51
-00:03:12.780 --> 00:03:16.955
-其中一个亚基也叫 Tim23。
-One of its proteins is also called Tim23.
+00:03:20.493 --> 00:03:23.771
+蛋白质还有很大一部分留在胞质里。
+Much of the protein is still in the cytosol.
 
 52
-00:03:16.970 --> 00:03:20.665
-那么，哪些表面直接贴着肽链？
-So which surfaces actually touch the chain?
+00:03:23.787 --> 00:03:28.591
+下方，Tim50 的一个结构域从内膜伸向膜间隙。
+Below, a domain of Tim50 reaches out from the inner membrane.
 
 53
-00:03:20.680 --> 00:03:27.835
-在这个酵母结构里，肽链从另外两个组分 Tim17 和 Mgr2 之间通过。
-In this structure from yeast, the chain runs between two other components, Tim17 and Mgr2.
+00:03:28.607 --> 00:03:30.612
+它能接住刚露出的信号，
+It can bind the emerging signal
 
 54
-00:03:27.850 --> 00:03:32.985
-四个疏水侧链在途中围出一处狭窄的区域。
-Four hydrophobic side chains form a narrow point along the route.
+00:03:30.628 --> 00:03:35.925
+这时同一条链的另一段还穿在 Tom40 里。
+while another part of the very same chain still runs through Tom40.
 
 55
-00:03:33.000 --> 00:03:37.225
-这里可以看清，转位装置与底物贴得有多近。
-Here you can see just how closely the machinery surrounds its cargo.
+00:03:37.403 --> 00:03:41.746
+到内膜了，前端还要再过一次膜。
+At the inner membrane the signal faces a second crossing.
 
 56
-00:03:37.240 --> 00:03:39.655
-这是研究人员捕捉到的一种排列。
-This is one captured arrangement.
+00:03:41.762 --> 00:03:44.942
+刚才那几个正电荷在这里派上了用场。
+Here those positive charges matter.
 
 57
-00:03:39.670 --> 00:03:44.140
-随着不同的肽段到达，接触关系也可能发生变化。
-The contacts can change as different stretches of a protein arrive.
+00:03:44.958 --> 00:03:48.137
+以膜间隙为参照，
+Take the intermembrane space as our reference.
 
 58
-00:03:44.950 --> 00:03:47.735
-现在来看问题的后半段。
-Now for the second half of our question.
+00:03:48.153 --> 00:03:51.281
+基质一侧的电势更低。
+The matrix is electrically negative relative to it.
 
 59
-00:03:47.750 --> 00:03:51.365
-带正电的前端已经过去了，
-The positively charged tip has already crossed.
+00:03:51.297 --> 00:03:55.901
+正电荷穿过这段电势差向基质移动时，
+As a positive charge moves across that voltage toward the matrix,
 
 60
-00:03:51.380 --> 00:03:53.955
-下一段肽链的净电荷可能很小。
-The next stretch may carry very little net charge.
+00:03:55.917 --> 00:03:58.960
+电势能就会下降。
+its electrical potential energy falls.
 
 61
-00:03:53.970 --> 00:03:56.005
-剩下的部分怎么进去？
-How does the rest get in?
+00:04:00.103 --> 00:04:05.234
+看前几个残基，往前走，又退回来一点。
+Watch the first few residues move forward, then slip back a little.
 
 62
-00:03:56.020 --> 00:03:59.525
-盯住刚露在基质里的这一小段蓝色肽链。
-Watch one small patch of blue just inside the matrix.
+00:04:05.250 --> 00:04:08.743
+热运动仍会让肽链朝两个方向移动。
+Thermal motion still works in both directions.
 
 63
-00:03:59.540 --> 00:04:04.055
-热运动可以让它向前挪一点，又退回来。
-Thermal motion can move it forward a little, then back again.
+00:04:08.759 --> 00:04:12.939
+膜电势让这段带正电的信号更容易向里走。
+The voltage favors entry of this positively charged segment.
 
 64
-00:04:04.070 --> 00:04:06.894
-如果它露出来的时候有东西结合上去，
-If something binds that patch while it’s exposed,
+00:04:12.955 --> 00:04:17.833
+等信号的大部分过去了，后面一段带电少得多，
+As more of the signal crosses, a stretch with much less charge follows.
 
 65
-00:04:06.909 --> 00:04:09.465
-想要一路滑回原处就困难多了。
-sliding all the way back becomes much harder.
+00:04:17.849 --> 00:04:20.662
+同样的电势对它的帮助就小了。
+It gets less help from the same voltage.
 
 66
-00:04:09.480 --> 00:04:13.035
-这是理解导入马达 PAM 工作方式的一种模型。
-That’s one way to understand the import motor, called PAM.
+00:04:21.803 --> 00:04:24.986
+穿过内膜时，肽链周围是什么？
+What surrounds the chain during that crossing?
 
 67
-00:04:13.050 --> 00:04:19.825
-在出口附近，Tim44 协助定位一种分子伴侣，叫作线粒体 Hsp70。
-Near the exit, Tim44 helps position a molecular chaperone called mitochondrial Hsp70.
+00:04:25.002 --> 00:04:28.054
+外膜那里，我们看到了一个桶。
+In the outer membrane we saw a barrel.
 
 68
-00:04:19.840 --> 00:04:24.845
-结合 ATP 时，它能快速结合和释放经过的肽段。
-With ATP bound, the chaperone can rapidly bind and release passing segments.
+00:04:28.070 --> 00:04:35.282
+这里，在 TIM23 复合物里，肽链沿 Tim17 的凹槽通过。
+Here, inside the TIM23 complex, the chain runs along a groove in Tim17.
 
 69
-00:04:24.860 --> 00:04:29.065
-伙伴蛋白 Pam18 促进 ATP 水解。
-A partner called Pam18 stimulates ATP hydrolysis.
+00:04:35.298 --> 00:04:39.701
+名字相近的 Tim23 亚基就在旁边。
+The similarly named subunit Tim23 lies next to it.
 
 70
-00:04:29.080 --> 00:04:33.285
-进入结合 ADP 的状态后，伴侣抓住肽段的时间就长得多了。
-In the ADP-bound state, the chaperone holds on much longer.
+00:04:39.717 --> 00:04:44.361
+留意凹槽的一面，它朝膜里的脂质敞开。
+See how one side of the groove opens toward the surrounding lipids.
 
 71
-00:04:33.300 --> 00:04:36.175
-接下来，又有一段肽链可以露出来，被另一台伴侣捕获。
-Now another stretch can emerge and be captured.
+00:04:45.503 --> 00:04:51.715
+这份酵母结构里，另一种蛋白质 Mgr2 贴在开口一侧。
+In this captured yeast complex, another protein, Mgr2, lines the open side.
 
 72
-00:04:36.190 --> 00:04:40.675
-核苷酸交换因子 Mge1 协助释放 ADP。
-A nucleotide exchange factor called Mge1 helps release ADP.
+00:04:51.731 --> 00:04:53.526
+看收窄的地方。
+Look at the constriction.
 
 73
-00:04:40.690 --> 00:04:44.565
-新的 ATP 结合后，伴侣就能松开肽链，再次参与循环。
-Fresh ATP binds, and the chaperone can let go and be used again.
+00:04:53.542 --> 00:04:59.197
+两边各有两个大侧链，紧挨着穿行的主链。
+Two bulky side chains from each partner crowd around the passing backbone.
 
 74
-00:04:44.580 --> 00:04:49.755
-经过多轮循环，短暂的结合可以让随机运动产生净方向。
-Over many cycles, these temporary holds can give random motion a direction.
+00:04:59.213 --> 00:05:03.654
+换一段肽链来到这里，能接触的表面就会变化。
+A different stretch arrives, and the surfaces it can touch change.
 
 75
-00:04:49.770 --> 00:04:53.535
-这一模型解释了怎样限制肽链回滑。
-This model explains how the chain can be kept from slipping back.
+00:05:03.670 --> 00:05:08.073
+这是转位过程中捕捉到的一种排列。
+This is one arrangement the machinery can adopt during transport.
 
 76
-00:04:53.550 --> 00:04:58.310
-马达还会直接产生多大的牵引力，是另一个问题。
-How much force the motor also generates directly is a separate question.
+00:05:09.203 --> 00:05:13.964
+有些蛋白质到这里时，带着一段很长的疏水序列。
+Some proteins arriving here carry a long, hydrophobic segment.
 
 77
-00:04:59.670 --> 00:05:02.635
-我们一直追踪的那一端还有一个变化。
-There’s one more change to the end we’ve been following.
+00:05:13.980 --> 00:05:17.246
+疏水段可以从侧面进入脂质层，
+For those proteins, sideways movement into the lipid layer
 
 78
-00:05:02.650 --> 00:05:06.728
-只要切割位点在基质中暴露出来，
-As soon as the cleavage site becomes accessible in the matrix,
+00:05:17.262 --> 00:05:19.245
+把蛋白质锚在内膜上。
+can leave an anchor in the inner membrane.
 
 79
-00:05:06.743 --> 00:05:11.225
-加工就可能开始，这时另一端甚至还在穿膜。
-processing can begin, even while the far end is still coming through.
+00:05:19.261 --> 00:05:21.851
+再看 Cox4，
+Watch Cox4 instead.
 
 80
-00:05:11.240 --> 00:05:13.555
-还记得贴合 Tom20 的螺旋吗？
-Remember the helix that fit into Tom20?
+00:05:21.867 --> 00:05:24.901
+它的肽链继续从基质一侧露出来。
+Its chain keeps emerging on the matrix side.
 
 81
-00:05:13.570 --> 00:05:17.958
-再看一段靶向肽怎样结合另一种蛋白质，
-Look at how a targeting peptide sits in a different protein,
+00:05:24.917 --> 00:05:27.766
+靠什么才能防止它一路滑回去？
+What keeps it from sliding all the way back?
 
 82
-00:05:17.973 --> 00:05:21.365
-线粒体加工肽酶 MPP。
-the mitochondrial processing peptidase, or MPP.
+00:05:29.237 --> 00:05:32.315
+盯住标记为 A 的这小段肽链。
+Keep your eye on this short stretch, marked A.
 
 83
-00:05:21.380 --> 00:05:25.455
-在这里，肽段以伸展构象横跨活性位点，
-Here the peptide lies extended across the active site.
+00:05:32.331 --> 00:05:35.245
+以通道出口为参照。
+Use the mouth of the channel as a fixed landmark.
 
 84
-00:05:25.470 --> 00:05:29.445
-让主链上的一条特定肽键处在适合切割的位置。
-That brings a particular bond in the backbone into position for cleavage.
+00:05:35.261 --> 00:05:37.868
+A 先探进基质里。
+A moves out into the matrix.
 
 85
-00:05:29.460 --> 00:05:33.205
-回到主图。切开这条键，金色片段就释放了。
-On our chain, cutting that bond releases the gold segment.
+00:05:37.884 --> 00:05:41.610
+看，它又几乎整个滑回去了。
+There it goes, almost all the way back inside.
 
 86
-00:05:33.220 --> 00:05:36.745
-第一颗蓝色残基成为蛋白质新的起点。
-The first blue residue now marks the new beginning of the protein.
+00:05:41.626 --> 00:05:45.395
+过了一会儿，露出来的还是这一段。
+A moment later, the same stretch is exposed again.
 
 87
-00:05:36.760 --> 00:05:42.607
-尾端穿过内膜后，导入的蛋白质就可以完成折叠，
-Once the tail clears the inner membrane, the imported protein can complete its folding,
+00:05:46.537 --> 00:05:51.425
+在出口附近，Tim44 帮助定位一台线粒体分子伴侣。
+Near the exit, Tim44 helps position a mitochondrial chaperone.
 
 88
-00:05:42.622 --> 00:05:45.420
-有时还需要其他分子伴侣帮助。
-sometimes with help from other chaperones.
+00:05:51.441 --> 00:05:54.688
+酵母里的这一种叫 Ssc1。
+In yeast it’s called Ssc1.
 
 89
-00:05:46.230 --> 00:05:49.425
-如果跟着另一种蛋白质穿过 Tom40，又会怎样？
-What if we followed a different protein through Tom40?
+00:05:54.704 --> 00:06:00.457
+它属于 Hsp70 家族，是导入马达 PAM 的一部分。
+It belongs to the Hsp70 family and is part of the import motor, PAM.
 
 90
-00:05:49.440 --> 00:05:55.785
-一段疏水序列可以使肽链从 TIM23 侧向进入内膜。
-A hydrophobic segment can divert a chain sideways from TIM23 into the inner membrane.
+00:06:00.473 --> 00:06:02.931
+一个结构域结合核苷酸，
+One domain binds nucleotides.
 
 91
-00:05:55.800 --> 00:06:00.725
-许多载体蛋白走的是 TIM22 这条路。
-Many carrier proteins take a different route through TIM22.
+00:06:02.947 --> 00:06:08.097
+另一个结构域有一道沟槽，可以把一小段肽链扣在里面。
+The other has a groove that can close around a short stretch of protein.
 
 92
-00:06:00.740 --> 00:06:06.925
-还有一些蛋白质先进入基质，再经 Oxa1 插入内膜。
-Some proteins enter the matrix first and then use Oxa1 to insert into the inner membrane.
+00:06:09.237 --> 00:06:14.515
+结合 ATP 时，这个沟槽能很快接住肽段，也很快松开。
+With ATP bound, the groove can take up a peptide and let it go quickly.
 
 93
-00:06:06.940 --> 00:06:09.175
-有的肽链根本不穿过内膜。
-Other chains never cross the inner membrane.
+00:06:14.531 --> 00:06:16.280
+看，A 脱开了。
+Here A comes loose.
 
 94
-00:06:09.190 --> 00:06:15.015
-有些在 Mia40 的帮助下形成二硫键，在膜间隙折叠。
-Some fold in the space between the membranes as Mia40 helps them form disulfide bonds.
+00:06:16.296 --> 00:06:22.539
+下一次接触时，伙伴蛋白 Pam18 促进 ATP 水解。
+On the next encounter, a partner called Pam18 stimulates ATP hydrolysis.
 
 95
-00:06:15.030 --> 00:06:18.981
-还有些最终要在外膜形成 β 桶的蛋白质，
-And a protein destined to form a barrel in the outer membrane
+00:06:22.555 --> 00:06:24.694
+看核苷酸位点。
+Watch the nucleotide site.
 
 96
-00:06:18.996 --> 00:06:22.770
-会从膜间隙这一侧经 SAM 复合物装入外膜。
-can reach it from the inside, through a complex called SAM.
+00:06:24.710 --> 00:06:29.198
+ATP 水解产生 ADP 和无机磷酸。
+ATP is split into ADP and inorganic phosphate.
 
 97
-00:06:24.130 --> 00:06:26.595
-再看最初那条肽链。
-Let’s return to our original chain.
+00:06:29.214 --> 00:06:33.095
+磷酸可以离开，ADP 仍留在位点里。
+The phosphate can leave while ADP stays bound.
 
 98
-00:06:26.610 --> 00:06:31.035
-有那么一小段时间，它的两端分别处在两个区室，
-For a brief time, its two ends were in different compartments,
+00:06:34.237 --> 00:06:38.601
+在 ADP 结合态，伴侣抓住肽段的时间长得多。
+In the ADP state, the chaperone holds on much longer.
 
 99
-00:06:31.050 --> 00:06:33.305
-中间隔着两层膜。
-with two membranes between them.
+00:06:38.617 --> 00:06:42.125
+肽链又朝出口退了。
+Now the chain fluctuates back toward the exit.
 
 100
-00:06:33.320 --> 00:06:38.665
-内膜电势有利于带正电的前端进入，
-The voltage across the inner membrane favored entry of the positively charged tip.
+00:06:42.141 --> 00:06:45.013
+这一次，它还得带着一个大家伙一起退。
+This time, something bulky has to come with it.
 
 101
-00:06:38.680 --> 00:06:43.925
-基质一侧消耗 ATP 的伴侣帮助其余部分跟进。
-On the matrix side, ATP-powered chaperones helped the rest follow.
+00:06:45.029 --> 00:06:49.657
+结合在上面的伴侣进不去那么窄的通路。
+A bound chaperone cannot follow the chain into that narrow passage.
 
 102
-00:06:43.940 --> 00:06:48.330
-如今，曾经引导它来到这里的那段信号，已经被切掉了。
-And the signal that helped the protein get here is now gone.
+00:06:49.673 --> 00:06:51.337
+链仍然能动，
+The chain still moves.
+
+103
+00:06:51.353 --> 00:06:55.573
+但一路滑回去的机会小多了。
+But a long backward slide has become much less likely.
+
+104
+00:06:56.703 --> 00:06:59.508
+再跟着第二段 B 看。
+Follow a second patch, B.
+
+105
+00:06:59.524 --> 00:07:03.183
+B 露出来，另一台伴侣可以接住它。
+As B emerges, another chaperone can bind it.
+
+106
+00:07:03.199 --> 00:07:07.265
+与此同时，第一台伴侣要准备下一轮工作。
+Meanwhile, the first chaperone has to be recycled.
+
+107
+00:07:07.281 --> 00:07:11.545
+交换因子 Mge1 帮助 ADP 离开。
+The exchange factor Mge1 helps ADP leave.
+
+108
+00:07:11.561 --> 00:07:14.326
+口袋短暂空了。
+For a moment the pocket is empty.
+
+109
+00:07:14.342 --> 00:07:20.277
+新的 ATP 进入，原先的结合松开，A 从沟槽里滑脱。
+A new ATP binds, the grip loosens, and patch A slips free.
+
+110
+00:07:21.437 --> 00:07:24.482
+连起来再看一遍。
+Now watch several movements in a row.
+
+111
+00:07:24.498 --> 00:07:27.075
+前进，后退，被抓住。
+Forward, back, caught.
+
+112
+00:07:27.091 --> 00:07:29.272
+这次探出来的长度和上次不一样，
+A different length comes through.
+
+113
+00:07:29.288 --> 00:07:30.514
+又被抓住。
+Caught again.
+
+114
+00:07:30.530 --> 00:07:34.460
+反复结合，能让随机运动产生净位移。
+Repeated binding can turn random motion into net movement.
+
+115
+00:07:34.476 --> 00:07:37.242
+这就是布朗棘轮模型。
+That’s the Brownian ratchet model.
+
+116
+00:07:37.258 --> 00:07:42.004
+马达还会额外产生多大牵引力，仍是另一个问题。
+It leaves open how much additional pulling force the motor may exert.
+
+117
+00:07:43.470 --> 00:07:47.879
+尾端还在穿膜，看看金色的前端。
+While the tail is still passing through, look at the gold end.
+
+118
+00:07:47.895 --> 00:07:49.800
+第一次剪切就可能发生，
+Its first cut can take place
+
+119
+00:07:49.816 --> 00:07:54.389
+只要加工酶够得着相应位点。
+as soon as the relevant site becomes accessible to the processing enzyme.
+
+120
+00:07:54.405 --> 00:07:56.816
+Cox4 有个很有意思的地方。
+In Cox4 there’s a surprise.
+
+121
+00:07:56.832 --> 00:08:02.381
+剪完第一刀，原来那二十五个残基里，竟然还有八个连在蛋白质上。
+The first cut still leaves eight of those twenty-five residues attached.
+
+122
+00:08:03.537 --> 00:08:09.569
+第一个酶叫线粒体加工肽酶，简称 MPP。
+The first enzyme is mitochondrial processing peptidase, or MPP.
+
+123
+00:08:09.585 --> 00:08:12.993
+前面在 Tom20 那里，我们看到信号肽能形成螺旋。
+Remember the helical peptide bound to Tom20?
+
+124
+00:08:13.009 --> 00:08:17.637
+这里，Cox4 的一段肽却伸展开来，横跨酶的活性区域。
+Here a Cox4 peptide lies extended across the enzyme.
+
+125
+00:08:17.653 --> 00:08:20.593
+从切口往前数两个残基。
+Count back two positions from the cut.
+
+126
+00:08:20.609 --> 00:08:26.296
+第十六位的精氨酸嵌进口袋，帮助主链对准位置。
+Arginine sixteen sits in a pocket that helps put the backbone in register.
+
+127
+00:08:27.437 --> 00:08:31.838
+找到第十七位的苏氨酸，再找到第十八位的亮氨酸。
+Find threonine seventeen, then leucine eighteen.
+
+128
+00:08:31.854 --> 00:08:35.847
+肽键的一头是苏氨酸的羰基碳，
+The bond between them joins the carbonyl carbon of threonine
+
+129
+00:08:35.863 --> 00:08:38.328
+另一头是亮氨酸的氮。
+to the nitrogen of leucine.
+
+130
+00:08:38.344 --> 00:08:40.694
+水解切开这条键。
+Hydrolysis breaks that bond.
+
+131
+00:08:40.710 --> 00:08:44.075
+前十七个残基一起离开。
+The first seventeen residues leave together.
+
+132
+00:08:44.091 --> 00:08:46.775
+亮氨酸有了游离的氨基，
+Leucine now has a free amino group.
+
+133
+00:08:46.791 --> 00:08:50.993
+成了这条链暂时的新起点。
+It’s the new beginning of the chain, but only for a while.
+
+134
+00:08:52.137 --> 00:08:55.228
+就从这个亮氨酸开始，跟我一起数。
+Start at that leucine and count along with me.
+
+135
+00:08:55.244 --> 00:09:00.609
+一、二、三、四、五、六、七、八。
+One, two, three, four, five, six, seven, eight.
+
+136
+00:09:00.625 --> 00:09:06.341
+第二个酶 Oct1 一次切掉了这整段八肽。
+A second enzyme, Oct1, removes all eight in one piece.
+
+137
+00:09:06.357 --> 00:09:09.943
+现在，这条链从第二十六位的谷氨酰胺开始。
+Now the chain starts at glutamine twenty-six.
+
+138
+00:09:09.959 --> 00:09:13.488
+这才是开场时成熟蛋白的起点。
+This is the beginning we saw in the mature protein.
+
+139
+00:09:14.637 --> 00:09:17.585
+第一段十七个残基，
+Seventeen residues in the first fragment.
+
+140
+00:09:17.601 --> 00:09:19.145
+第二段八个。
+Eight in the second.
+
+141
+00:09:19.161 --> 00:09:21.999
+原来有一百五十五个，
+The original chain had a hundred and fifty-five.
+
+142
+00:09:22.015 --> 00:09:24.371
+留下了一百三十个。
+That leaves a hundred and thirty.
+
+143
+00:09:24.387 --> 00:09:28.280
+两次剪切告诉我们，酶能够接触到这一头。
+The two cuts tell us which end the enzymes could reach.
+
+144
+00:09:28.296 --> 00:09:31.562
+现在，还得看看另一头在哪儿。
+We still need to check where the other end is.
+
+145
+00:09:33.037 --> 00:09:34.459
+尾端在这里。
+There’s the tail.
+
+146
+00:09:34.475 --> 00:09:37.433
+它刚离开 Tom40，
+It has just cleared Tom40.
+
+147
+00:09:37.449 --> 00:09:41.078
+暂时落在两层膜之间。
+For a moment, the end sits between the two membranes.
+
+148
+00:09:41.094 --> 00:09:47.368
+外膜的孔已经空了，内膜的转位装置里却还有这条肽链。
+The outer pore is empty, yet the chain still occupies the inner translocase.
+
+149
+00:09:47.384 --> 00:09:50.957
+跟住最后一个残基，看它穿过 Tim17。
+Follow that last residue down through Tim17.
+
+150
+00:09:50.973 --> 00:09:53.931
+现在，两端都在基质里了。
+Now both ends are in the matrix.
+
+151
+00:09:55.070 --> 00:09:58.392
+随着 Cox4 折叠，留意这四个残基。
+As Cox4 folds, watch these four residues.
+
+152
+00:09:58.408 --> 00:10:00.796
+沿着序列看，它们彼此隔开。
+They’re far apart along the chain.
+
+153
+00:10:00.812 --> 00:10:04.891
+折叠完成后，它们却聚到同一个锌离子周围。
+In the folded protein they gather around a single zinc ion.
+
+154
+00:10:04.907 --> 00:10:09.403
+三个半胱氨酸、一个组氨酸，共同参与配位。
+Three cysteines and one histidine help hold it in place.
+
+155
+00:10:09.419 --> 00:10:12.400
+成熟结构能告诉我们它们最后的位置，
+Our view of the finished protein shows their arrangement.
+
+156
+00:10:12.416 --> 00:10:16.757
+具体按什么顺序靠拢，还不能从这份结构里看出来。
+The precise order in which they come together is uncertain.
+
+157
+00:10:18.237 --> 00:10:21.713
+这就是细胞色素 c 氧化酶里的 Cox4，
+Here is Cox4 in cytochrome c oxidase,
+
+158
+00:10:21.729 --> 00:10:24.963
+在内膜朝向基质的一面。
+on the matrix face of the inner membrane.
+
+159
+00:10:24.979 --> 00:10:27.632
+再把两条链对齐。
+Let’s match the two chains again.
+
+160
+00:10:27.648 --> 00:10:31.047
+金色那段帮助前体被识别，
+The gold segment helped the protein get recognized
+
+161
+00:10:31.063 --> 00:10:33.122
+也帮助它跨过内膜。
+and cross the inner membrane.
+
+162
+00:10:33.138 --> 00:10:36.318
+导入马达让后面的肽链跟了进来。
+The import motor helped the rest follow.
+
+163
+00:10:36.334 --> 00:10:40.522
+最后保留下来的第一个氨基酸，正是第二十六位。
+And the first amino acid that remains is number twenty-six.
