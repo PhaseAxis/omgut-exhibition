@@ -1,0 +1,216 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:02.875
+看看这层膜的两侧。
+Look at the two sides of this membrane.
+
+2
+00:00:02.890 --> 00:00:06.755
+高尔基体腔里有一种前体，叫组织蛋白酶 D 前体。
+Inside the Golgi is the precursor of cathepsin D.
+
+3
+00:00:06.770 --> 00:00:10.745
+它成熟后，会在溶酶体里分解蛋白质。
+In a lysosome, the mature enzyme will break down proteins.
+
+4
+00:00:10.760 --> 00:00:15.625
+负责装载运输载体的机器却在膜外的细胞质基质中。
+But the machinery that packs a carrier sits outside, in the cytosol.
+
+5
+00:00:15.640 --> 00:00:19.360
+它碰不到膜内的蛋白质，怎么把它挑出来？
+How can it pick out a protein it cannot touch?
+
+6
+00:00:20.720 --> 00:00:26.105
+先看折叠好的蛋白质。它的表面连着一条树枝状糖链。
+Start with the folded protein. A tree of sugars grows from its surface.
+
+7
+00:00:26.120 --> 00:00:29.755
+每个绿圆代表一个甘露糖残基。
+Each green circle stands for one mannose.
+
+8
+00:00:29.770 --> 00:00:33.425
+每个蓝方块代表另一种糖，叫 N-乙酰葡萄糖胺。
+Each blue square represents a different sugar, called GlcNAc.
+
+9
+00:00:33.440 --> 00:00:36.825
+许多蛋白质都有类似的糖链，为什么偏偏标记它？
+Many proteins carry similar trees. So why mark this one?
+
+10
+00:00:36.840 --> 00:00:40.395
+高尔基体里的一种转移酶能识别折叠后的蛋白质表面特征。
+A transferase in the Golgi recognizes features of the folded protein.
+
+11
+00:00:40.410 --> 00:00:43.705
+在组织蛋白酶 D 上，有两个赖氨酸参与这种识别。
+In cathepsin D, two lysines help it make that choice.
+
+12
+00:00:43.720 --> 00:00:47.190
+现在，盯住这根分支末端的甘露糖。
+Now follow the mannose at the tip of this branch.
+
+13
+00:00:48.000 --> 00:00:51.525
+找到糖环外面的六号碳。
+Find carbon six, just outside the sugar ring.
+
+14
+00:00:51.540 --> 00:00:55.105
+与它相连的氧，就是标记接入的位置。
+The oxygen attached to it is where the tag will go.
+
+15
+00:00:55.120 --> 00:00:58.465
+供体带来一个已经连着糖的磷酸基团。
+The donor brings a phosphate with a sugar already attached.
+
+16
+00:00:58.480 --> 00:01:01.895
+注意，蓝方块和橙色的磷酸基团一起转移。
+Watch the blue square and the orange phosphate move together.
+
+17
+00:01:01.910 --> 00:01:05.705
+供体裂解时，磷酸基团与刚才那个氧成键。
+As the donor splits, the phosphate bonds to that oxygen.
+
+18
+00:01:05.720 --> 00:01:08.510
+现在，磷酸基团把两个糖连在了一起。
+The phosphate now links two sugars.
+
+19
+00:01:09.320 --> 00:01:15.095
+到了高尔基体的另一侧，去覆盖酶切掉外面的糖帽。
+At the far side of the Golgi, an uncovering enzyme removes the cap.
+
+20
+00:01:15.110 --> 00:01:19.765
+只有蓝方块离开，磷酸基团仍通过氧连在六号碳上。
+Only the blue square comes off. The phosphate stays on carbon six.
+
+21
+00:01:19.780 --> 00:01:24.565
+这样就露出了甘露糖-6-磷酸，简称 M6P。
+That leaves mannose six phosphate, or M6P.
+
+22
+00:01:24.580 --> 00:01:27.775
+蛋白质的表面特征帮助决定给谁做标记。
+The protein helped determine which cargo to mark.
+
+23
+00:01:27.790 --> 00:01:30.400
+而标记本身落在了糖上。
+The mark itself is on a sugar.
+
+24
+00:01:31.210 --> 00:01:34.575
+这是能识别这种标记的两类受体之一。
+Here is one of the two receptors that read this mark.
+
+25
+00:01:34.590 --> 00:01:37.815
+它的结合口袋朝向高尔基体腔。
+Its binding pocket faces into the Golgi.
+
+26
+00:01:37.830 --> 00:01:41.155
+看这根带标记的分支怎样嵌入口袋。
+Watch the tagged branch settle into that pocket.
+
+27
+00:01:41.170 --> 00:01:45.345
+在这个晶体结构里，受体既接触糖环，
+In this crystal structure, the receptor contacts the sugar ring
+
+28
+00:01:45.360 --> 00:01:50.575
+也接触磷酸基团。酶的其余部分留在口袋外。
+as well as the phosphate. The rest of the enzyme stays outside the pocket.
+
+29
+00:01:50.590 --> 00:01:53.345
+顺着受体，穿过这层膜。
+Follow the receptor back across the membrane.
+
+30
+00:01:53.360 --> 00:01:59.300
+它的尾巴伸到细胞质基质里，装载机器就能接触到了。
+Its tail sticks out into the cytosol, within reach of the packing machinery.
+
+31
+00:02:00.110 --> 00:02:04.825
+衔接蛋白抓住尾巴，网格蛋白组装成包被。
+An adaptor grips the tail. Clathrin assembles into a coat.
+
+32
+00:02:04.840 --> 00:02:09.475
+膜向外弯曲，受体带着酶进入芽体。
+As the membrane bends, the receptor carries the enzyme into the bud.
+
+33
+00:02:09.490 --> 00:02:12.285
+载体从膜上分离，随后脱去包被。
+The carrier pinches off and sheds its coat.
+
+34
+00:02:12.300 --> 00:02:14.745
+酶一直待在里面。
+The enzyme is still on the inside.
+
+35
+00:02:14.760 --> 00:02:19.330
+当载体与内体融合，两者的内部就连通了。
+When the carrier fuses with an endosome, their interiors connect.
+
+36
+00:02:20.140 --> 00:02:24.505
+现在，化学环境变了。内体腔越来越酸。
+Now the chemistry changes. The endosome grows more acidic.
+
+37
+00:02:24.520 --> 00:02:29.245
+在较低的 pH 下，受体对标记的结合减弱。
+At this lower pH, the receptor holds the tag less tightly.
+
+38
+00:02:29.260 --> 00:02:33.405
+酶脱离受体时，标记还在糖链上。
+The enzyme comes free, with the tag still on its sugar chain.
+
+39
+00:02:33.420 --> 00:02:37.265
+受体可以返回高尔基体，再用一次。
+The receptor can return to the Golgi for another round.
+
+40
+00:02:37.280 --> 00:02:41.745
+货物则继续前往溶酶体，成熟的酶在那里发挥作用。
+The cargo continues toward the lysosome, where the mature enzyme works.
+
+41
+00:02:41.760 --> 00:02:45.635
+那么，膜外的机器怎样选中了膜内的蛋白质？
+So how did the machinery outside select a protein inside?
+
+42
+00:02:45.650 --> 00:02:48.785
+它抓住了受体的尾巴。而在膜的另一侧，
+It grabbed a receptor tail. On the other side,
+
+43
+00:02:48.800 --> 00:02:52.550
+同一个受体正抓着一个带磷酸基团的糖。
+that same receptor was holding a phosphorylated sugar.

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>溶酶体里的酶是怎样被送到目的地的？ · PhaseAxis</title>
+<meta name="description" content="包被在高尔基体膜外组装，它要挑选的酶却在膜内。沿着糖链末端的一颗甘露糖，看看膜两侧是怎样联系起来的。">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/lysosomal-enzyme-sorting-zh.html">
+<meta property="og:title" content="溶酶体里的酶是怎样被送到目的地的？ · PhaseAxis">
+<meta property="og:description" content="包被在高尔基体膜外组装，它要挑选的酶却在膜内。沿着糖链末端的一颗甘露糖，看看膜两侧是怎样联系起来的。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu10/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/lysosomal-enzyme-sorting-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/lysosomal-enzyme-sorting.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/lysosomal-enzyme-sorting-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/lysosomal-enzyme-sorting.html">
+<link rel="stylesheet" href="meadow.css?v=9">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="lysosomal-enzyme-sorting.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>溶酶体里的酶是怎样被送到目的地的？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">包被在高尔基体膜外组装，它要挑选的酶却在膜内。沿着糖链末端的一颗甘露糖，看看膜两侧是怎样联系起来的。</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 10 期 · 3:26</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu10/cover-16x9.zh-Hans.webp" aria-label="溶酶体里的酶是怎样被送到目的地的？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu10/0b2b037d2a5b8dc0e1742bc69b4c97790033e52dd93caf8977e153447a0a86f9/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu10/en.vtt?v=8e9cb1ec1ad470a3">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu10/zh-Hans.vtt?v=8e9cb1ec1ad470a3" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu10/zh-en.vtt?v=8e9cb1ec1ad470a3">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>隔着一层膜</button><button type="button" data-time="20"><time datetime="PT20S">0:20</time>挑选蛋白质</button><button type="button" data-time="48"><time datetime="PT48S">0:48</time>磷酸连起两个糖</button><button type="button" data-time="69"><time datetime="PT69S">1:09</time>露出 M6P</button><button type="button" data-time="91"><time datetime="PT91S">1:31</time>受体的结合口袋</button><button type="button" data-time="120"><time datetime="PT120S">2:00</time>载体出芽与融合</button><button type="button" data-time="140"><time datetime="PT140S">2:20</time>酸化与释放</button><button type="button" data-time="162"><time datetime="PT162S">2:42</time>从尾巴回看糖链</button><button type="button" data-time="174"><time datetime="PT174S">2:54</time>文献与结构来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu10/0b2b037d2a5b8dc0e1742bc69b4c97790033e52dd93caf8977e153447a0a86f9/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>隔着膜，怎么挑选货物？</h2><p>组织蛋白酶 D 能在溶酶体里分解蛋白质。它以可溶性前体的形式经过高尔基体。沿着紫色的蛋白质看下去，每次膜弯曲、断开或融合之后，它还在原来那一侧吗？</p>
+<figure><img src="media/shu10/sides.webp" loading="lazy" width="1440" height="810" alt="衔接蛋白和货物分别位于膜的两侧。">
+<figcaption>衔接蛋白和货物分别位于膜的两侧。</figcaption></figure><h2>谁会得到标记？</h2><p>许多蛋白质都有相似的 N-糖链。高尔基体里的磷酸转移酶还能辨认蛋白质折叠后呈现的表面。在一项突变研究中，同时改变组织蛋白酶 D 上的 Lys203 和 Lys293，甘露糖的磷酸化程度下降了约 70%。其他酶的识别特征可以不同。</p>
+<figure><img src="media/shu10/choice.webp" loading="lazy" width="1440" height="810" alt="成熟蛋白表面的赖氨酸。">
+<figcaption>成熟蛋白表面的赖氨酸。</figcaption></figure><h2>磷酸先把两个糖连起来</h2><p>供体是 UDP-GlcNAc。转移酶把 N-乙酰葡萄糖胺-1-磷酸转移到甘露糖六号碳的羟基上，释放 UMP。从绿色糖环沿 C6、O6 走到磷原子，另一端还连着一个 N-乙酰葡萄糖胺。</p>
+<figure><img src="media/shu10/bridge.webp" loading="lazy" width="1440" height="810" alt="磷酸基团连接两个糖。">
+<figcaption>磷酸基团连接两个糖。</figcaption></figure><h2>切掉的是哪一部分？</h2><p>反式高尔基网络中的去覆盖酶切掉外层的 GlcNAc。磷酸基团仍通过 O6 连在甘露糖上。露出的甘露糖-6-磷酸（M6P）能与片中展示的阳离子依赖型受体结合。细胞里还有另一类参与分选的受体，即阳离子非依赖型 M6P 受体。</p>
+<figure><img src="media/shu10/exposed.webp" loading="lazy" width="1440" height="810" alt="去覆盖后磷酸基团留在甘露糖上。">
+<figcaption>去覆盖后磷酸基团留在甘露糖上。</figcaption></figure><h2>在晶体结构里量一量</h2><p>在牛源受体结构 1C39 中，Gln66 侧链氮距甘露糖的 O2 约 2.60 埃，Asn104 主链氮距磷酸基团的一个氧约 2.84 埃。虚线表示重原子之间的距离。晶体中只解析了部分糖链，整条糖链和酶在口袋外的相对位置是示意。</p>
+<figure><img src="media/shu10/pocket.webp" loading="lazy" width="1440" height="810" alt="1C39 中的结合位点。">
+<figcaption>1C39 中的结合位点。</figcaption></figure><h2>从尾巴到包被</h2><p>受体横跨膜，腔内的结构域结合糖，伸向细胞质的尾巴与衔接蛋白结合。GGA 和 AP-1 等参与网格蛋白介导的分选。运输载体出芽、脱去包被，再与内体融合，两者的腔才连通。</p>
+<figure><img src="media/shu10/bud.webp" loading="lazy" width="1440" height="810" alt="受体带着酶进入芽体。">
+<figcaption>受体带着酶进入芽体。</figcaption></figure><h2>酸化怎样让酶松开？</h2><p>在 pH 约为 6.5 时，阳离子依赖型受体容易结合货物。内体腔逐渐酸化，在 pH 低于约 5.5 的环境里，结合减弱，货物解离。受体可以回收至高尔基体，酶继续沿内体与溶酶体途径运输并成熟。</p>
+<figure><img src="media/shu10/release.webp" loading="lazy" width="1440" height="810" alt="酶与受体分离。">
+<figcaption>酶与受体分离。</figcaption></figure><h2>沿受体反向追踪</h2><p>从包被向里追踪，依次是衔接蛋白、受体尾部、受体口袋、糖链和蛋白质。整个过程里，蛋白质都留在腔内。本片展示一条依赖 M6P 的路线，另有其他分选途径。货物外形参考成熟人组织蛋白酶 D，在 Asn199 处示意其中一条糖链。</p>
+<figure><img src="media/shu10/tail.webp" loading="lazy" width="1440" height="810" alt="受体把膜两侧联系起来。">
+<figcaption>受体把膜两侧联系起来。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/9694859/">Cathepsin D</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/16081416/">Protein recognition</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12058031/">Uncovering enzyme</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/11408573/">Golgi localization</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/18272523/">pH and release</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/28036022/">Lysosomal traffic</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/35394021/">Soluble cargo</a></li><li><a href="https://www.rcsb.org/structure/1LYA">RCSB PDB · 1LYA</a></li><li><a href="https://www.rcsb.org/structure/9BGF">RCSB PDB · 9BGF</a></li><li><a href="https://www.rcsb.org/structure/1C39">RCSB PDB · 1C39</a></li><li><a href="https://www.rcsb.org/structure/1JWG">RCSB PDB · 1JWG</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持枢</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="枢的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="lysosomal-enzyme-sorting.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
