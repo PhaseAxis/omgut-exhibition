@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>囊泡如何找到目标膜，又如何与它融合？ · PhaseAxis</title>
+<meta name="description" content="囊泡几乎贴上了内质网，里面的蛋白质能过去了吗？跟住一颗脂质和一个蛋白质，你会发现它们能通过的时间并不相同。">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/vesicle-fusion-zh.html">
+<meta property="og:title" content="囊泡如何找到目标膜，又如何与它融合？ · PhaseAxis">
+<meta property="og:description" content="囊泡几乎贴上了内质网，里面的蛋白质能过去了吗？跟住一颗脂质和一个蛋白质，你会发现它们能通过的时间并不相同。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu09/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/vesicle-fusion-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/vesicle-fusion.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/vesicle-fusion-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/vesicle-fusion.html">
+<link rel="stylesheet" href="meadow.css?v=9">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="vesicle-fusion.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>囊泡如何找到目标膜，又如何与它融合？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">囊泡几乎贴上了内质网，里面的蛋白质能过去了吗？跟住一颗脂质和一个蛋白质，你会发现它们能通过的时间并不相同。</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 09 期 · 5:25</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu09/cover-16x9.zh-Hans.webp" aria-label="囊泡如何找到目标膜，又如何与它融合？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu09/5ab7306b3affac1674aa92f892be34901751027c6cf3d9a31c8ac9adb6154547/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu09/en.vtt?v=dcb95b0ec011e559">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu09/zh-Hans.vtt?v=dcb95b0ec011e559" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu09/zh-en.vtt?v=dcb95b0ec011e559">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>两道屏障</button><button type="button" data-time="34"><time datetime="PT34S">0:34</time>哪一侧识别 KDEL？</button><button type="button" data-time="63"><time datetime="PT63S">1:03</time>系留囊泡</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>四条螺旋</button><button type="button" data-time="131"><time datetime="PT131S">2:11</time>拉伸单个复合物</button><button type="button" data-time="166"><time datetime="PT166S">2:46</time>脂质先行</button><button type="button" data-time="197"><time datetime="PT197S">3:17</time>融合孔打开</button><button type="button" data-time="235"><time datetime="PT235S">3:55</time>拆解与再利用</button><button type="button" data-time="267"><time datetime="PT267S">4:27</time>再数一次</button><button type="button" data-time="293"><time datetime="PT293S">4:53</time>文献与结构来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu09/5ab7306b3affac1674aa92f892be34901751027c6cf3d9a31c8ac9adb6154547/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>离家只差两张膜</h2><p>分子伴侣 BiP 平时在内质网腔中帮助蛋白质折叠。它偶尔会随货物离开，再由回收囊泡带回来。现在从 BiP 所在的位置向内质网腔画一条线。哪怕两张膜已经贴紧，这条线仍要穿过两层脂质双分子层。</p>
+<figure><img src="media/shu09/barriers.webp" loading="lazy" width="1440" height="810" alt="两层脂质双分子层隔开两个腔室。">
+<figcaption>两层脂质双分子层隔开两个腔室。</figcaption></figure><h2>藏在里面的回收信号</h2><p>KDEL 受体从腔内一侧结合 BiP 末端的四个氨基酸。内质网伸出的系留装置只能碰到载体的胞质面。挑选乘客和接住载体，依靠的是两组位置不同的接触。</p>
+<figure><img src="media/shu09/signal.webp" loading="lazy" width="1440" height="810" alt="腔内一侧的 KDEL 信号。">
+<figcaption>腔内一侧的 KDEL 信号。</figcaption></figure><h2>先把载体留在附近</h2><p>在酵母中，Dsl1 复合物的一段柔性区域可以结合 COPI 包被组分，限制囊泡漂离的范围。哺乳动物的相关复合物 NRZ 由 NBAS、RINT1 和 ZW10 组成，与内质网上的 syntaxin 18 融合装置相联系。片中分别展示两种体系，酵母的具体接触不能直接套到人细胞上。</p>
+<figure><img src="media/shu09/tether.webp" loading="lazy" width="1440" height="810" alt="酵母的 Dsl1 系留复合物。">
+<figcaption>酵母的 Dsl1 系留复合物。</figcaption></figure><h2>跨越两张膜的螺旋束</h2><p>片中用 Sec22b 提供囊泡一侧的链段，用 syntaxin 18、BNIP1 和 Use1 提供内质网一侧的链段。膜锚分属两张膜，称为 trans 状态。这是一种示意排布，其中一些蛋白质本身也会随 COPI 载体往返。为突出拉合过程，图中省略了调节因子。</p>
+<figure><img src="media/shu09/zipper.webp" loading="lazy" width="1440" height="810" alt="内质网模型中的 trans 复合物。">
+<figcaption>内质网模型中的 trans 复合物。</figcaption></figure><h2>哪端先合拢？</h2><p>神经元复合物晶体结构 1SFC 中，SNAP-25 一条蛋白质就贡献了两条螺旋，三个蛋白质凑成四螺旋束。另一项光镊实验捕捉到了 N 端一半已组装的中间态。向膜锚方向继续折叠会释放能量，有助于克服两侧水合膜面靠近时的排斥。内质网动画借用了这个模型。</p>
+<figure><img src="media/shu09/structure.webp" loading="lazy" width="1440" height="810" alt="神经元 SNARE 复合物，PDB 1SFC。">
+<figcaption>神经元 SNARE 复合物，PDB 1SFC。</figcaption></figure><h2>一颗脂质能走多远？</h2><p>沿图中青绿色的一层走，脂质已经能绕过弯曲处进入另一张膜。可朝向腔内的两层金色脂质仍合成一道隔膜。这条路径称为半融合。实验中即使看到脂质发生混合，也还需要别的证据来判断两边的水溶性货物是否交换。</p>
+<figure><img src="media/shu09/lipid.webp" loading="lazy" width="1440" height="810" alt="脂质沿弯曲处移动。">
+<figcaption>脂质沿弯曲处移动。</figcaption></figure><h2>从一条水路到容得下蛋白质</h2><p>融合孔打开时，两个腔室先有了水相通路。孔径继续扩大，才有空间让大分子通过。内质网腔的 pH 较高，有利于受体释放 BiP。受体留在膜上，BiP 一直待在水相中。动画将开孔、扩孔和释放分开呈现，实际时间可以重叠。</p>
+<figure><img src="media/shu09/pore.webp" loading="lazy" width="1440" height="810" alt="融合孔连通两个腔室。">
+<figcaption>融合孔连通两个腔室。</figcaption></figure><h2>用 ATP 拆开螺旋束</h2><p>融合后，原先分属两张膜的锚点落在同一张膜上，这时称为 cis 状态。螺旋束相当稳定，α-SNAP 帮助招募 NSF，后者利用 ATP 水解来拆开复合物。由此释放的 SNARE 可以参加下一轮运输。</p>
+<figure><img src="media/shu09/reset.webp" loading="lazy" width="1440" height="810" alt="NSF、α-SNAP 与 cis 复合物。">
+<figcaption>NSF、α-SNAP 与 cis 复合物。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/30846601/">KDEL receptor</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/19758564/">Dsl1 and COPI</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/19369418/">NRZ and syntaxin 18</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/18834646/">ER SNAREs</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/22903523/">SNARE zippering</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12414697/">Hemifusion</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30198481/">NSF and α-SNAP</a></li><li><a href="https://www.rcsb.org/structure/1SFC">RCSB PDB · 1SFC</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持枢</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="枢的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="vesicle-fusion.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
