@@ -1,137 +1,281 @@
 WEBVTT
 
 1
-00:00:00.510 --> 00:00:03.845
-Keep your eye on the tip of this microtubule.
+00:00:00.510 --> 00:00:03.485
+Look at the gold mark on this growing microtubule.
 
 2
-00:00:03.860 --> 00:00:07.365
-For a while, it grows steadily to the right.
+00:00:03.500 --> 00:00:05.825
+Now watch the tip race back toward it.
 
 3
-00:00:07.380 --> 00:00:10.795
-Then, in a rush, it loses much of what it just built.
+00:00:05.840 --> 00:00:09.345
+The wall is coming apart, one row after another.
 
 4
-00:00:10.810 --> 00:00:15.950
-What changed at the tip to make growth reverse so quickly?
+00:00:09.360 --> 00:00:12.865
+Yet a moment ago, those same pieces held together.
 
 5
-00:00:17.310 --> 00:00:21.335
-Let's look down the open end. The tube is hollow.
+00:00:12.880 --> 00:00:16.830
+What held them in place? And what drives them apart?
 
 6
-00:00:21.350 --> 00:00:25.535
-Its wall usually contains thirteen strands called protofilaments.
+00:00:18.190 --> 00:00:22.215
+Let's look down the open end. The tube is hollow.
 
 7
-00:00:25.550 --> 00:00:29.965
-Follow just one. Each building block is a pair of proteins.
+00:00:22.230 --> 00:00:26.415
+Its wall usually contains thirteen strands called protofilaments.
 
 8
-00:00:29.980 --> 00:00:33.605
-Alpha and beta tubulin fit together to form a dimer.
+00:00:26.430 --> 00:00:30.845
+Follow just one. Each building block is a pair of proteins.
 
 9
-00:00:33.620 --> 00:00:38.540
-The pairs line up the same way, with beta facing the plus end.
+00:00:30.860 --> 00:00:34.485
+Alpha and beta tubulin fit together to form a dimer.
 
 10
-00:00:39.350 --> 00:00:41.615
-Watch a fresh dimer join that end.
+00:00:34.500 --> 00:00:39.420
+The pairs line up the same way, with beta facing the plus end.
 
 11
-00:00:41.630 --> 00:00:45.645
-It binds along the strand, and makes contacts with its neighbors.
+00:00:40.230 --> 00:00:44.395
+Watch the next pair arrive. Which half makes contact first?
 
 12
-00:00:45.660 --> 00:00:49.205
-Those sideways contacts help hold the wall together.
+00:00:44.410 --> 00:00:48.285
+Here, alpha lands against the exposed beta on the end.
 
 13
-00:00:49.220 --> 00:00:53.775
-More dimers arrive. The strands grow at slightly different rates.
+00:00:48.300 --> 00:00:53.145
+That contact extends one strand. The new pair still sticks out.
 
 14
-00:00:53.790 --> 00:00:56.860
-That's why the growing edge looks uneven.
+00:00:53.160 --> 00:00:56.335
+Now the neighboring strands catch up alongside it.
 
 15
-00:00:57.670 --> 00:01:01.475
-Now follow the nucleotide carried by beta tubulin.
+00:00:56.350 --> 00:01:00.320
+Contacts on both sides tie this strand into the wall.
 
 16
-00:01:01.490 --> 00:01:05.565
-A new dimer usually arrives with GTP at this site.
+00:01:01.130 --> 00:01:04.375
+There's a chemical change right where the two pairs meet.
 
 17
-00:01:05.580 --> 00:01:09.865
-After assembly, beta tubulin hydrolyzes GTP.
+00:01:04.390 --> 00:01:09.145
+The older beta holds GTP, with three phosphate groups.
 
 18
-00:01:09.880 --> 00:01:13.555
-Phosphate is released, leaving GDP behind.
+00:01:09.160 --> 00:01:13.225
+The incoming alpha contributes a key part of the catalytic site.
 
 19
-00:01:13.570 --> 00:01:18.120
-So the older wall is rich in GDP tubulin.
+00:01:13.240 --> 00:01:18.675
+That helps beta split GTP into GDP and phosphate.
 
 20
-00:01:18.930 --> 00:01:23.345
-Near the tip, new material keeps arriving faster than it matures.
+00:01:18.690 --> 00:01:23.490
+Phosphate leaves. GDP stays buried at the interface.
 
 21
-00:01:23.360 --> 00:01:27.785
-This creates a stabilizing region often called the GTP cap.
+00:01:24.300 --> 00:01:28.755
+Can we see a change in the wall itself? Compare these two structures.
 
 22
-00:01:27.800 --> 00:01:31.615
-Notice its ragged boundary. The cap keeps renewing itself.
+00:01:28.770 --> 00:01:34.275
+In the first, a mutation blocks hydrolysis and preserves GTP.
 
 23
-00:01:31.630 --> 00:01:34.765
-Now let the supply of new dimers slow down.
+00:01:34.290 --> 00:01:39.005
+The second shows ordinary tubulin with GDP at that site.
 
 24
-00:01:34.780 --> 00:01:40.360
-Hydrolysis continues. As the cap shrinks, the tip becomes less stable.
+00:01:39.020 --> 00:01:43.675
+Line up one beta in each. Look where the next beta falls.
 
 25
-00:01:41.170 --> 00:01:45.045
-A smaller cap makes a sudden switch more likely.
+00:01:43.690 --> 00:01:48.520
+In the GDP structure, the repeat is about two percent shorter.
 
 26
-00:01:45.060 --> 00:01:48.965
-Here, neighboring strands start to separate at the tip.
+00:01:49.330 --> 00:01:53.615
+That tiny change in spacing can't explain the long stretch we lost.
 
 27
-00:01:48.980 --> 00:01:53.385
-Freed from their neighbors, the strands curl outward and peel back.
+00:01:53.630 --> 00:01:57.195
+Here's a mechanical model. Follow the strand along the top.
 
 28
-00:01:53.400 --> 00:01:56.915
-As pieces break away, the tube rapidly shortens.
+00:01:57.210 --> 00:02:00.475
+Tubulin can bend at the joints between subunits.
 
 29
-00:01:56.930 --> 00:02:01.920
-That switch from growth to rapid shortening is called a catastrophe.
+00:02:00.490 --> 00:02:03.855
+In the wall, neighboring strands hold it nearly straight.
 
 30
-00:02:02.730 --> 00:02:06.295
-But watch what happens before the whole tube disappears.
+00:02:03.870 --> 00:02:08.420
+Holding a strand away from its preferred shape can store elastic energy.
 
 31
-00:02:06.310 --> 00:02:10.595
-The tip stabilizes, and new dimers build on the remaining wall.
+00:02:09.230 --> 00:02:12.485
+So why doesn't the entire wall spring apart at once?
 
 32
-00:02:10.610 --> 00:02:14.045
-This return to growth is called rescue.
+00:02:12.500 --> 00:02:16.645
+Inside the tube wall, each dimer has contacts in several directions.
 
 33
-00:02:14.060 --> 00:02:17.985
-The gold mark never moved. We're still watching the same microtubule.
+00:02:16.660 --> 00:02:19.525
+At the tip, some of those contacts are missing.
 
 34
-00:02:18.000 --> 00:02:23.920
-One tip, switching between growth and rapid loss. That's dynamic instability.
+00:02:19.540 --> 00:02:23.255
+Fresh pairs keep arriving with GTP on beta.
+
+35
+00:02:23.270 --> 00:02:27.450
+They can close gaps before exposed strands peel very far.
+
+36
+00:02:28.810 --> 00:02:34.065
+As long as addition outpaces maturation, a protective region persists.
+
+37
+00:02:34.080 --> 00:02:38.345
+We call it the GTP cap. Watch the orange patches.
+
+38
+00:02:38.360 --> 00:02:42.485
+New ones appear at the edge as older ones disappear behind them.
+
+39
+00:02:42.500 --> 00:02:46.905
+Now suppose fewer pairs arrive. Hydrolysis continues.
+
+40
+00:02:46.920 --> 00:02:51.280
+The cap gets smaller. That raises the risk of a sudden switch.
+
+41
+00:02:52.090 --> 00:02:56.755
+Watch one contact near the end. This time the gap stays open.
+
+42
+00:02:56.770 --> 00:03:02.915
+The exposed strand bends outward. Its next contact is now at the edge.
+
+43
+00:03:02.930 --> 00:03:07.255
+As that contact gives way, a longer segment is free to curl.
+
+44
+00:03:07.270 --> 00:03:09.985
+The same thing can happen on neighboring strands.
+
+45
+00:03:10.000 --> 00:03:14.110
+Now the peeling front is moving back along the tube.
+
+46
+00:03:15.470 --> 00:03:19.915
+Curved tips can occur during growth, too. Watch the gold mark.
+
+47
+00:03:19.930 --> 00:03:24.755
+This time whole stretches of wall disappear as fragments break away.
+
+48
+00:03:24.770 --> 00:03:28.165
+Every loss exposes another edge that can peel.
+
+49
+00:03:28.180 --> 00:03:32.485
+Loss now outruns addition. The tip retreats rapidly.
+
+50
+00:03:32.500 --> 00:03:36.170
+That switch into rapid shortening is called a catastrophe.
+
+51
+00:03:36.980 --> 00:03:41.535
+If the wall stores energy, can we catch it doing work?
+
+52
+00:03:41.550 --> 00:03:45.285
+Researchers tethered a tiny bead to the side of a microtubule.
+
+53
+00:03:45.300 --> 00:03:49.235
+A laser trap pulled on the bead. A second laser cut the tip.
+
+54
+00:03:49.250 --> 00:03:52.945
+As the tube shortened, the peeling end reached the tether.
+
+55
+00:03:52.960 --> 00:03:57.240
+For an instant, the bead moved against the pull of the trap.
+
+56
+00:03:58.600 --> 00:04:03.285
+Then the bead came loose. Look at that brief displacement again.
+
+57
+00:04:03.300 --> 00:04:07.455
+With a stronger opposing force, the movement was usually smaller.
+
+58
+00:04:07.470 --> 00:04:11.545
+So a disassembling tip can deliver mechanical work.
+
+59
+00:04:11.560 --> 00:04:15.745
+That supports the idea of elastic energy stored in the wall.
+
+60
+00:04:15.760 --> 00:04:20.620
+Exactly what starts each catastrophe is still an open question.
+
+61
+00:04:21.980 --> 00:04:27.245
+Can the retreat stop? In another experiment, watch this patch of wall.
+
+62
+00:04:27.260 --> 00:04:31.595
+Researchers damaged a small area and supplied labeled tubulin.
+
+63
+00:04:31.610 --> 00:04:35.945
+New pairs filled the damaged region. Remember that spot.
+
+64
+00:04:35.960 --> 00:04:39.955
+Later, the shrinking tip reached the repaired patch.
+
+65
+00:04:39.970 --> 00:04:43.670
+Here the retreat stopped, and growth began again.
+
+66
+00:04:45.030 --> 00:04:48.605
+This switch back to growth is called rescue.
+
+67
+00:04:48.620 --> 00:04:53.075
+Repair sites can favor rescue, though they don't guarantee it.
+
+68
+00:04:53.090 --> 00:04:56.375
+Now compare the two outcomes at the same edge.
+
+69
+00:04:56.390 --> 00:04:59.925
+When new contacts keep ahead of peeling, the wall grows.
+
+70
+00:04:59.940 --> 00:05:05.380
+When peeling exposes new edges faster, the microtubule suddenly shrinks.
