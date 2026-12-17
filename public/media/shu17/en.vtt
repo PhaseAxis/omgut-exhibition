@@ -1,0 +1,401 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:03.225
+Follow the little gold patch on this membrane.
+
+2
+00:00:03.240 --> 00:00:07.655
+The whole cargo moves to the right, slows down, then heads back.
+
+3
+00:00:07.670 --> 00:00:11.215
+Watch the blue track beneath it. The track barely moves.
+
+4
+00:00:11.230 --> 00:00:13.775
+Did one motor turn around and walk the other way?
+
+5
+00:00:13.790 --> 00:00:18.250
+Or could two different motors be taking turns with the same cargo?
+
+6
+00:00:19.610 --> 00:00:23.695
+To tell those stories apart, we need a compass.
+
+7
+00:00:23.710 --> 00:00:28.715
+Our track is a microtubule. Follow one row along its surface.
+
+8
+00:00:28.730 --> 00:00:33.535
+Each pair of tubulin proteins faces the same way as the next.
+
+9
+00:00:33.550 --> 00:00:38.655
+That gives us two distinct ends, called plus and minus.
+
+10
+00:00:38.670 --> 00:00:42.610
+Keep the plus end on the right throughout our experiments.
+
+11
+00:00:43.420 --> 00:00:47.665
+Now replace the cargo with a bead. We can choose what goes on it.
+
+12
+00:00:47.680 --> 00:00:52.555
+In a classic experiment, researchers tested proteins from squid nerve fibers.
+
+13
+00:00:52.570 --> 00:00:56.355
+With purified kinesin, beads traveled toward the plus end.
+
+14
+00:00:56.370 --> 00:01:00.385
+But a mixture of proteins supported travel in both directions.
+
+15
+00:01:00.400 --> 00:01:03.890
+How could we remove just the contribution from kinesin?
+
+16
+00:01:04.700 --> 00:01:08.585
+An antibody can recognize kinesin and hold on to it.
+
+17
+00:01:08.600 --> 00:01:12.485
+Attach that antibody to a support and pass the mixture over it.
+
+18
+00:01:12.500 --> 00:01:16.815
+Now test what passes through. Which direction should disappear?
+
+19
+00:01:16.830 --> 00:01:21.785
+The forward activity was removed. The return trip was still possible.
+
+20
+00:01:21.800 --> 00:01:26.820
+That separated two activities. We can now ask how each one works.
+
+21
+00:01:27.630 --> 00:01:32.415
+Start with conventional kinesin. Two heads reach down to the track.
+
+22
+00:01:32.430 --> 00:01:36.565
+Each head connects to a common stalk through a short neck linker.
+
+23
+00:01:36.580 --> 00:01:40.705
+Follow the orange head. It starts behind the purple one.
+
+24
+00:01:40.720 --> 00:01:44.745
+When it releases, the purple head can keep the motor attached.
+
+25
+00:01:44.760 --> 00:01:48.320
+But what biases the loose head to land ahead?
+
+26
+00:01:49.130 --> 00:01:52.905
+Look at the purple head where it meets the microtubule.
+
+27
+00:01:52.920 --> 00:01:56.905
+Binding to the track helps the head release ADP.
+
+28
+00:01:56.920 --> 00:02:00.605
+ATP can now bind in the open pocket.
+
+29
+00:02:00.620 --> 00:02:05.405
+The pocket closes, and the neck linker can dock against the head.
+
+30
+00:02:05.420 --> 00:02:08.470
+That points the connection toward the plus end.
+
+31
+00:02:09.280 --> 00:02:13.675
+The free head still wanders as molecules in the water strike it.
+
+32
+00:02:13.690 --> 00:02:17.845
+But its tether now gives it better access to the next site ahead.
+
+33
+00:02:17.860 --> 00:02:22.815
+It lands there, releases ADP, and grips the track tightly.
+
+34
+00:02:22.830 --> 00:02:25.865
+The head that used to lead is now behind.
+
+35
+00:02:25.880 --> 00:02:30.410
+The two neck linkers pull on one another through their shared junction.
+
+36
+00:02:31.770 --> 00:02:36.025
+That strain helps keep the heads at different stages of the cycle.
+
+37
+00:02:36.040 --> 00:02:40.675
+In the rear head, ATP is split into ADP and phosphate.
+
+38
+00:02:40.690 --> 00:02:44.895
+Phosphate release favors a weak grip, and the rear head can let go.
+
+39
+00:02:44.910 --> 00:02:48.615
+Now the orange head provides the anchor for another step.
+
+40
+00:02:48.630 --> 00:02:53.330
+This is a simplified cycle. Some of these events overlap in time.
+
+41
+00:02:54.140 --> 00:02:58.705
+How could anyone measure a step that small? Bring back the bead.
+
+42
+00:02:58.720 --> 00:03:04.295
+Use so little kinesin that a moving bead usually has one working motor.
+
+43
+00:03:04.310 --> 00:03:08.795
+A focused laser holds the bead near the center of an optical trap.
+
+44
+00:03:08.810 --> 00:03:12.405
+As the motor walks, it pulls the bead away from that center.
+
+45
+00:03:12.420 --> 00:03:17.100
+Changes in the light reveal tiny shifts in the position of the bead.
+
+46
+00:03:18.460 --> 00:03:22.075
+Plot the position against time. Follow the moving dot.
+
+47
+00:03:22.090 --> 00:03:25.615
+The bead jitters, then settles around a new position.
+
+48
+00:03:25.630 --> 00:03:29.255
+Measure the height of that jump. Then measure the next one.
+
+49
+00:03:29.270 --> 00:03:31.855
+The jumps were about eight nanometers high.
+
+50
+00:03:31.870 --> 00:03:36.830
+That matches the spacing between equivalent sites along one row of tubulin.
+
+51
+00:03:37.640 --> 00:03:42.495
+The trap also lets us measure force. Think of a very soft spring.
+
+52
+00:03:42.510 --> 00:03:46.755
+Near the center, doubling the offset doubles the restoring force.
+
+53
+00:03:46.770 --> 00:03:51.735
+Calibrate that spring, and the offset tells us the load on the motor.
+
+54
+00:03:51.750 --> 00:03:55.965
+Under a larger opposing load, kinesin moves more slowly.
+
+55
+00:03:55.980 --> 00:04:00.820
+In one early study it pulled against about five to six piconewtons.
+
+56
+00:04:02.180 --> 00:04:07.275
+But the bead follows the stalk. We still haven't seen either foot move.
+
+57
+00:04:07.290 --> 00:04:11.255
+Suppose the same head always stayed in front, like an inchworm.
+
+58
+00:04:11.270 --> 00:04:15.565
+Each head would advance about eight nanometers per cycle.
+
+59
+00:04:15.580 --> 00:04:19.355
+Now let the heads trade places. Follow only the orange one.
+
+60
+00:04:19.370 --> 00:04:24.440
+It passes its partner and lands two sites beyond where it started.
+
+61
+00:04:25.800 --> 00:04:29.915
+So put a fluorescent dye on just one head of the pair.
+
+62
+00:04:29.930 --> 00:04:33.565
+The glowing spot looks much wider than a single step.
+
+63
+00:04:33.580 --> 00:04:38.485
+But with enough photons, we can locate its center much more precisely.
+
+64
+00:04:38.500 --> 00:04:41.145
+Track that center from one image to the next.
+
+65
+00:04:41.160 --> 00:04:44.570
+Will it jump eight nanometers, or roughly sixteen?
+
+66
+00:04:45.930 --> 00:04:49.355
+The labeled head jumped about sixteen nanometers at a time.
+
+67
+00:04:49.370 --> 00:04:53.685
+While the other head passed it, the label stayed nearly still.
+
+68
+00:04:53.700 --> 00:04:56.265
+Look at the stalk during those same two steps.
+
+69
+00:04:56.280 --> 00:05:01.325
+Two smaller advances carry it just as far as one big jump of the label.
+
+70
+00:05:01.340 --> 00:05:05.920
+That is how we know the heads walk hand over hand.
+
+71
+00:05:07.280 --> 00:05:12.495
+What about the trip toward the minus end? Meet cytoplasmic dynein.
+
+72
+00:05:12.510 --> 00:05:17.315
+Here the machinery that splits ATP forms a large ring.
+
+73
+00:05:17.330 --> 00:05:21.035
+A slender stalk reaches from the ring down to the track.
+
+74
+00:05:21.050 --> 00:05:24.645
+The small domain at its tip grips the microtubule.
+
+75
+00:05:24.660 --> 00:05:29.660
+Across the ring lies a linker that connects to the cargo through the tail.
+
+76
+00:05:31.020 --> 00:05:34.805
+Watch one ring while the other helps hold the motor in place.
+
+77
+00:05:34.820 --> 00:05:39.805
+ATP binding at the main site weakens the grip far down the stalk.
+
+78
+00:05:39.820 --> 00:05:44.305
+The tip releases. The linker bends as the motor resets.
+
+79
+00:05:44.320 --> 00:05:49.205
+After hydrolysis the tip can bind again, here closer to the minus end.
+
+80
+00:05:49.220 --> 00:05:54.200
+With the tip anchored, the linker straightens and pulls the tail along.
+
+81
+00:05:55.010 --> 00:06:00.015
+Dynein takes steps of different sizes. It can also step sideways.
+
+82
+00:06:00.030 --> 00:06:03.525
+Its overall bias is toward the minus end.
+
+83
+00:06:03.540 --> 00:06:08.235
+And attaching a motor to cargo can change how far it travels.
+
+84
+00:06:08.250 --> 00:06:13.865
+In a mammalian system, purified dynein alone rarely made long runs.
+
+85
+00:06:13.880 --> 00:06:18.990
+Add dynactin and an activating adapter, and long runs become common.
+
+86
+00:06:19.800 --> 00:06:23.385
+Now bring both kinds of motor back to one cargo.
+
+87
+00:06:23.400 --> 00:06:27.415
+One possibility is a handoff. One releases before the other pulls.
+
+88
+00:06:27.430 --> 00:06:30.905
+Another possibility is that both pull at once.
+
+89
+00:06:30.920 --> 00:06:33.845
+Either way, the cargo can slow down and reverse.
+
+90
+00:06:33.860 --> 00:06:36.570
+What else could we measure to tell the difference?
+
+91
+00:06:37.380 --> 00:06:41.565
+Imagine pulling opposite ends of a soft membrane compartment.
+
+92
+00:06:41.580 --> 00:06:45.515
+Its center might barely move, even as the compartment stretches.
+
+93
+00:06:45.530 --> 00:06:50.375
+Researchers tracked endosomes in living amoebas. Watch both edges.
+
+94
+00:06:50.390 --> 00:06:54.515
+During some slow intervals, the endosomes grew longer along the track.
+
+95
+00:06:54.530 --> 00:06:58.850
+The changing shape gave them a clue that the center alone would miss.
+
+96
+00:06:59.660 --> 00:07:04.505
+Together with force measurements, that supported a tug of war in this system.
+
+97
+00:07:04.520 --> 00:07:08.405
+Other cargoes can regulate which motors engage and when.
+
+98
+00:07:08.420 --> 00:07:12.115
+So a reversal alone cannot identify the mechanism.
+
+99
+00:07:12.130 --> 00:07:15.525
+Watch the gold patch again. The track keeps its polarity.
+
+100
+00:07:15.540 --> 00:07:19.650
+What changed was which motor team carried the cargo forward.

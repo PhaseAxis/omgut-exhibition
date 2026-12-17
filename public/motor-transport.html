@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Does Cargo Move Both Ways in Cells? · PhaseAxis</title>
+<meta name="description" content="A bead moves eight nanometers. A fluorescent marker on one motor head moves twice as far. Follow the two measurements back to a cargo that changes direction.">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/motor-transport.html">
+<meta property="og:title" content="Why Does Cargo Move Both Ways in Cells? · PhaseAxis">
+<meta property="og:description" content="A bead moves eight nanometers. A fluorescent marker on one motor head moves twice as far. Follow the two measurements back to a cargo that changes direction.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu17/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/motor-transport.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/motor-transport.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/motor-transport-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/motor-transport.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="motor-transport-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>Why Does Cargo Move Both Ways in Cells?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">A bead moves eight nanometers. A fluorescent marker on one motor head moves twice as far. Follow the two measurements back to a cargo that changes direction.</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 17 · 7:45</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu17/cover-16x9.en.webp" aria-label="Why Does Cargo Move Both Ways in Cells?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu17/939c8e300ade008ff6b92a5e3ff371f43cecd8754131e2eecdbeba108cc2b529/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu17/en.vtt?v=eafa0b5dc7831c73">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu17/zh-Hans.vtt?v=eafa0b5dc7831c73">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu17/zh-en.vtt?v=eafa0b5dc7831c73">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A cargo turns back</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>A compass on the track</button><button type="button" data-time="43"><time datetime="PT43S">0:43</time>Choose the proteins</button><button type="button" data-time="64"><time datetime="PT64S">1:04</time>Remove one activity</button><button type="button" data-time="87"><time datetime="PT87S">1:27</time>Two heads, one stalk</button><button type="button" data-time="108"><time datetime="PT108S">1:48</time>A change at the neck</button><button type="button" data-time="128"><time datetime="PT128S">2:08</time>A biased search</button><button type="button" data-time="151"><time datetime="PT151S">2:31</time>Taking turns</button><button type="button" data-time="173"><time datetime="PT173S">2:53</time>An optical trap</button><button type="button" data-time="198"><time datetime="PT198S">3:18</time>Eight nanometers</button><button type="button" data-time="217"><time datetime="PT217S">3:37</time>Measuring load</button><button type="button" data-time="241"><time datetime="PT241S">4:01</time>Two possible walks</button><button type="button" data-time="265"><time datetime="PT265S">4:25</time>Locate a single dye</button><button type="button" data-time="285"><time datetime="PT285S">4:45</time>Sixteen nanometers</button><button type="button" data-time="306"><time datetime="PT306S">5:06</time>A different motor</button><button type="button" data-time="330"><time datetime="PT330S">5:30</time>Anchor and pull</button><button type="button" data-time="354"><time datetime="PT354S">5:54</time>Long runs</button><button type="button" data-time="379"><time datetime="PT379S">6:19</time>Handoff or tug of war?</button><button type="button" data-time="397"><time datetime="PT397S">6:37</time>Watch both edges</button><button type="button" data-time="419"><time datetime="PT419S">6:59</time>What a reversal tells us</button><button type="button" data-time="441"><time datetime="PT441S">7:21</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu17/939c8e300ade008ff6b92a5e3ff371f43cecd8754131e2eecdbeba108cc2b529/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>A cargo turns back</h2><p>A membrane compartment travels to the right, slows and heads back. A mark on its surface lets us follow the same object. To tell what changed, we also need a reference on the track.</p>
+<figure><img src="media/shu17/turn.webp" loading="lazy" width="1440" height="810" alt="The gold patch follows the membrane.">
+<figcaption>The gold patch follows the membrane.</figcaption></figure><h2>A compass on the track</h2><p>Along one protofilament, each alpha-beta pair has the same orientation. The end facing beta is the plus end. We draw it on the right. In a cell the same label can point in different directions on different tracks.</p>
+<figure><img src="media/shu17/row.webp" loading="lazy" width="1440" height="810" alt="Repeated pairs point the same way.">
+<figcaption>Repeated pairs point the same way.</figcaption></figure><h2>Choose the proteins</h2><p>Vale and colleagues grew microtubules from centrosomes to establish polarity. Purified kinesin transported beads outward to plus ends. With a fraction from squid axoplasm, beads traveled in both directions. Was kinesin responsible for both activities?</p>
+<figure><img src="media/shu17/beads.webp" loading="lazy" width="1440" height="810" alt="Purified kinesin carries a bead toward the plus end.">
+<figcaption>Purified kinesin carries a bead toward the plus end.</figcaption></figure><h2>Remove one activity</h2><p>An immobilized antibody captured kinesin. If both trips depended on that protein, both activities should disappear. The plus-end activity disappeared while minus-end transport persisted. The experiment separated the activities before the identity of the returning motor was settled.</p>
+<figure><img src="media/shu17/antibody.webp" loading="lazy" width="1440" height="810" alt="Antibodies retain kinesin as other proteins pass through.">
+<figcaption>Antibodies retain kinesin as other proteins pass through.</figcaption></figure><h2>Two heads, one stalk</h2><p>Each heavy chain of kinesin-1 contributes one motor head. Short neck linkers meet at a common stalk. One head can maintain the connection while its partner searches for another binding site.</p>
+<figure><img src="media/shu17/pair.webp" loading="lazy" width="1440" height="810" alt="The purple head anchors its partner.">
+<figcaption>The purple head anchors its partner.</figcaption></figure><h2>A change at the neck</h2><p>Microtubule binding favors ADP release. Binding of ATP changes the nucleotide pocket and favors docking toward the plus end. The structural references compare a nucleotide-free motor with one bound to an ATP analog.</p>
+<figure><img src="media/shu17/pocket.webp" loading="lazy" width="1440" height="810" alt="ATP binding favors neck-linker docking.">
+<figcaption>ATP binding favors neck-linker docking.</figcaption></figure><h2>A biased search</h2><p>Thermal motion gives the free head a range of possible positions. Docking changes which sites are easy to reach. Binding at the next site and losing ADP help stabilize the new contact.</p>
+<figure><img src="media/shu17/search.webp" loading="lazy" width="1440" height="810" alt="Orange passes purple to reach the next site.">
+<figcaption>Orange passes purple to reach the next site.</figcaption></figure><h2>Taking turns</h2><p>Strain and neck orientation help coordinate the two nucleotide cycles. Hydrolysis and phosphate release favor detachment of the rear head. The animation separates overlapping events to make the exchange of roles visible.</p>
+<figure><img src="media/shu17/release.webp" loading="lazy" width="1440" height="810" alt="The old leader becomes the rear head.">
+<figcaption>The old leader becomes the rear head.</figcaption></figure><h2>An optical trap</h2><p>At low motor density, a moving bead is likely to be driven by just one motor. Interferometry detects small displacements of the trapped bead. The bead and steps are drawn at different scales for visibility.</p>
+<figure><img src="media/shu17/trap.webp" loading="lazy" width="1440" height="810" alt="A laser confines the bead near a reference point.">
+<figcaption>A laser confines the bead near a reference point.</figcaption></figure><h2>Eight nanometers</h2><p>The horizontal axis is time. A long plateau means a long wait. The height of the jump measures distance. Svoboda and colleagues resolved jumps of about eight nanometers, close to the tubulin repeat. The trace is illustrative.</p>
+<figure><img src="media/shu17/steps.webp" loading="lazy" width="1440" height="810" alt="Vertical differences between plateaus give step size.">
+<figcaption>Vertical differences between plateaus give step size.</figcaption></figure><h2>Measuring load</h2><p>Near the trap center, force magnitude is approximately stiffness times displacement. Calibration supplies the stiffness. An early kinesin study found slower motion with increasing load and forces up to about five to six piconewtons under those conditions.</p>
+<figure><img src="media/shu17/force.webp" loading="lazy" width="1440" height="810" alt="The restoring force points back toward the trap center.">
+<figcaption>The restoring force points back toward the trap center.</figcaption></figure><h2>Two possible walks</h2><p>A bead attached through the stalk can advance eight nanometers in either model. If one head always leads, it advances one repeat each cycle. If the heads exchange places, the rear head must cross two repeats to become the leader.</p>
+<figure><img src="media/shu17/models.webp" loading="lazy" width="1440" height="810" alt="An alternating head crosses two site intervals.">
+<figcaption>An alternating head crosses two site intervals.</figcaption></figure><h2>Locate a single dye</h2><p>Yildiz and colleagues labeled one head of a dimer. A single emitter makes a broad spot, but collecting many photons lets us estimate the center much more precisely than the width of the spot.</p>
+<figure><img src="media/shu17/spot.webp" loading="lazy" width="1440" height="810" alt="One dye stays on the same head.">
+<figcaption>One dye stays on the same head.</figcaption></figure><h2>Sixteen nanometers</h2><p>The labeled head advanced roughly sixteen nanometers. Between jumps it stayed nearly still while the other head moved past. The bead and dye measurements tracked different parts of the same type of motor in separate experiments.</p>
+<figure><img src="media/shu17/stride.webp" loading="lazy" width="1440" height="810" alt="One long jump matches two stalk steps.">
+<figcaption>One long jump matches two stalk steps.</figcaption></figure><h2>A different motor</h2><p>In cytoplasmic dynein, a ring houses the ATPase machinery. A stalk leads to the binding domain. A linker crosses the ring toward the tail. The 3VKG structure lacks the binding tip, which is indicated schematically.</p>
+<figure><img src="media/shu17/ring.webp" loading="lazy" width="1440" height="810" alt="The binding tip lies at the far end of the stalk.">
+<figcaption>The binding tip lies at the far end of the stalk.</figcaption></figure><h2>Anchor and pull</h2><p>ATP binding at the main site weakens the distant attachment. The linker bends during recovery. Following hydrolysis and rebinding, straightening of the linker moves the tail relative to the anchored tip. The path is a mechanical model.</p>
+<figure><img src="media/shu17/stroke.webp" loading="lazy" width="1440" height="810" alt="The released tip reaches a new site.">
+<figcaption>The released tip reaches a new site.</figcaption></figure><h2>Long runs</h2><p>Dynein steps vary in length and can include sideways motion. In a mammalian reconstitution, dynein alone rarely moved far. Adding dynactin and an activating cargo adapter promoted sustained minus-end runs.</p>
+<figure><img src="media/shu17/activation.webp" loading="lazy" width="1440" height="810" alt="An activating adapter connects with dynactin and dynein.">
+<figcaption>An activating adapter connects with dynactin and dynein.</figcaption></figure><h2>Handoff or tug of war?</h2><p>A handoff and a period of opposing force can both produce a pause and a reversal. A movie of the center of the cargo leaves these possibilities hard to distinguish.</p>
+<figure><img src="media/shu17/teams.webp" loading="lazy" width="1440" height="810" alt="Two teams can pull in opposite directions.">
+<figcaption>Two teams can pull in opposite directions.</figcaption></figure><h2>Watch both edges</h2><p>Soppina and colleagues tracked endosomes in Dictyostelium. During some slow intervals the membrane elongated along the direction of travel. Tracking both edges reveals a change that cancels out in the average position.</p>
+<figure><img src="media/shu17/stretch.webp" loading="lazy" width="1440" height="810" alt="The endosome elongates while its center hardly moves.">
+<figcaption>The endosome elongates while its center hardly moves.</figcaption></figure><h2>What a reversal tells us</h2><p>Shape changes together with force measurements supported a tug of war in this system. Other cargoes may regulate motor engagement differently. The two motor colors represent opposing activities and do not identify the kinesin subtype on every cargo.</p>
+<figure><img src="media/shu17/evidence.webp" loading="lazy" width="1440" height="810" alt="The marked membrane changes direction on the same track.">
+<figcaption>The marked membrane changes direction on the same track.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/2416467/">Vale et al. · Polarity</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/25035494/">McKenney et al. · Activation</a></li><li><a href="https://doi.org/10.7554/eLife.04686">Kinesin structures</a></li><li><a href="https://doi.org/10.1038/365721a0">Optical trapping</a></li><li><a href="https://doi.org/10.1016/0092-8674(94)90060-4">Force and velocity</a></li><li><a href="https://doi.org/10.1126/science.1093753">Hand over hand</a></li><li><a href="https://doi.org/10.1038/nature10955">Dynein structure</a></li><li><a href="https://doi.org/10.1016/j.cell.2006.05.046">Dynein stepping</a></li><li><a href="https://doi.org/10.1073/pnas.0906524106">Endosome transport</a></li><li><a href="https://www.rcsb.org/structure/7SJ8">PDB 7SJ8</a></li><li><a href="https://www.rcsb.org/structure/3J8X">PDB 3J8X</a></li><li><a href="https://www.rcsb.org/structure/3J8Y">PDB 3J8Y</a></li><li><a href="https://www.rcsb.org/structure/3VKG">PDB 3VKG</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="motor-transport.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
