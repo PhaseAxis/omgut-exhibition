@@ -26,476 +26,526 @@ Did one motor turn around and walk the other way?
 Or could two different motors be taking turns with the same cargo?
 
 6
-00:00:19.610 --> 00:00:23.695
-要分清这两种解释，得先定个方向。
-To tell those stories apart, we need a compass.
+00:00:19.610 --> 00:00:24.805
+先做个预测。如果是轨道掉了头，两端就会交换位置。
+Start with a prediction. If the track turned around, its ends would trade places.
 
 7
-00:00:23.710 --> 00:00:28.715
-轨道是一根微管。沿它表面的一条原丝看。
-Our track is a microtubule. Follow one row along its surface.
+00:00:24.820 --> 00:00:30.845
+沿微管的一条原丝看。每对蛋白都有绿色和蓝色两半。
+Follow one row on this microtubule. Each pair has a green half and a blue half.
 
 8
-00:00:28.730 --> 00:00:33.535
-每一对微管蛋白都和下一对朝向相同。
-Each pair of tubulin proteins faces the same way as the next.
+00:00:30.860 --> 00:00:35.475
+绿、蓝，再绿、蓝。重复的排列给了轨道方向。
+Green, blue. Green, blue. That order gives the track a direction.
 
 9
-00:00:33.550 --> 00:00:38.655
-这样就有了两个不同的端，叫作正端和负端。
-That gives us two distinct ends, called plus and minus.
+00:00:35.490 --> 00:00:39.475
+这里蓝色的 β 亚基朝向正端。我们把正端固定在右边。
+Here the blue half faces the plus end. Keep that end on the right.
 
 10
-00:00:38.670 --> 00:00:42.610
-接下来的实验里，我们始终把正端画在右边。
-Keep the plus end on the right throughout our experiments.
+00:00:39.490 --> 00:00:44.150
+这样就能分清，变的是货物的运动还是轨道的朝向。
+Now we can tell a change in the cargo from a change in the track.
 
 11
-00:00:43.420 --> 00:00:47.665
+00:00:44.960 --> 00:00:49.205
 现在把货物换成微珠。我们可以选择在珠子上放什么。
 Now replace the cargo with a bead. We can choose what goes on it.
 
 12
-00:00:47.680 --> 00:00:52.555
+00:00:49.220 --> 00:00:54.095
 在一项经典实验中，研究者测试了鱿鱼神经纤维里的蛋白质。
 In a classic experiment, researchers tested proteins from squid nerve fibers.
 
 13
-00:00:52.570 --> 00:00:56.355
+00:00:54.110 --> 00:00:57.895
 用纯化的驱动蛋白，微珠朝正端移动。
 With purified kinesin, beads traveled toward the plus end.
 
 14
-00:00:56.370 --> 00:01:00.385
+00:00:57.910 --> 00:01:01.925
 换成混合蛋白样品，两个方向的运输都能观察到。
 But a mixture of proteins supported travel in both directions.
 
 15
-00:01:00.400 --> 00:01:03.890
+00:01:01.940 --> 00:01:05.430
 怎样单独去掉驱动蛋白的贡献？
 How could we remove just the contribution from kinesin?
 
 16
-00:01:04.700 --> 00:01:08.585
-抗体能认出驱动蛋白，并把它抓住。
-An antibody can recognize kinesin and hold on to it.
+00:01:06.240 --> 00:01:09.685
+把样品分开，留一份作对照。
+Split the sample. Keep one portion for comparison.
 
 17
-00:01:08.600 --> 00:01:12.485
-把这种抗体固定在载体上，让混合样品流过。
-Attach that antibody to a support and pass the mixture over it.
+00:01:09.700 --> 00:01:13.385
+让另一份流过能捕获驱动蛋白的抗体。
+Pass the other over antibodies that capture kinesin.
 
 18
-00:01:12.500 --> 00:01:16.815
-再测试流出来的部分。哪个方向的运动应该消失？
-Now test what passes through. Which direction should disappear?
+00:01:13.400 --> 00:01:17.485
+如果来回都靠驱动蛋白，去掉它就应该让两个方向都停下。
+If kinesin drove both trips, removing it should stop both.
 
 19
-00:01:16.830 --> 00:01:21.785
-向前运输的活性被去掉了，往回运的活性还在。
-The forward activity was removed. The return trip was still possible.
+00:01:17.500 --> 00:01:22.085
+看下面的珠子。只有朝负端的运输保留了下来。
+Look at the beads below. Only the trip toward the minus end survives.
 
 20
-00:01:21.800 --> 00:01:26.820
-两种运输活性就这样被分开了。接着看它们各自怎样工作。
-That separated two activities. We can now ask how each one works.
+00:01:22.100 --> 00:01:27.950
+可见返程另有一套装置。先看驱动蛋白怎样走出去。
+So the return trip has its own machinery. First, how does kinesin walk out?
 
 21
-00:01:27.630 --> 00:01:32.415
+00:01:28.760 --> 00:01:33.545
 先看常规驱动蛋白。两个头伸向轨道。
 Start with conventional kinesin. Two heads reach down to the track.
 
 22
-00:01:32.430 --> 00:01:36.565
+00:01:33.560 --> 00:01:37.695
 每个头都通过一段短颈连接区接到共同的柄上。
 Each head connects to a common stalk through a short neck linker.
 
 23
-00:01:36.580 --> 00:01:40.705
+00:01:37.710 --> 00:01:41.835
 盯住橙色的头。起初它在紫色头后面。
 Follow the orange head. It starts behind the purple one.
 
 24
-00:01:40.720 --> 00:01:44.745
+00:01:41.850 --> 00:01:45.875
 它松开时，紫色头还能让马达留在轨道上。
 When it releases, the purple head can keep the motor attached.
 
 25
-00:01:44.760 --> 00:01:48.320
+00:01:45.890 --> 00:01:49.450
 可松开的头为什么更容易落到前面？
 But what biases the loose head to land ahead?
 
 26
-00:01:49.130 --> 00:01:52.905
+00:01:50.260 --> 00:01:54.035
 看紫色头和微管接触的地方。
 Look at the purple head where it meets the microtubule.
 
 27
-00:01:52.920 --> 00:01:56.905
+00:01:54.050 --> 00:01:58.035
 结合轨道有助于这个头释放 ADP。
 Binding to the track helps the head release ADP.
 
 28
-00:01:56.920 --> 00:02:00.605
+00:01:58.050 --> 00:02:01.735
 现在 ATP 可以结合到空出的口袋里。
 ATP can now bind in the open pocket.
 
 29
-00:02:00.620 --> 00:02:05.405
+00:02:01.750 --> 00:02:06.535
 口袋闭合，颈连接区可以贴到马达头上。
 The pocket closes, and the neck linker can dock against the head.
 
 30
-00:02:05.420 --> 00:02:08.470
+00:02:06.550 --> 00:02:09.600
 这样，连接处就朝向了正端。
 That points the connection toward the plus end.
 
 31
-00:02:09.280 --> 00:02:13.675
+00:02:10.410 --> 00:02:14.805
 游离的头仍会受到水分子的碰撞，四处摆动。
 The free head still wanders as molecules in the water strike it.
 
 32
-00:02:13.690 --> 00:02:17.845
+00:02:14.820 --> 00:02:18.975
 不过在连接区的牵引下，它现在更容易够到前方的下一个位点。
 But its tether now gives it better access to the next site ahead.
 
 33
-00:02:17.860 --> 00:02:22.815
+00:02:18.990 --> 00:02:23.945
 它在那里落下，释放 ADP，抓紧轨道。
 It lands there, releases ADP, and grips the track tightly.
 
 34
-00:02:22.830 --> 00:02:25.865
+00:02:23.960 --> 00:02:26.995
 刚才领先的头，现在落在后面了。
 The head that used to lead is now behind.
 
 35
-00:02:25.880 --> 00:02:30.410
+00:02:27.010 --> 00:02:31.540
 两段颈连接区通过共同的连接点互相牵拉。
 The two neck linkers pull on one another through their shared junction.
 
 36
-00:02:31.770 --> 00:02:36.025
-这种张力有助于让两个头处于循环的不同阶段。
-That strain helps keep the heads at different stages of the cycle.
+00:02:32.900 --> 00:02:36.955
+马达为什么能连走那么多步，却不掉下来？
+Why does the motor stay on the track for so many steps?
 
 37
-00:02:36.040 --> 00:02:40.675
-在后头，ATP 水解为 ADP 和无机磷酸。
-In the rear head, ATP is split into ADP and phosphate.
+00:02:36.970 --> 00:02:42.245
+想象两个头同时松手。整个分子就可能漂走。
+Imagine both heads letting go together. The whole molecule could drift away.
 
 38
-00:02:40.690 --> 00:02:44.895
-无机磷酸释放后，结合趋于减弱，后头可以松开。
-Phosphate release favors a weak grip, and the rear head can let go.
+00:02:42.260 --> 00:02:46.395
+两个头之间的张力有助于协调各自的化学循环。
+Tension between the heads helps coordinate their chemical cycles.
 
 39
-00:02:44.910 --> 00:02:48.615
-这回由橙色头提供支点，迈出下一步。
-Now the orange head provides the anchor for another step.
+00:02:46.410 --> 00:02:52.755
+ATP 水解后，释磷有利于后头脱离。
+After ATP hydrolysis, phosphate release favors detachment of the trailing head.
 
 40
-00:02:48.630 --> 00:02:53.330
-这是简化的循环。有些过程在时间上会重叠。
-This is a simplified cycle. Some of these events overlap in time.
+00:02:52.770 --> 00:02:58.670
+此时同伴已经能抓住轨道。这里放慢了可能相互重叠的过程。
+By then its partner can hold on. We've slowed down events that can overlap.
 
 41
-00:02:54.140 --> 00:02:58.705
+00:02:59.480 --> 00:03:04.045
 这么小的一步怎么量？把微珠请回来。
 How could anyone measure a step that small? Bring back the bead.
 
 42
-00:02:58.720 --> 00:03:04.295
+00:03:04.060 --> 00:03:09.635
 把驱动蛋白稀释到运动的微珠通常只有一个马达在工作。
 Use so little kinesin that a moving bead usually has one working motor.
 
 43
-00:03:04.310 --> 00:03:08.795
+00:03:09.650 --> 00:03:14.135
 聚焦激光把微珠限制在光阱中心附近。
 A focused laser holds the bead near the center of an optical trap.
 
 44
-00:03:08.810 --> 00:03:12.405
+00:03:14.150 --> 00:03:17.745
 马达向前走，把微珠拉离光阱中心。
 As the motor walks, it pulls the bead away from that center.
 
 45
-00:03:12.420 --> 00:03:17.100
+00:03:17.760 --> 00:03:22.440
 光信号的变化能反映微珠位置的微小偏移。
 Changes in the light reveal tiny shifts in the position of the bead.
 
 46
-00:03:18.460 --> 00:03:22.075
+00:03:23.800 --> 00:03:27.415
 把位置对时间作图。跟着移动的点看。
 Plot the position against time. Follow the moving dot.
 
 47
-00:03:22.090 --> 00:03:25.615
+00:03:27.430 --> 00:03:30.955
 微珠来回抖动，随后在一个新位置附近波动。
 The bead jitters, then settles around a new position.
 
 48
-00:03:25.630 --> 00:03:29.255
+00:03:30.970 --> 00:03:34.595
 量一下这一级台阶的高度。再量下一级。
 Measure the height of that jump. Then measure the next one.
 
 49
-00:03:29.270 --> 00:03:31.855
+00:03:34.610 --> 00:03:37.195
 测到的台阶高度约为八纳米。
 The jumps were about eight nanometers high.
 
 50
-00:03:31.870 --> 00:03:36.830
+00:03:37.210 --> 00:03:42.170
 恰好对应一条原丝上相邻同类结合位点的间距。
 That matches the spacing between equivalent sites along one row of tubulin.
 
 51
-00:03:37.640 --> 00:03:42.495
-光阱还能测力。想象一根很软的弹簧。
-The trap also lets us measure force. Think of a very soft spring.
+00:03:42.980 --> 00:03:48.565
+同一颗珠子还能用来读出力。把激光的位置固定住。
+We can read a force from the very same bead. Keep the laser fixed.
 
 52
-00:03:42.510 --> 00:03:46.755
-在中心附近，偏移量加倍，回复力也加倍。
-Near the center, doubling the offset doubles the restoring force.
+00:03:48.580 --> 00:03:53.225
+靠近中心时，光阱就像一根已知刚度的弹簧。
+Near the center, the trap acts like a spring of known stiffness.
 
 53
-00:03:46.770 --> 00:03:51.735
-标定好弹簧的刚度，就能从偏移量算出马达承受的负载。
-Calibrate that spring, and the offset tells us the load on the motor.
+00:03:53.240 --> 00:03:57.395
+微珠偏离中心的距离加倍，往回拉的力也加倍。
+Double the offset, and the force pulling the bead back doubles too.
 
 54
-00:03:51.750 --> 00:03:55.965
-反向负载增大，驱动蛋白走得更慢。
-Under a larger opposing load, kinesin moves more slowly.
+00:03:57.410 --> 00:04:02.365
+反向力越大，马达走完相同距离花的时间就越长。
+Under a larger opposing force, the motor takes longer to cover the same distance.
 
 55
-00:03:55.980 --> 00:04:00.820
-一项早期研究中，它能对抗约五到六皮牛的拉力。
-In one early study it pulled against about five to six piconewtons.
+00:04:02.380 --> 00:04:08.320
+在一项早期研究中，驱动蛋白能对抗约五到六皮牛的拉力。
+In one early study, kinesin pulled against about five to six piconewtons.
 
 56
-00:04:02.180 --> 00:04:07.275
+00:04:09.680 --> 00:04:14.775
 可微珠跟着柄走。我们仍然没看到任何一只脚怎样迈步。
 But the bead follows the stalk. We still haven't seen either foot move.
 
 57
-00:04:07.290 --> 00:04:11.255
+00:04:14.790 --> 00:04:18.755
 假设像尺蠖那样，总是同一个头在前。
 Suppose the same head always stayed in front, like an inchworm.
 
 58
-00:04:11.270 --> 00:04:15.565
+00:04:18.770 --> 00:04:23.065
 每个循环中，每个头都会前进约八纳米。
 Each head would advance about eight nanometers per cycle.
 
 59
-00:04:15.580 --> 00:04:19.355
+00:04:23.080 --> 00:04:26.855
 现在让两个头交替领先。只看橙色的头。
 Now let the heads trade places. Follow only the orange one.
 
 60
-00:04:19.370 --> 00:04:24.440
+00:04:26.870 --> 00:04:31.940
 它越过同伴，落在离起点两个间距的位置。
 It passes its partner and lands two sites beyond where it started.
 
 61
-00:04:25.800 --> 00:04:29.915
+00:04:33.300 --> 00:04:37.415
 于是，给两个头中的一个加上荧光染料。
 So put a fluorescent dye on just one head of the pair.
 
 62
-00:04:29.930 --> 00:04:33.565
+00:04:37.430 --> 00:04:41.065
 看到的光斑比一步的距离宽得多。
 The glowing spot looks much wider than a single step.
 
 63
-00:04:33.580 --> 00:04:38.485
+00:04:41.080 --> 00:04:45.985
 但只要收集到足够多的光子，就能更精确地定位光斑中心。
 But with enough photons, we can locate its center much more precisely.
 
 64
-00:04:38.500 --> 00:04:41.145
+00:04:46.000 --> 00:04:48.645
 逐帧跟踪这个中心。
 Track that center from one image to the next.
 
 65
-00:04:41.160 --> 00:04:44.570
+00:04:48.660 --> 00:04:52.070
 它会跳八纳米，还是大约十六纳米？
 Will it jump eight nanometers, or roughly sixteen?
 
 66
-00:04:45.930 --> 00:04:49.355
+00:04:53.430 --> 00:04:56.855
 带标记的头每次跳约十六纳米。
 The labeled head jumped about sixteen nanometers at a time.
 
 67
-00:04:49.370 --> 00:04:53.685
+00:04:56.870 --> 00:05:01.185
 另一个头从旁边越过时，标记几乎不动。
 While the other head passed it, the label stayed nearly still.
 
 68
-00:04:53.700 --> 00:04:56.265
+00:05:01.200 --> 00:05:03.765
 看同样这两步里，柄是怎么移动的。
 Look at the stalk during those same two steps.
 
 69
-00:04:56.280 --> 00:05:01.325
+00:05:03.780 --> 00:05:08.825
 柄分两次走完的距离，正好是标记一次跨过的距离。
 Two smaller advances carry it just as far as one big jump of the label.
 
 70
-00:05:01.340 --> 00:05:05.920
+00:05:08.840 --> 00:05:13.420
 这就是判断两个头交替领先的依据。
 That is how we know the heads walk hand over hand.
 
 71
-00:05:07.280 --> 00:05:12.495
+00:05:14.780 --> 00:05:19.995
 那么，朝负端的路怎么走？来看细胞质动力蛋白。
 What about the trip toward the minus end? Meet cytoplasmic dynein.
 
 72
-00:05:12.510 --> 00:05:17.315
+00:05:20.010 --> 00:05:24.815
 在这里，水解 ATP 的装置组成了一个大环。
 Here the machinery that splits ATP forms a large ring.
 
 73
-00:05:17.330 --> 00:05:21.035
+00:05:24.830 --> 00:05:28.535
 一根细长的柄从环伸向轨道。
 A slender stalk reaches from the ring down to the track.
 
 74
-00:05:21.050 --> 00:05:24.645
+00:05:28.550 --> 00:05:32.145
 柄末端的小结构域抓住微管。
 The small domain at its tip grips the microtubule.
 
 75
-00:05:24.660 --> 00:05:29.660
+00:05:32.160 --> 00:05:37.160
 横跨环面的连接臂通过尾部连向货物。
 Across the ring lies a linker that connects to the cargo through the tail.
 
 76
-00:05:31.020 --> 00:05:34.805
-看其中一个环，另一个帮忙维持连接。
-Watch one ring while the other helps hold the motor in place.
+00:05:38.520 --> 00:05:43.465
+盯住柄尖。主要的 ATP 位点远在环上。
+Hold your eye on the tip. The main ATP site is far away, on the ring.
 
 77
-00:05:34.820 --> 00:05:39.805
-ATP 结合到主要位点，远在柄末端的结合就会减弱。
-ATP binding at the main site weakens the grip far down the stalk.
+00:05:43.480 --> 00:05:47.725
+ATP 在那里结合，变化沿柄传递，让柄尖松开。
+When ATP binds there, a shift along the stalk loosens the tip's grip.
 
 78
-00:05:39.820 --> 00:05:44.305
-末端松开。马达复位时，连接臂弯曲。
-The tip releases. The linker bends as the motor resets.
+00:05:47.740 --> 00:05:52.685
+连接臂弯曲，游离的柄尖可以探索轨道上的其他位置。
+The linker bends. The free tip can now explore another part of the track.
 
 79
-00:05:44.320 --> 00:05:49.205
-水解后，末端可以再次结合，这次更靠近负端。
-After hydrolysis the tip can bind again, here closer to the minus end.
+00:05:52.700 --> 00:05:57.545
+水解后，柄尖能重新抓住轨道。记住这个新接触点。
+After hydrolysis, the tip can grip again. Mark that new point of contact.
 
 80
-00:05:49.220 --> 00:05:54.200
-末端固定后，连接臂伸直，牵动尾部前进。
-With the tip anchored, the linker straightens and pulls the tail along.
+00:05:57.560 --> 00:06:03.510
+现在柄尖不动了。连接臂伸直，牵着尾部往左移。
+Now the tip stays put. As the linker straightens, it draws the tail to the left.
 
 81
-00:05:55.010 --> 00:06:00.015
-动力蛋白的步长有大有小，还能横着迈步。
-Dynein takes steps of different sizes. It can also step sideways.
+00:06:04.320 --> 00:06:10.855
+步长和方向都可能改变。走上许多步，动力蛋白总体偏向负端。
+The steps vary, even in direction. Over many steps, dynein favors the minus end.
 
 82
-00:06:00.030 --> 00:06:03.525
-它总的运动趋势是朝向负端。
-Its overall bias is toward the minus end.
+00:06:10.870 --> 00:06:14.445
+可货物带着马达，并不代表马达正在工作。
+But having a motor on board doesn't tell us whether it's working.
 
 83
-00:06:03.540 --> 00:06:08.235
-马达与货物的连接方式还会影响它能走多远。
-And attaching a motor to cargo can change how far it travels.
+00:06:14.460 --> 00:06:19.985
+一项实验中，纯化的哺乳动物动力蛋白单独存在时很少走远。
+In one experiment, purified mammalian dynein rarely traveled far on its own.
 
 84
-00:06:08.250 --> 00:06:13.865
-在一套哺乳动物实验系统中，单独纯化的动力蛋白很少连续走很远。
-In a mammalian system, purified dynein alone rarely made long runs.
+00:06:20.000 --> 00:06:25.265
+研究者加入 dynactin 和能把复合物组装起来的活化型适配蛋白。
+Researchers added dynactin and an activating adapter that brings the complex together.
 
 85
-00:06:13.880 --> 00:06:18.990
-加入动力蛋白激活蛋白复合物和活化型适配蛋白，长距离运动就常见了。
-Add dynactin and an activating adapter, and long runs become common.
+00:06:25.280 --> 00:06:30.520
+这时长距离运动变得常见了。换了搭档，运动也变了。
+Now long runs were common. Changing the partners changed the motion.
 
 86
-00:06:19.800 --> 00:06:23.385
+00:06:31.330 --> 00:06:34.915
 现在让两类马达回到同一个货物上。
 Now bring both kinds of motor back to one cargo.
 
 87
-00:06:23.400 --> 00:06:27.415
+00:06:34.930 --> 00:06:38.945
 一种可能是交接。一方先松开，另一方再开始拉。
 One possibility is a handoff. One releases before the other pulls.
 
 88
-00:06:27.430 --> 00:06:30.905
+00:06:38.960 --> 00:06:42.435
 另一种可能是双方同时拉。
 Another possibility is that both pull at once.
 
 89
-00:06:30.920 --> 00:06:33.845
+00:06:42.450 --> 00:06:45.375
 两种情况下，货物都可能减速再折返。
 Either way, the cargo can slow down and reverse.
 
 90
-00:06:33.860 --> 00:06:36.570
+00:06:45.390 --> 00:06:48.100
 还能测什么，才能分辨这两种情况？
 What else could we measure to tell the difference?
 
 91
-00:06:37.380 --> 00:06:41.565
+00:06:48.910 --> 00:06:53.095
 想象一下，从两端拉一个柔软的膜性小室。
 Imagine pulling opposite ends of a soft membrane compartment.
 
 92
-00:06:41.580 --> 00:06:45.515
+00:06:53.110 --> 00:06:57.045
 即使小室被拉长，它的中心也可能几乎不动。
 Its center might barely move, even as the compartment stretches.
 
 93
-00:06:45.530 --> 00:06:50.375
+00:06:57.060 --> 00:07:01.905
 研究者追踪了活的变形虫中的内体。注意两边的边缘。
 Researchers tracked endosomes in living amoebas. Watch both edges.
 
 94
-00:06:50.390 --> 00:06:54.515
+00:07:01.920 --> 00:07:06.045
 在一些慢速阶段，内体沿轨道方向变长了。
 During some slow intervals, the endosomes grew longer along the track.
 
 95
-00:06:54.530 --> 00:06:58.850
+00:07:06.060 --> 00:07:10.380
 形状变化提供了一条只盯着中心就会错过的线索。
 The changing shape gave them a clue that the center alone would miss.
 
 96
-00:06:59.660 --> 00:07:04.505
-结合测力结果，这支持了该系统中存在拔河的解释。
-Together with force measurements, that supported a tug of war in this system.
+00:07:11.190 --> 00:07:14.505
+可两边各有一个马达，真的就能势均力敌吗？
+But could one motor on each side really balance the load?
 
 97
-00:07:04.520 --> 00:07:08.405
-其他货物可以调节哪些马达在什么时候参与运输。
-Other cargoes can regulate which motors engage and when.
+00:07:14.520 --> 00:07:19.695
+研究团队又用上了光阱，每次只测一种马达。
+The team went back to the optical trap, testing one kind of motor at a time.
 
 98
-00:07:08.420 --> 00:07:12.115
-所以只凭一次折返，还无法判定具体机制。
-So a reversal alone cannot identify the mechanism.
+00:07:19.710 --> 00:07:24.265
+这种变形虫在这趟运输中用的是驱动蛋白家族的另一位成员。
+These amoebas use a different member of the kinesin family for this trip.
 
 99
-00:07:12.130 --> 00:07:15.525
-再看那块金色标记。轨道的极性一直没变。
-Watch the gold patch again. The track keeps its polarity.
+00:07:24.280 --> 00:07:28.345
+单个这种驱动蛋白测得的力约为五点五皮牛。
+A single one pulled with about five and a half piconewtons of force.
 
 100
-00:07:15.540 --> 00:07:19.650
-改变的是哪一队马达主导了货物的运动。
-What changed was which motor team carried the cargo forward.
+00:07:28.360 --> 00:07:33.400
+同一物种的单个动力蛋白测得的力约为一点一皮牛。
+A single dynein from the same organism managed about one point one.
+
+101
+00:07:34.210 --> 00:07:38.845
+现在，用光阱捕获整个向负端移动的内体。
+Now trap an entire endosome moving toward the minus end.
+
+102
+00:07:38.860 --> 00:07:44.115
+许多内体能拉出四到六皮牛的力，有些甚至逃出了光阱。
+Many pulled with four to six piconewtons. Some even escaped the trap.
+
+103
+00:07:44.130 --> 00:07:47.675
+这远超过了这里单个动力蛋白能提供的力。
+That's far more than one of these dyneins could deliver.
+
+104
+00:07:47.690 --> 00:07:50.805
+多个动力蛋白一起使劲，就有可能抗衡一个强劲的对手。
+Several working together could challenge one strong opponent.
+
+105
+00:07:50.820 --> 00:07:55.970
+这是根据力作出的推断。我们没有直接数出马达个数。
+That's an inference from force. We haven't counted the motors by eye.
+
+106
+00:07:56.780 --> 00:08:02.045
+把线索合起来看。内体的中心慢下来，内体却被拉长。
+Put those clues together. The endosome stretches while its center slows.
+
+107
+00:08:02.060 --> 00:08:07.065
+两边能产生相近的力。拔河可以解释这个例子。
+Both sides can generate comparable forces. A tug of war fits this case.
+
+108
+00:08:07.080 --> 00:08:09.845
+看右边的马达一旦松开，会发生什么。
+Watch what happens if the motor on the right lets go.
+
+109
+00:08:09.860 --> 00:08:14.225
+膜回缩，仍抓着轨道的那队马达把货物带了回去。
+The membrane relaxes, and the team still attached takes the cargo back.
+
+110
+00:08:14.240 --> 00:08:19.530
+同一根轨道，同一件货物。单看折返，我们无从知道其中的机制。
+Same track, same cargo. The reversal alone could never have told us how.

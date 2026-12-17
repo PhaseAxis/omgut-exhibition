@@ -94,9 +94,9 @@
     "tracks": "f6553be3db59a0c0"
   },
   "media/shu17/16x9.mp4": {
-    "bytes": 74102380,
-    "sha256": "939c8e300ade008ff6b92a5e3ff371f43cecd8754131e2eecdbeba108cc2b529",
-    "object": "media/shu17/939c8e300ade008ff6b92a5e3ff371f43cecd8754131e2eecdbeba108cc2b529/16x9.mp4",
-    "tracks": "eafa0b5dc7831c73"
+    "bytes": 77658217,
+    "sha256": "9b79aba3aaca03d0022409c39ceaceab78dd097686eb760bffabfdf42cb2ac8c",
+    "object": "media/shu17/9b79aba3aaca03d0022409c39ceaceab78dd097686eb760bffabfdf42cb2ac8c/16x9.mp4",
+    "tracks": "8eeed1a5d9539883"
   }
 }
