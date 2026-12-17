@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does a Cell Select Cargo for Endocytosis? · PhaseAxis</title>
+<meta name="description" content="An iron carrier floats outside the cell. The proteins that collect it work inside. Follow one receptor across the membrane to see how the two sides communicate.">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/receptor-mediated-endocytosis.html">
+<meta property="og:title" content="How Does a Cell Select Cargo for Endocytosis? · PhaseAxis">
+<meta property="og:description" content="An iron carrier floats outside the cell. The proteins that collect it work inside. Follow one receptor across the membrane to see how the two sides communicate.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu12/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/receptor-mediated-endocytosis.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/receptor-mediated-endocytosis.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/receptor-mediated-endocytosis-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/receptor-mediated-endocytosis.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="receptor-mediated-endocytosis-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>How Does a Cell Select Cargo for Endocytosis?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">An iron carrier floats outside the cell. The proteins that collect it work inside. Follow one receptor across the membrane to see how the two sides communicate.</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 12 · 3:19</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu12/cover-16x9.en.webp" aria-label="How Does a Cell Select Cargo for Endocytosis?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu12/22e5e9e5742850d7756cdf251a2a7f4e54a6bfde15b87ebc8a40e3613f997756/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu12/en.vtt?v=bfffa83dfc373eb3">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu12/zh-Hans.vtt?v=bfffa83dfc373eb3">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu12/zh-en.vtt?v=bfffa83dfc373eb3">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Iron outside the cell</button><button type="button" data-time="20"><time datetime="PT20S">0:20</time>A signal on the tail</button><button type="button" data-time="41"><time datetime="PT41S">0:41</time>AP-2 opens</button><button type="button" data-time="63"><time datetime="PT63S">1:03</time>The clathrin lattice</button><button type="button" data-time="83"><time datetime="PT83S">1:23</time>An open neck</button><button type="button" data-time="105"><time datetime="PT105S">1:45</time>Fission and uncoating</button><button type="button" data-time="127"><time datetime="PT127S">2:07</time>Recycling</button><button type="button" data-time="147"><time datetime="PT147S">2:27</time>A different pit</button><button type="button" data-time="167"><time datetime="PT167S">2:47</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu12/22e5e9e5742850d7756cdf251a2a7f4e54a6bfde15b87ebc8a40e3613f997756/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>Follow the red dot</h2><p>The dot marks an iron ion in the N-lobe of transferrin. The receptor has an extracellular domain that binds transferrin. The film follows one occupied site on the receptor dimer.</p>
+<figure><img src="media/shu12/iron.webp" loading="lazy" width="1440" height="810" alt="Iron rides on transferrin outside the cell.">
+<figcaption>Iron rides on transferrin outside the cell.</figcaption></figure><h2>The address is already there</h2><p>On the cytosolic side, residues 20 through 23 of human transferrin receptor 1 spell YTRF. Tyrosine and phenylalanine occupy the first and fourth positions. The receptor can enter a coated pit even when it has no transferrin bound.</p>
+<figure><img src="media/shu12/tail.webp" loading="lazy" width="1440" height="810" alt="The receptor displays YTRF in the cytosol.">
+<figcaption>The receptor displays YTRF in the cytosol.</figcaption></figure><h2>How the tail gets caught</h2><p>The lipid PI(4,5)P₂ helps recruit AP-2 to the plasma membrane. Opening the adaptor exposes a binding site on μ2 for signals of the form YxxΦ, where Φ is a bulky hydrophobic residue. The open structure used here contains a different peptide, DYQRLN. It locates the pocket. The YTRF docking motion is illustrative.</p>
+<figure><img src="media/shu12/adaptor.webp" loading="lazy" width="1440" height="810" alt="The μ2 subunit recognizes the sorting signal.">
+<figcaption>The μ2 subunit recognizes the sorting signal.</figcaption></figure><h2>Three legs per unit</h2><p>Clathrin triskelia have three legs. Legs from neighboring units overlap along lattice edges. Adaptors connect this coat to membrane proteins. The film shows one possible order of assembly and bending.</p>
+<figure><img src="media/shu12/pit.webp" loading="lazy" width="1440" height="810" alt="A clathrin lattice follows the inward curve of the membrane.">
+<figcaption>A clathrin lattice follows the inward curve of the membrane.</figcaption></figure><h2>Can you still get in from outside?</h2><p>Trace the dotted line through the neck. The pit is still continuous with the extracellular solution. Dynamin assembles around the neck, and its GTPase cycle helps constrict the membrane and promote fission.</p>
+<figure><img src="media/shu12/neck.webp" loading="lazy" width="1440" height="810" alt="Dynamin assembles around the neck.">
+<figcaption>Dynamin assembles around the neck.</figcaption></figure><h2>Two closed surfaces</h2><p>After fission, the membrane encloses a small volume of extracellular fluid. Transferrin has entered the cell while remaining on the luminal side. Auxilin and Hsc70 help remove clathrin so its components can be used again.</p>
+<figure><img src="media/shu12/sealed.webp" loading="lazy" width="1440" height="810" alt="The vesicle lumen is separate from the cytosol.">
+<figcaption>The vesicle lumen is separate from the cytosol.</figcaption></figure><h2>Two releases at different pH values</h2><p>The film skips ahead to an endosome. Acidic conditions promote iron release while iron-free transferrin stays on the receptor. The pair recycles to the plasma membrane. There, near neutral pH, the empty carrier dissociates. Iron transport across the endosomal membrane is omitted.</p>
+<figure><img src="media/shu12/return.webp" loading="lazy" width="1440" height="810" alt="Iron-free transferrin stays bound at low pH.">
+<figcaption>Iron-free transferrin stays bound at low pH.</figcaption></figure><h2>A different kind of pit</h2><p>Caveolae are small membrane invaginations. Eleven caveolin-1 molecules form the disc shown here. This comparison illustrates a different membrane scaffold. The transferrin receptor in this story takes the clathrin route.</p>
+<figure><img src="media/shu12/caveola.webp" loading="lazy" width="1440" height="810" alt="A clathrin-coated pit and a caveola have different scaffolds.">
+<figcaption>A clathrin-coated pit and a caveola have different scaffolds.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/2257624/">Receptor signal</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12086608/">AP-2 core</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/20603002/">Adaptor opening</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15450295/">Constriction</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/11683998/">Uncoating</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/6300903/">Transferrin recycling</a></li><li><a href="https://www.rcsb.org/structure/3S9L">RCSB PDB · 3S9L</a></li><li><a href="https://www.rcsb.org/structure/2VGL">RCSB PDB · 2VGL</a></li><li><a href="https://www.rcsb.org/structure/2XA7">RCSB PDB · 2XA7</a></li><li><a href="https://www.rcsb.org/structure/1BPO">RCSB PDB · 1BPO</a></li><li><a href="https://www.rcsb.org/structure/6DLV">RCSB PDB · 6DLV</a></li><li><a href="https://www.rcsb.org/structure/7SC0">RCSB PDB · 7SC0</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="receptor-mediated-endocytosis.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
