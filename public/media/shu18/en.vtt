@@ -1,0 +1,341 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:05.095
+Watch this cilium bend. Which part do you think gets shorter?
+
+2
+00:00:05.110 --> 00:00:09.685
+The inside of the curve has less distance to cover than the outside.
+
+3
+00:00:09.700 --> 00:00:13.545
+So perhaps the fibers on the inside contract.
+
+4
+00:00:13.560 --> 00:00:17.635
+But watch these two marks as the bend passes through.
+
+5
+00:00:17.650 --> 00:00:22.550
+They slip past each other. Could sliding alone explain a bend?
+
+6
+00:00:23.910 --> 00:00:28.935
+Let's look inside a typical beating cilium. Keep the base on the left.
+
+7
+00:00:28.950 --> 00:00:33.375
+Under the membrane, long bundles of protein run toward the tip.
+
+8
+00:00:33.390 --> 00:00:38.345
+Turn toward the opening. Two single microtubules occupy the center.
+
+9
+00:00:38.360 --> 00:00:40.635
+Nine pairs form a ring around them.
+
+10
+00:00:40.650 --> 00:00:43.960
+This entire core is called the axoneme.
+
+11
+00:00:44.770 --> 00:00:48.185
+Pick two neighbors. Each one is a doublet.
+
+12
+00:00:48.200 --> 00:00:51.015
+Its A tubule has a complete wall.
+
+13
+00:00:51.030 --> 00:00:53.925
+The B tubule shares part of that wall.
+
+14
+00:00:53.940 --> 00:00:56.775
+Follow the same two doublets back into the side view.
+
+15
+00:00:56.790 --> 00:01:01.910
+Their minus ends face the base. Their plus ends face the tip.
+
+16
+00:01:02.720 --> 00:01:07.555
+Remember dynein, the motor that carried cargo along a microtubule?
+
+17
+00:01:07.570 --> 00:01:12.075
+Here a relative of that motor has a very different attachment.
+
+18
+00:01:12.090 --> 00:01:15.875
+Its tail is anchored to the A tubule of one doublet.
+
+19
+00:01:15.890 --> 00:01:20.415
+Its motor reaches across the gap to the B tubule of the next.
+
+20
+00:01:20.430 --> 00:01:25.280
+Now the track itself can move. Which way will it go?
+
+21
+00:01:26.090 --> 00:01:30.415
+Hold the upper doublet still. Watch one contact on the lower track.
+
+22
+00:01:30.430 --> 00:01:34.015
+ATP binding lets the motor release its grip.
+
+23
+00:01:34.030 --> 00:01:37.415
+As the motor resets, it can reach toward the minus end.
+
+24
+00:01:37.430 --> 00:01:42.295
+After hydrolysis, it grips again. Now follow that spot through the power stroke.
+
+25
+00:01:42.310 --> 00:01:46.160
+The anchored motor pushes the lower track toward the tip.
+
+26
+00:01:46.970 --> 00:01:52.215
+That's a prediction we can test. What if the doublets were free to slide apart?
+
+27
+00:01:52.230 --> 00:01:56.195
+Summers and Gibbons studied the tails of sea urchin sperm.
+
+28
+00:01:56.210 --> 00:02:01.065
+These flagella share the same basic arrangement with many beating cilia.
+
+29
+00:02:01.080 --> 00:02:04.775
+The researchers removed the membrane to expose the axoneme.
+
+30
+00:02:04.790 --> 00:02:08.290
+Now they could change the solution around the motors.
+
+31
+00:02:09.100 --> 00:02:14.815
+They treated the exposed core briefly with a protein cutting enzyme called trypsin.
+
+32
+00:02:14.830 --> 00:02:18.085
+That weakened the connections holding the bundle together.
+
+33
+00:02:18.100 --> 00:02:21.745
+If the motors shorten the fibers, we should see shorter pieces.
+
+34
+00:02:21.760 --> 00:02:26.865
+If the motors slide them, long fibers should stick out beyond the old tip.
+
+35
+00:02:26.880 --> 00:02:31.070
+Keep your eye on that boundary as we add ATP.
+
+36
+00:02:32.430 --> 00:02:38.865
+Under dark field illumination, thin structures appeared bright against a dark background.
+
+37
+00:02:38.880 --> 00:02:41.975
+Long strands slid out of the bundle.
+
+38
+00:02:41.990 --> 00:02:46.435
+Sometimes several traveled together. The whole assembly could come apart.
+
+39
+00:02:46.450 --> 00:02:50.275
+That was a dramatic demonstration of active sliding.
+
+40
+00:02:50.290 --> 00:02:55.610
+But we just took apart the very structure whose bending we want to explain.
+
+41
+00:02:56.420 --> 00:03:00.875
+Put the connections back into our model. Start by securing the bases.
+
+42
+00:03:00.890 --> 00:03:05.935
+Now the two doublets can't simply translate past each other as rigid rods.
+
+43
+00:03:05.950 --> 00:03:11.245
+Links between neighbors help keep the doublets close while allowing some shear.
+
+44
+00:03:11.260 --> 00:03:14.265
+Watch the links tilt as the motors pull.
+
+45
+00:03:14.280 --> 00:03:18.580
+With sliding limited in this way, the forces can bend the pair.
+
+46
+00:03:19.940 --> 00:03:24.355
+Here's the geometry. Follow two equally long strips around a bend.
+
+47
+00:03:24.370 --> 00:03:27.425
+Stop at a line drawn straight across the bundle.
+
+48
+00:03:27.440 --> 00:03:31.005
+The outer strip has used more of its length to get here.
+
+49
+00:03:31.020 --> 00:03:35.165
+So the inner strip has more left over. Its end sticks out farther.
+
+50
+00:03:35.180 --> 00:03:37.650
+Neither strip had to get shorter.
+
+51
+00:03:38.460 --> 00:03:42.585
+How much extra length should we see? Hold the spacing fixed.
+
+52
+00:03:42.600 --> 00:03:47.075
+Double the turning angle, and the difference in path length doubles.
+
+53
+00:03:47.090 --> 00:03:51.715
+Keep the angle, but move the strips closer. The difference shrinks.
+
+54
+00:03:51.730 --> 00:03:55.455
+For a circular bend, multiply the spacing by the angle in radians.
+
+55
+00:03:55.470 --> 00:03:59.110
+That gives us a way to predict sliding from the shape alone.
+
+56
+00:04:00.470 --> 00:04:05.335
+Can we measure that sliding while a flagellum is actually beating?
+
+57
+00:04:05.350 --> 00:04:10.735
+Charles Brokaw used tiny gold beads as markers on exposed doublets.
+
+58
+00:04:10.750 --> 00:04:15.745
+With the membrane removed, the motors could still drive a beat under the right conditions.
+
+59
+00:04:15.760 --> 00:04:19.555
+Track the beads relative to the curved bundle, rather than the room.
+
+60
+00:04:19.570 --> 00:04:24.190
+A sideways sweep of the whole tail could move both beads together.
+
+61
+00:04:25.550 --> 00:04:29.905
+Now compare two estimates. The first comes from the positions of the beads.
+
+62
+00:04:29.920 --> 00:04:33.745
+The second comes from the angle of the tail relative to the head.
+
+63
+00:04:33.760 --> 00:04:37.505
+In sperm from a sea squirt, the two measurements agreed.
+
+64
+00:04:37.520 --> 00:04:41.435
+So sliding also occurs inside a beating flagellum.
+
+65
+00:04:41.450 --> 00:04:46.040
+That leaves a timing problem. Why doesn't the tail just stay bent?
+
+66
+00:04:47.400 --> 00:04:52.815
+Return to the ring. Motors on opposite sides can bend it in opposite directions.
+
+67
+00:04:52.830 --> 00:04:58.165
+Imagine that both sides pull equally hard. Their bending effects can cancel.
+
+68
+00:04:58.180 --> 00:05:01.195
+What if the motors on just one side ease off?
+
+69
+00:05:01.210 --> 00:05:04.015
+The other side can now bend the bundle.
+
+70
+00:05:04.030 --> 00:05:08.130
+Switch which side eases off, and the bend can reverse.
+
+71
+00:05:09.490 --> 00:05:14.815
+How could we catch the motors in the act? Freeze the movement.
+
+72
+00:05:14.830 --> 00:05:19.295
+Lin and Nicastro rapidly froze swimming sea urchin sperm.
+
+73
+00:05:19.310 --> 00:05:24.455
+Electron tomography revealed motor shapes at different places along a bend.
+
+74
+00:05:24.470 --> 00:05:28.945
+They compared those shapes on opposite sides of the same tail.
+
+75
+00:05:28.960 --> 00:05:33.580
+The shapes gave clues about which motors were active.
+
+76
+00:05:34.940 --> 00:05:39.235
+Many motors appeared ready to work, even in straight regions.
+
+77
+00:05:39.250 --> 00:05:44.435
+In bends, clusters of apparently inhibited motors appeared on one side.
+
+78
+00:05:44.450 --> 00:05:48.425
+In bends going the other way, those clusters switched sides.
+
+79
+00:05:48.440 --> 00:05:53.375
+That supports a model in which local inhibition helps steer the bend.
+
+80
+00:05:53.390 --> 00:05:58.240
+A frozen snapshot still can't tell us what triggers the next switch.
+
+81
+00:05:59.050 --> 00:06:02.655
+Now let the timing change along the length of the bundle.
+
+82
+00:06:02.670 --> 00:06:06.655
+One region bends. A little later, its neighbor follows.
+
+83
+00:06:06.670 --> 00:06:11.015
+Follow the gold mark. It stays on its own piece of the tail.
+
+84
+00:06:11.030 --> 00:06:14.855
+The bend travels right past it, all the way toward the tip.
+
+85
+00:06:14.870 --> 00:06:20.560
+The motors slide, the bundle bends, and the timing turns a bend into a wave.
