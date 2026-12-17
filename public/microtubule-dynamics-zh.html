@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微管为什么会突然缩短？ · PhaseAxis</title>
+<meta name="description" content="微管花了很久长出的一段，可能转眼就拆掉了。盯住管壁上的金色标记，看看同一个末端怎样延伸、剥离，又重新开始生长。">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/microtubule-dynamics-zh.html">
+<meta property="og:title" content="微管为什么会突然缩短？ · PhaseAxis">
+<meta property="og:description" content="微管花了很久长出的一段，可能转眼就拆掉了。盯住管壁上的金色标记，看看同一个末端怎样延伸、剥离，又重新开始生长。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu16/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/microtubule-dynamics-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/microtubule-dynamics.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/microtubule-dynamics-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/microtubule-dynamics.html">
+<link rel="stylesheet" href="meadow.css?v=9">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="microtubule-dynamics.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>微管为什么会突然缩短？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">微管花了很久长出的一段，可能转眼就拆掉了。盯住管壁上的金色标记，看看同一个末端怎样延伸、剥离，又重新开始生长。</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 16 期 · 2:42</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu16/cover-16x9.zh-Hans.webp" aria-label="微管为什么会突然缩短？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu16/c6d9c8d4dd395e53f424e2bab00b45d5cd3d7b698e0c10c409890ea37be6a889/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu16/en.vtt?v=f45f1d23534b3e22">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu16/zh-Hans.vtt?v=f45f1d23534b3e22" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu16/zh-en.vtt?v=f45f1d23534b3e22">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>盯住微管末端</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>管壁与原丝</button><button type="button" data-time="39"><time datetime="PT39S">0:39</time>二聚体如何加入</button><button type="button" data-time="57"><time datetime="PT57S">0:57</time>GTP 水解</button><button type="button" data-time="79"><time datetime="PT79S">1:19</time>不断更新的帽</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>灾变与剥离</button><button type="button" data-time="122"><time datetime="PT122S">2:02</time>挽救与再生长</button><button type="button" data-time="146"><time datetime="PT146S">2:26</time>文献与结构来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu16/c6d9c8d4dd395e53f424e2bab00b45d5cd3d7b698e0c10c409890ea37be6a889/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>用金色标记判断哪里在动</h2><p>末端向后退，可能是整根管子向后滑，也可能是末端的材料在脱落。如果是整根管子滑动，管壁上的标记也会跟着走。片中标记留在原地，末端却越来越靠近它。</p>
+<figure><img src="media/shu16/mark.webp" loading="lazy" width="1440" height="810" alt="正端向前延伸，管壁上的金色二聚体留在原位。">
+<figcaption>正端向前延伸，管壁上的金色二聚体留在原位。</figcaption></figure><h2>从开口看进去</h2><p>常见的微管有十三条平行原丝，也有其他数目的构型。每条原丝由 α、β 微管蛋白组成的异二聚体首尾相接而成。由于二聚体朝向一致，微管的两端有了区别。β 微管蛋白朝向正端。</p>
+<figure><img src="media/shu16/wall.webp" loading="lazy" width="1440" height="810" alt="在这个模型里，十三条原丝围成中空的管壁。">
+<figcaption>在这个模型里，十三条原丝围成中空的管壁。</figcaption></figure><h2>纵向接长，横向相连</h2><p>沿着一条原丝看，新二聚体与前一个二聚体形成纵向接触，原丝随之延长。再往两旁看，相邻原丝之间的横向接触帮助管壁保持闭合。不同原丝伸出的长度可以不同，生长端因而参差不齐。</p>
+<figure><img src="media/shu16/contact.webp" loading="lazy" width="1440" height="810" alt="一个新二聚体接到一条原丝的末端。">
+<figcaption>一个新二聚体接到一条原丝的末端。</figcaption></figure><h2>组装以后，什么变了？</h2><p>两个亚基都结合核苷酸。α 微管蛋白紧密结合的 GTP 通常保留。这里追踪的是 β 微管蛋白上的可交换位点。组装进管壁会促进这个位点上的 GTP 水解，无机磷酸释放后留下 GDP。因此较早形成的管壁富含 GDP 态微管蛋白。</p>
+<figure><img src="media/shu16/gtp.webp" loading="lazy" width="1440" height="810" alt="标注跟随 β 微管蛋白上的核苷酸。">
+<figcaption>标注跟随 β 微管蛋白上的核苷酸。</figcaption></figure><h2>新单元加入得够快吗？</h2><p>新二聚体不断加入，先加入的二聚体则逐渐成熟。末端由此维持着一个起稳定作用的区域，常称为 GTP 帽。帽的边界并不整齐。片中的两种颜色简化了多种核苷酸和结构状态。用末端结合蛋白作标记的实验表明，帽越小，灾变风险越高。</p>
+<figure><img src="media/shu16/cap.webp" loading="lazy" width="1440" height="810" alt="橙色标出了示意帽区中新加入的 β 微管蛋白。">
+<figcaption>橙色标出了示意帽区中新加入的 β 微管蛋白。</figcaption></figure><h2>为什么一下子就缩短了？</h2><p>管壁里的微管蛋白受到相邻原丝的约束。末端失稳、横向接触松开后，原丝可以向外弯曲，更多接触随之丢失。从生长转入快速缩短的转换叫作灾变。生长端也可能出现弯曲的原丝，所以还要看末端是否在快速后退。</p>
+<figure><img src="media/shu16/peeling.webp" loading="lazy" width="1440" height="810" alt="原丝从缩短的末端向外卷曲。">
+<figcaption>原丝从缩短的末端向外卷曲。</figcaption></figure><h2>还能从这里继续长吗？</h2><p>缩短中的末端重新转入生长，这次转换叫作挽救。一些实验发现，管壁的修复位点能促进挽救。片中没有指定这次转换的诱因。再看金色标记，可以确认新单元接在原先留下的管壁上。这样的生长和快速缩短交替现象称为动态不稳定性。</p>
+<figure><img src="media/shu16/rescue.webp" loading="lazy" width="1440" height="810" alt="在原有管壁上，生长重新开始。">
+<figcaption>在原有管壁上，生长重新开始。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/312237a0">Dynamic instability</a></li><li><a href="https://doi.org/10.7554/eLife.13470">Cap size and stability</a></li><li><a href="https://doi.org/10.1083/jcb.114.5.977">Time-resolved cryo-EM</a></li><li><a href="https://doi.org/10.1083/jcb.201802138">Growing tips</a></li><li><a href="https://doi.org/10.1038/ncb3406">Repair and rescue</a></li><li><a href="https://doi.org/10.1073/pnas.1802637115">GDP lattice</a></li><li><a href="https://www.rcsb.org/structure/6DPV">RCSB PDB · 6DPV</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持枢</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="枢的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="microtubule-dynamics.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Do Microtubules Suddenly Shrink? · PhaseAxis</title>
+<meta name="description" content="A microtubule can spend much longer building a section than it takes to lose it. Keep the gold mark in sight as the tip grows, peels back and starts growing again.">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/microtubule-dynamics.html">
+<meta property="og:title" content="Why Do Microtubules Suddenly Shrink? · PhaseAxis">
+<meta property="og:description" content="A microtubule can spend much longer building a section than it takes to lose it. Keep the gold mark in sight as the tip grows, peels back and starts growing again.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu16/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/microtubule-dynamics.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/microtubule-dynamics.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/microtubule-dynamics-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/microtubule-dynamics.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="microtubule-dynamics-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>Why Do Microtubules Suddenly Shrink?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">A microtubule can spend much longer building a section than it takes to lose it. Keep the gold mark in sight as the tip grows, peels back and starts growing again.</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 16 · 2:42</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu16/cover-16x9.en.webp" aria-label="Why Do Microtubules Suddenly Shrink?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu16/c6d9c8d4dd395e53f424e2bab00b45d5cd3d7b698e0c10c409890ea37be6a889/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu16/en.vtt?v=f45f1d23534b3e22">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu16/zh-Hans.vtt?v=f45f1d23534b3e22">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu16/zh-en.vtt?v=f45f1d23534b3e22">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Watch the tip</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>Inside the tube</button><button type="button" data-time="39"><time datetime="PT39S">0:39</time>Adding a dimer</button><button type="button" data-time="57"><time datetime="PT57S">0:57</time>GTP hydrolysis</button><button type="button" data-time="79"><time datetime="PT79S">1:19</time>A changing cap</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>Catastrophe</button><button type="button" data-time="122"><time datetime="PT122S">2:02</time>Rescue</button><button type="button" data-time="146"><time datetime="PT146S">2:26</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu16/c6d9c8d4dd395e53f424e2bab00b45d5cd3d7b698e0c10c409890ea37be6a889/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>A mark on the wall</h2><p>Imagine two ways a tip could retreat. The entire tube could slide backward, or material could leave the tip. A mark on the wall would move in the first case. Here the mark holds its position as the end retreats toward it.</p>
+<figure><img src="media/shu16/mark.webp" loading="lazy" width="1440" height="810" alt="The gold dimer stays in place as the plus end advances.">
+<figcaption>The gold dimer stays in place as the plus end advances.</figcaption></figure><h2>Look through the opening</h2><p>A common microtubule has thirteen parallel protofilaments. Each one is a sequence of alpha-beta tubulin dimers. The dimers share an orientation, so the two ends differ. Beta-tubulin faces the plus end. Other protofilament counts also occur.</p>
+<figure><img src="media/shu16/wall.webp" loading="lazy" width="1440" height="810" alt="Thirteen protofilaments surround a hollow center in this model.">
+<figcaption>Thirteen protofilaments surround a hollow center in this model.</figcaption></figure><h2>Two kinds of contact</h2><p>Follow a single dimer as it joins a protofilament. Contact along the strand extends it. Lateral contacts with adjacent strands help keep the wall closed. Individual strands can extend by different amounts, leaving an uneven edge.</p>
+<figure><img src="media/shu16/contact.webp" loading="lazy" width="1440" height="810" alt="A new dimer joins the end of one protofilament.">
+<figcaption>A new dimer joins the end of one protofilament.</figcaption></figure><h2>A chemical change after assembly</h2><p>Both subunits bind nucleotides. Alpha-tubulin retains its tightly bound GTP. At the exchangeable site on beta-tubulin, incorporation into the lattice promotes GTP hydrolysis. Phosphate release leaves GDP bound. Older parts of the wall are consequently rich in GDP-tubulin.</p>
+<figure><img src="media/shu16/gtp.webp" loading="lazy" width="1440" height="810" alt="The label follows the nucleotide on beta-tubulin.">
+<figcaption>The label follows the nucleotide on beta-tubulin.</figcaption></figure><h2>Addition and maturation compete</h2><p>New dimers arrive while older ones mature. The resulting stabilizing region is called the GTP cap. Its boundary is diffuse. The two colors simplify several biochemical and structural states. Experiments using end-binding proteins as markers link a smaller cap to a greater risk of catastrophe.</p>
+<figure><img src="media/shu16/cap.webp" loading="lazy" width="1440" height="810" alt="Orange marks recently added beta-tubulin in an idealized cap.">
+<figcaption>Orange marks recently added beta-tubulin in an idealized cap.</figcaption></figure><h2>Why shortening can be fast</h2><p>Lateral contacts constrain tubulin in the wall. As these contacts fail near an unstable tip, protofilaments can curve outward and lose more contacts. The change from growth to rapid shortening is a catastrophe. Growing ends can also have curved strands, so curvature alone cannot identify a catastrophe.</p>
+<figure><img src="media/shu16/peeling.webp" loading="lazy" width="1440" height="810" alt="Protofilaments curl away from the shrinking end.">
+<figcaption>Protofilaments curl away from the shrinking end.</figcaption></figure><h2>The same end can grow again</h2><p>If a shrinking end returns to growth, the switch is called rescue. Repair sites in the wall can promote rescue in some experiments. The film leaves the trigger open. Follow the gold marker to see that the surviving lattice supports renewed growth. These switches are called dynamic instability.</p>
+<figure><img src="media/shu16/rescue.webp" loading="lazy" width="1440" height="810" alt="Growth resumes on the remaining wall.">
+<figcaption>Growth resumes on the remaining wall.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1038/312237a0">Dynamic instability</a></li><li><a href="https://doi.org/10.7554/eLife.13470">Cap size and stability</a></li><li><a href="https://doi.org/10.1083/jcb.114.5.977">Time-resolved cryo-EM</a></li><li><a href="https://doi.org/10.1083/jcb.201802138">Growing tips</a></li><li><a href="https://doi.org/10.1038/ncb3406">Repair and rescue</a></li><li><a href="https://doi.org/10.1073/pnas.1802637115">GDP lattice</a></li><li><a href="https://www.rcsb.org/structure/6DPV">RCSB PDB · 6DPV</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="microtubule-dynamics.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
