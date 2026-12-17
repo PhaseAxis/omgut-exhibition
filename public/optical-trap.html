@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does Light Trap a Bead? · PhaseAxis</title>
+<meta name="description" content="Optical tweezers special. Follow one ray through a glass bead, then see how the same exchange of momentum can reveal the force of a single motor.">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/optical-trap.html">
+<meta property="og:title" content="How Does Light Trap a Bead? · PhaseAxis">
+<meta property="og:description" content="Optical tweezers special. Follow one ray through a glass bead, then see how the same exchange of momentum can reveal the force of a single motor.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu19/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/optical-trap.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/optical-trap.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/optical-trap-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/optical-trap.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="optical-trap-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Experimental physics</div><h1>How Does Light Trap a Bead?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+<p class="lead">Optical tweezers special. Follow one ray through a glass bead, then see how the same exchange of momentum can reveal the force of a single motor.</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 19 · 6:40</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu19/cover-16x9.en.webp" aria-label="How Does Light Trap a Bead?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu19/12bf7190b4bbbcf0fd3921982647b5c8872cfa1bfc7f149923d622ab8cb72a0b/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu19/en.vtt?v=71964820db2104bb">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu19/zh-Hans.vtt?v=71964820db2104bb">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu19/zh-en.vtt?v=71964820db2104bb">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Following a spot of light</button><button type="button" data-time="18"><time datetime="PT18S">0:18</time>A sideways surprise</button><button type="button" data-time="42"><time datetime="PT42S">0:42</time>What changes when light turns?</button><button type="button" data-time="61"><time datetime="PT61S">1:01</time>The first bend</button><button type="button" data-time="83"><time datetime="PT83S">1:23</time>A different normal</button><button type="button" data-time="104"><time datetime="PT104S">1:44</time>Compare the tips</button><button type="button" data-time="125"><time datetime="PT125S">2:05</time>Which side wins?</button><button type="button" data-time="146"><time datetime="PT146S">2:26</time>Crossing the axis</button><button type="button" data-time="170"><time datetime="PT170S">2:50</time>A second direction to test</button><button type="button" data-time="196"><time datetime="PT196S">3:16</time>How light pushes up</button><button type="button" data-time="218"><time datetime="PT218S">3:38</time>One beam left on</button><button type="button" data-time="244"><time datetime="PT244S">4:04</time>Reading the offset</button><button type="button" data-time="271"><time datetime="PT271S">4:31</time>A known force from water</button><button type="button" data-time="296"><time datetime="PT296S">4:56</time>A spring calibrated in light</button><button type="button" data-time="320"><time datetime="PT320S">5:20</time>A motor against a load</button><button type="button" data-time="345"><time datetime="PT345S">5:45</time>When the motor lets go</button><button type="button" data-time="376"><time datetime="PT376S">6:16</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu19/12bf7190b4bbbcf0fd3921982647b5c8872cfa1bfc7f149923d622ab8cb72a0b/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>Following a spot of light</h2><p>A glass bead wanders in water. Switch on a tightly focused beam and it stays close to one place, still jiggling. Move the focus slowly and the bead follows. Switch off the laser and the bead wanders away. What did the light exchange with the glass?</p>
+<figure><img src="media/shu19/catch.webp" loading="lazy" width="1440" height="810" alt="The cross marks the focus in water.">
+<figcaption>The cross marks the focus in water.</figcaption></figure><h2>A sideways surprise</h2><p>In 1970 Arthur Ashkin sent laser light past transparent latex spheres in water. If the force simply followed the beam, a sphere starting off axis would keep its lateral offset. Instead it moved toward the axis while traveling forward. We rotate the experiment to show light traveling down the page.</p>
+<figure><img src="media/shu19/latex.webp" loading="lazy" width="1440" height="810" alt="The dotted path reconstructs the observed direction.">
+<figcaption>The dotted path reconstructs the observed direction.</figcaption></figure><h2>What changes when light turns?</h2><p>Momentum has a direction. A beam entering vertically carries no horizontal momentum. If the emerging beam points right, something must receive the opposite horizontal momentum. To find the sign of that recoil, trace the ray through the sphere.</p>
+<figure><img src="media/shu19/momentum.webp" loading="lazy" width="1440" height="810" alt="A rightward gain for light accompanies a leftward recoil.">
+<figcaption>A rightward gain for light accompanies a leftward recoil.</figcaption></figure><h2>The first bend</h2><p>Take a glass sphere many wavelengths across. At the first surface, measure the angle from the normal, the perpendicular to the surface. Snell’s law gives 1.33 sin θ₁ = 1.60 sin θ₂. The angle gets smaller in glass. A ray on the left bends slightly right.</p>
+<figure><img src="media/shu19/entry.webp" loading="lazy" width="1440" height="810" alt="The blue line through the center is the entry normal.">
+<figcaption>The blue line through the center is the entry normal.</figcaption></figure><h2>A different normal</h2><p>At the second crossing the normal again passes through the center, but now it tilts the other way. The ray enters water and bends away from this new normal. Both bends have turned the ray to the right. Parallel faces on a flat glass slab would give a different result.</p>
+<figure><img src="media/shu19/exit.webp" loading="lazy" width="1440" height="810" alt="The dashed line continues the path inside the glass.">
+<figcaption>The dashed line continues the path inside the glass.</figcaption></figure><h2>Compare the tips</h2><p>Compare equal amounts of light in water before and after the bead, neglecting reflections. Move both arrows to the same origin. Draw from the incoming tip to the outgoing tip. Reverse that difference to get the transfer to the bead. Transfer per unit time gives force.</p>
+<figure><img src="media/shu19/vectors.webp" loading="lazy" width="1440" height="810" alt="Green shows the change for light. Purple shows the opposite transfer.">
+<figcaption>Green shows the change for light. Purple shows the opposite transfer.</figcaption></figure><h2>Which side wins?</h2><p>A matching ray on the right bends left and pushes the sphere right. With the bead centered, the horizontal contributions cancel in pairs. Shift the bright beam axis left. More power now passes through the left half, so those rays transfer more momentum per second.</p>
+<figure><img src="media/shu19/pair.webp" loading="lazy" width="1440" height="810" alt="Shifting the beam left changes the two contributions.">
+<figcaption>Shifting the beam left changes the two contributions.</figcaption></figure><h2>Crossing the axis</h2><p>Release the bead. As its center approaches the beam axis the imbalance shrinks. Displace it to the other side and the brighter side switches. The response to a small displacement points back toward the axis. Water damps the motion.</p>
+<figure><img src="media/shu19/restore.webp" loading="lazy" width="1440" height="810" alt="The net sideways force reverses across the axis.">
+<figcaption>The net sideways force reverses across the axis.</figcaption></figure><h2>A second direction to test</h2><p>The parallel rays emerging from a centered sphere are tilted. Each carries slightly less forward momentum. The sideways forces cancel but the forward pushes add. A microscope objective lets us change the incident angles dramatically.</p>
+<figure><img src="media/shu19/along.webp" loading="lazy" width="1440" height="810" alt="The objective brings widely separated rays together.">
+<figcaption>The objective brings widely separated rays together.</figcaption></figure><h2>How light pushes up</h2><p>Put the bead center just downstream of the original focus. Follow two steep rays. They emerge closer to vertical and carry more downward momentum. The bead receives an upward impulse. Moving the center above the focus reverses the effect in this transmitted-ray model.</p>
+<figure><img src="media/shu19/up.webp" loading="lazy" width="1440" height="810" alt="Below the focus the outgoing rays run closer to vertical.">
+<figcaption>Below the focus the outgoing rays run closer to vertical.</figcaption></figure><h2>One beam left on</h2><p>In 1986 Ashkin and colleagues used an upward beam to lift a glass sphere off the bottom of a chamber. They removed that support. A tightly focused downward beam alone held the bead in water. Fluorescence made the narrower outgoing cone visible. The drawing reconstructs the geometry, not a measured trajectory.</p>
+<figure><img src="media/shu19/hold.webp" loading="lazy" width="1440" height="810" alt="A reconstruction of the 10 µm sphere in Ashkin et al., Fig. 1b.">
+<figcaption>A reconstruction of the 10 µm sphere in Ashkin et al., Fig. 1b.</figcaption></figure><h2>Reading the offset</h2><p>Forward radiation pressure can shift the balance point downstream. Around it, a small displacement brings a restoring force. A detector can compare different parts of the transmitted field. Use known displacements to convert the signal to distance before interpreting it as motion.</p>
+<figure><img src="media/shu19/detector.webp" loading="lazy" width="1440" height="810" alt="A split detector compares light on its two halves.">
+<figcaption>A split detector compares light on its two halves.</figcaption></figure><h2>A known force from water</h2><p>Translate the chamber at known speed. Once the mean bead position settles, horizontal drag balances the restoring force. For slow motion far from walls, Stokes drag is 6πηrv, with viscosity η, radius r and relative speed v. Nearby surfaces change the drag and must be accounted for.</p>
+<figure><img src="media/shu19/drag.webp" loading="lazy" width="1440" height="810" alt="The chamber moves while the trap stays fixed.">
+<figcaption>The chamber moves while the trap stays fixed.</figcaption></figure><h2>A spring calibrated in light</h2><p>Repeat at several speeds and plot drag magnitude against mean offset. The near-center slope is the trap stiffness k. For example, if k is 0.10 pN/nm, a 20 nm displacement implies a restoring force of 2 pN. This example does not supply the stiffness for the motor experiment.</p>
+<figure><img src="media/shu19/slope.webp" loading="lazy" width="1440" height="810" alt="An illustrative calibration gives 2 pN at 20 nm.">
+<figcaption>An illustrative calibration gives 2 pN at 20 nm.</figcaption></figure><h2>A motor against a load</h2><p>Stop the flow. A kinesin attached to a bead walks along a microtubule. As the offset grows, the trap opposes the motor more strongly. Svoboda and Block measured slowing under load and reported loads up to about 5–6 pN in their experiment. Bead and protein sizes are drawn on different scales.</p>
+<figure><img src="media/shu19/motor.webp" loading="lazy" width="1440" height="810" alt="Kinesin pulls the bead away from the trap center.">
+<figcaption>Kinesin pulls the bead away from the trap center.</figcaption></figure><h2>When the motor lets go</h2><p>As the bead returns, the imbalance in sideways momentum disappears. Rays explain the sign of the force for a large sphere. For particles comparable to or smaller than a wavelength, wave optics matters. Momentum conservation still connects the outgoing light to the force.</p>
+<figure><img src="media/shu19/return.webp" loading="lazy" width="1440" height="810" alt="The two sides balance again as the bead returns.">
+<figcaption>The two sides balance again as the bead returns.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1103/PhysRevLett.24.156">Ashkin · Radiation pressure</a></li><li><a href="https://doi.org/10.1364/OL.11.000288">Ashkin et al. · Single beam, Fig. 1</a></li><li><a href="https://doi.org/10.1016/S0006-3495(92)81860-X">Ashkin · Ray optics</a></li><li><a href="https://doi.org/10.1063/1.1785844">Neuman & Block · Optical trapping</a></li><li><a href="https://doi.org/10.1016/0092-8674(94)90060-4">Svoboda & Block · Kinesin</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="optical-trap.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
