@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does Myosin V Carry Cargo? · PhaseAxis</title>
+<meta name="description" content="A motor takes a step of about 36 nanometers. A label on one head can jump nearly twice as far. How can both measurements be right?">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/myosin-v.html">
+<meta property="og:title" content="How Does Myosin V Carry Cargo? · PhaseAxis">
+<meta property="og:description" content="A motor takes a step of about 36 nanometers. A label on one head can jump nearly twice as far. How can both measurements be right?">
+<meta property="og:image" content="https://phaseaxis.org/media/shu15/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/myosin-v.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/myosin-v.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/myosin-v-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/myosin-v.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="myosin-v-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>How Does Myosin V Carry Cargo?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">A motor takes a step of about 36 nanometers. A label on one head can jump nearly twice as far. How can both measurements be right?</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 15 · 2:43</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu15/cover-16x9.en.webp" aria-label="How Does Myosin V Carry Cargo?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu15/4f495e78f1f90aa582c2c16ba7afd70be5c297065bf0671811e95f0940fc6fa2/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu15/en.vtt?v=0c5a872c3a70c8bf">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu15/zh-Hans.vtt?v=0c5a872c3a70c8bf">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu15/zh-en.vtt?v=0c5a872c3a70c8bf">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A vesicle on the move</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>Two arms, one cargo</button><button type="button" data-time="38"><time datetime="PT38S">0:38</time>Which head lets go?</button><button type="button" data-time="63"><time datetime="PT63S">1:03</time>Searching for a foothold</button><button type="button" data-time="86"><time datetime="PT86S">1:26</time>Measure a step</button><button type="button" data-time="108"><time datetime="PT108S">1:48</time>Follow one label</button><button type="button" data-time="128"><time datetime="PT128S">2:08</time>A continuous run</button><button type="button" data-time="147"><time datetime="PT147S">2:27</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu15/4f495e78f1f90aa582c2c16ba7afd70be5c297065bf0671811e95f0940fc6fa2/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>Switch the frame of reference</h2><p>In muscle, many myosin II motors pull on thin filaments. Here we hold the actin track fixed and follow one active myosin Va dimer. With a cargo attached, the motor moves toward the plus end.</p>
+<figure><img src="media/shu15/cargo.webp" loading="lazy" width="1440" height="810" alt="An active myosin V carries a vesicle along actin.">
+<figcaption>An active myosin V carries a vesicle along actin.</figcaption></figure><h2>From the track to the vesicle</h2><p>The red and purple motor domains bind actin. Each long neck carries six IQ motifs that bind light chains. The two heavy chains come together in a coiled coil. Their cargo-binding domains can connect to a vesicle through adaptors.</p>
+<figure><img src="media/shu15/arms.webp" loading="lazy" width="1440" height="810" alt="Light chains brace the long lever arms.">
+<figcaption>Light chains brace the long lever arms.</figcaption></figure><h2>A bias in the timing</h2><p>With both heads attached, their lever arms are strained. The leading head tends to hold on to ADP longer. ADP usually leaves the rear head first. ATP can then bind there and promote detachment.</p>
+<figure><img src="media/shu15/strain.webp" loading="lazy" width="1440" height="810" alt="Two heads bind actin, with the red head behind.">
+<figcaption>Two heads bind actin, with the red head behind.</figcaption></figure><h2>The free head searches</h2><p>The attached head swings its lever and shifts the joint forward. The other head hydrolyzes ATP and explores positions within reach by diffusion. A favorable binding site ahead can capture it. Phosphate release accompanies progression to strong binding. The path shown is one illustration.</p>
+<figure><img src="media/shu15/search.webp" loading="lazy" width="1440" height="810" alt="The red head explores the space ahead while purple stays bound.">
+<figcaption>The red head explores the space ahead while purple stays bound.</figcaption></figure><h2>Count the intervals</h2><p>Use positions 0, 36 and 72 nanometers. The heads initially occupy 0 and 36. They finish at 36 and 72. Their midpoint goes from 18 to 54, while the moving head has crossed both intervals. Real step lengths vary with the binding site.</p>
+<figure><img src="media/shu15/stride.webp" loading="lazy" width="1440" height="810" alt="The red head moves across two intervals.">
+<figcaption>The red head moves across two intervals.</figcaption></figure><h2>One label tells a different story</h2><p>A tag placed near one motor domain can stay nearly still for one step and then jump a long distance. Labels at other positions along the lever can show alternating shorter and longer jumps. Single-fluorophore tracking helped distinguish hand-over-hand motion from a motor that always leads with the same head.</p>
+<figure><img src="media/shu15/tag.webp" loading="lazy" width="1440" height="810" alt="The tag on red stays put while purple moves.">
+<figcaption>The tag on red stays put while purple moves.</figcaption></figure><h2>Many steps before release</h2><p>A motor that takes many steps during one encounter with its track is called processive. The flexible connection lets the cargo fluctuate around the motor’s path. A run ends when the motor loses contact with the track.</p>
+<figure><img src="media/shu15/run.webp" loading="lazy" width="1440" height="810" alt="Successive steps carry the vesicle toward the plus end.">
+<figcaption>Successive steps carry the vesicle toward the plus end.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1038/23072">Processivity</a></li><li><a href="https://doi.org/10.1126/science.1084398">Single fluorophore tracking</a></li><li><a href="https://doi.org/10.1038/nsmb1206">Free head dynamics</a></li><li><a href="https://doi.org/10.1038/nature07188">Nucleotide exchange</a></li><li><a href="https://www.rcsb.org/structure/7PM5">RCSB PDB · 7PM5</a></li><li><a href="https://www.rcsb.org/structure/8F8P">RCSB PDB · 8F8P</a></li><li><a href="https://www.rcsb.org/structure/8F8Q">RCSB PDB · 8F8Q</a></li><li><a href="https://www.rcsb.org/structure/2IX7">RCSB PDB · 2IX7</a></li><li><a href="https://www.rcsb.org/structure/4J5L">RCSB PDB · 4J5L</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="myosin-v.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

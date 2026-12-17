@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肌球蛋白 V 怎样搬运货物？ · PhaseAxis</title>
+<meta name="description" content="同一个马达，量它整体前进的距离，一步约 36 纳米。只盯着一个头看，一步却能跨出约 72 纳米。差别出在哪里？">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="枢">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/myosin-v-zh.html">
+<meta property="og:title" content="肌球蛋白 V 怎样搬运货物？ · PhaseAxis">
+<meta property="og:description" content="同一个马达，量它整体前进的距离，一步约 36 纳米。只盯着一个头看，一步却能跨出约 72 纳米。差别出在哪里？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu15/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/myosin-v-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/myosin-v.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/myosin-v-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/myosin-v.html">
+<link rel="stylesheet" href="meadow.css?v=9">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="myosin-v.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>肌球蛋白 V 怎样搬运货物？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · 枢</span></a>
+<p class="lead">同一个马达，量它整体前进的距离，一步约 36 纳米。只盯着一个头看，一步却能跨出约 72 纳米。差别出在哪里？</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 15 期 · 2:43</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu15/cover-16x9.zh-Hans.webp" aria-label="肌球蛋白 V 怎样搬运货物？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu15/4f495e78f1f90aa582c2c16ba7afd70be5c297065bf0671811e95f0940fc6fa2/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu15/en.vtt?v=0c5a872c3a70c8bf">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu15/zh-Hans.vtt?v=0c5a872c3a70c8bf" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu15/zh-en.vtt?v=0c5a872c3a70c8bf">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>谁在搬运囊泡？</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>两个头和一件货物</button><button type="button" data-time="38"><time datetime="PT38S">0:38</time>哪个头先松开？</button><button type="button" data-time="63"><time datetime="PT63S">1:03</time>向前搜索</button><button type="button" data-time="86"><time datetime="PT86S">1:26</time>量一次步长</button><button type="button" data-time="108"><time datetime="PT108S">1:48</time>只跟踪一个标记</button><button type="button" data-time="128"><time datetime="PT128S">2:08</time>连续行走</button><button type="button" data-time="147"><time datetime="PT147S">2:27</time>文献与结构来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu15/4f495e78f1f90aa582c2c16ba7afd70be5c297065bf0671811e95f0940fc6fa2/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>换一个参照物</h2><p>在肌肉里，许多肌球蛋白 II 共同牵拉细肌丝。这次固定肌动蛋白丝，跟踪一个处于活化状态的肌球蛋白 Va 二聚体，看它怎样带着货物走向正端。</p>
+<figure><img src="media/shu15/cargo.webp" loading="lazy" width="1440" height="810" alt="活化的肌球蛋白 V 带着囊泡沿肌动蛋白丝前进。">
+<figcaption>活化的肌球蛋白 V 带着囊泡沿肌动蛋白丝前进。</figcaption></figure><h2>从轨道一直看到囊泡</h2><p>红色和紫色的马达结构域都能结合肌动蛋白。每条长颈上有六个结合轻链的 IQ 基序。两条重链形成卷曲螺旋，尾端的货物结合域可通过接头蛋白连接囊泡。</p>
+<figure><img src="media/shu15/arms.webp" loading="lazy" width="1440" height="810" alt="轻链支撑着两根长杠杆臂。">
+<figcaption>轻链支撑着两根长杠杆臂。</figcaption></figure><h2>同样结合着 ADP，为什么松手有先后？</h2><p>两个头都抓住轨道时，杠杆臂受到相互牵制。前头倾向于更久地保留 ADP。后头通常先释放 ADP，随后 ATP 结合，促使它脱离轨道。</p>
+<figure><img src="media/shu15/strain.webp" loading="lazy" width="1440" height="810" alt="两个头都抓着肌动蛋白丝，此时红头在后。">
+<figcaption>两个头都抓着肌动蛋白丝，此时红头在后。</figcaption></figure><h2>游离头如何找到落点？</h2><p>留在轨道上的头摆动杠杆臂，带着关节向前。游离头水解 ATP，借助扩散在可及范围内搜索，前方合适的位点能将它捕获。转向强结合的过程中伴有磷酸释放。片中只画出一种可能的路径。</p>
+<figure><img src="media/shu15/search.webp" loading="lazy" width="1440" height="810" alt="紫头仍抓着轨道，红头在前方搜索。">
+<figcaption>紫头仍抓着轨道，红头在前方搜索。</figcaption></figure><h2>数间隔，别数刻度</h2><p>把三个刻度记为 0、36 和 72 纳米。开始时两个头在 0 和 36，结束时在 36 和 72。中点便从 18 移到 54，前进了 36 纳米。迈步的头跨过两个间隔，走了 72 纳米。实际步长会随落点变化。</p>
+<figure><img src="media/shu15/stride.webp" loading="lazy" width="1440" height="810" alt="红头一步跨过两个间隔。">
+<figcaption>红头一步跨过两个间隔。</figcaption></figure><h2>给哪个位置加标记？</h2><p>标在一个马达头附近的荧光点，可以在一步中几乎不动，下一步却跳出很远。把标记移到杠杆臂的其他位置，测到的长短步组合也会改变。单荧光分子定位帮助研究者判别两个头是否轮流领先。</p>
+<figure><img src="media/shu15/tag.webp" loading="lazy" width="1440" height="810" alt="紫头迈步时，红头上的标记留在原位。">
+<figcaption>紫头迈步时，红头上的标记留在原位。</figcaption></figure><h2>一趟能走多远？</h2><p>一次结合就能连续走多步，这种能力叫作持续运动性。连接处有柔性，囊泡的位置可以在马达行进路线附近波动。马达完全脱离轨道，这一趟也就结束了。</p>
+<figure><img src="media/shu15/run.webp" loading="lazy" width="1440" height="810" alt="连续迈步使囊泡向正端移动。">
+<figcaption>连续迈步使囊泡向正端移动。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/23072">Processivity</a></li><li><a href="https://doi.org/10.1126/science.1084398">Single fluorophore tracking</a></li><li><a href="https://doi.org/10.1038/nsmb1206">Free head dynamics</a></li><li><a href="https://doi.org/10.1038/nature07188">Nucleotide exchange</a></li><li><a href="https://www.rcsb.org/structure/7PM5">RCSB PDB · 7PM5</a></li><li><a href="https://www.rcsb.org/structure/8F8P">RCSB PDB · 8F8P</a></li><li><a href="https://www.rcsb.org/structure/8F8Q">RCSB PDB · 8F8Q</a></li><li><a href="https://www.rcsb.org/structure/2IX7">RCSB PDB · 2IX7</a></li><li><a href="https://www.rcsb.org/structure/4J5L">RCSB PDB · 4J5L</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持枢</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="枢的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="myosin-v.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
