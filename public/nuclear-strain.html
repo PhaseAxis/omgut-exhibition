@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Does the Nucleus Stretch? · PhaseAxis</title>
+<meta name="description" content="Track two marks on a nucleus. How can a sheet that never touches the nucleus pull them apart? Build a vimentin filament and follow one route through the nuclear envelope.">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/nuclear-strain.html">
+<meta property="og:title" content="Why Does the Nucleus Stretch? · PhaseAxis">
+<meta property="og:description" content="Track two marks on a nucleus. How can a sheet that never touches the nucleus pull them apart? Build a vimentin filament and follow one route through the nuclear envelope.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu20/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/nuclear-strain.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/nuclear-strain.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/nuclear-strain-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/nuclear-strain.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="nuclear-strain-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>Why Does the Nucleus Stretch?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+<p class="lead">Track two marks on a nucleus. How can a sheet that never touches the nucleus pull them apart? Build a vimentin filament and follow one route through the nuclear envelope.</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 20 · 6:28</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu20/cover-16x9.en.webp" aria-label="Why Does the Nucleus Stretch?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu20/45414e109daed347659ff2f4e2614b55bd80c8e529fae8723f85638d39802490/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu20/en.vtt?v=1f1adebaf12f2782">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu20/zh-Hans.vtt?v=1f1adebaf12f2782">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu20/zh-en.vtt?v=1f1adebaf12f2782">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A sheet pulls a nucleus</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>A fiber around the nucleus</button><button type="button" data-time="39"><time datetime="PT39S">0:39</time>Two heads on the same side</button><button type="button" data-time="60"><time datetime="PT60S">1:00</time>Opposite and staggered</button><button type="button" data-time="81"><time datetime="PT81S">1:21</time>Growth across the fiber</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>Growth along the fiber</button><button type="button" data-time="126"><time datetime="PT126S">2:06</time>Give each piece a history</button><button type="button" data-time="147"><time datetime="PT147S">2:27</time>Patches or speckles?</button><button type="button" data-time="174"><time datetime="PT174S">2:54</time>Taking up slack</button><button type="button" data-time="196"><time datetime="PT196S">3:16</time>An anchor on the outside</button><button type="button" data-time="218"><time datetime="PT218S">3:38</time>A bridge across two membranes</button><button type="button" data-time="243"><time datetime="PT243S">4:03</time>Follow the load</button><button type="button" data-time="269"><time datetime="PT269S">4:29</time>Remove an anchor</button><button type="button" data-time="294"><time datetime="PT294S">4:54</time>Occupy the binding site</button><button type="button" data-time="318"><time datetime="PT318S">5:18</time>Measure the nucleus separately</button><button type="button" data-time="341"><time datetime="PT341S">5:41</time>Back to the gold marks</button><button type="button" data-time="364"><time datetime="PT364S">6:04</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu20/45414e109daed347659ff2f4e2614b55bd80c8e529fae8723f85638d39802490/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>A sheet pulls a nucleus</h2><p>Watch the two gold marks on this nucleus. The cell is attached to a stretchy sheet. Pull the sheet. The marks move apart. But the sheet never touches the nucleus. What carries the pull across the cell, and through two nuclear membranes? The marks are drawn on the nuclear outline for comparison. A shift of the whole nucleus alone would leave their separation unchanged.</p>
+<figure><img src="media/shu20/marks.webp" loading="lazy" width="1440" height="810" alt="Gold marks track the distance between two ends.">
+<figcaption>Gold marks track the distance between two ends.</figcaption></figure><h2>A fiber around the nucleus</h2><p>Follow one of the fibers around the nucleus out into the cell. It belongs to a family called intermediate filaments. In this example the protein is vimentin. How do separate molecules build a continuous fiber that can take a load? Start with just one chain. Keep track of its head. Different cells use different members of this family. An epithelial cell may have an extensive keratin network.</p>
+<figure><img src="media/shu20/fiber.webp" loading="lazy" width="1440" height="810" alt="One vimentin fiber is highlighted among many paths.">
+<figcaption>One vimentin fiber is highlighted among many paths.</figcaption></figure><h2>Two heads on the same side</h2><p>Between the flexible head and tail lies a long rod with helical segments. Bring in another chain with its head at the same end. The two rods wrap around each other, making a coiled coil. These two parallel chains form a dimer. The gold marks are still together at the head end. The rod traces follow the integrative model 9A3R. The flexible ends are simplified. The approach is an illustration of the arrangement.</p>
+<figure><img src="media/shu20/parallel.webp" loading="lazy" width="1440" height="810" alt="The two rods run in parallel.">
+<figcaption>The two rods run in parallel.</figcaption></figure><h2>Opposite and staggered</h2><p>Here comes a second dimer. Check its orientation. Turn it around so the two dimers point in opposite directions. Now slide them past one another until part of each rod overlaps. Bring those overlapping regions together. Four chains make a tetramer. That staggered, antiparallel arrangement removes the overall head to tail direction. The turn illustrates how to compare the orientations. It does not imply that every dimer makes a prescribed half turn in solution.</p>
+<figure><img src="media/shu20/opposite.webp" loading="lazy" width="1440" height="810" alt="The blue pair overlaps only part of the teal pair.">
+<figcaption>The blue pair overlaps only part of the teal pair.</figcaption></figure><h2>Growth across the fiber</h2><p>How does this narrow unit get thicker? In the test tube, changing the salt concentration can start assembly. Several tetramers pack alongside one another. Watch the ends. The bundle gets wider with little change in length. This short bundle is called a unit length filament. The visible rows illustrate lateral packing. The precise number of chains in cross section can vary. One recent mature vimentin model has five protofibrils and forty chains in cross section.</p>
+<figure><img src="media/shu20/width.webp" loading="lazy" width="1440" height="810" alt="Two guides mark the ends as the bundle thickens.">
+<figcaption>Two guides mark the ends as the bundle thickens.</figcaption></figure><h2>Growth along the fiber</h2><p>Now watch a different pair of ends. Two short bundles line up and join end to end. The new segment can join another. Now length increases. The bundles also pack more tightly, reducing their diameter. These changes can overlap in time. The mature fiber is roughly ten nanometers across. Compare the span before and after each contact. Compaction changes the width of the assembled fiber without requiring a new piece at either end.</p>
+<figure><img src="media/shu20/length.webp" loading="lazy" width="1440" height="810" alt="Rings identify the joining ends.">
+<figcaption>Rings identify the joining ends.</figcaption></figure><h2>Give each piece a history</h2><p>Can we actually see two existing filaments join? Researchers assembled two batches of vimentin filaments separately. One batch carried a red dye. The other carried a green dye. Only after the filaments had formed did they mix the batches. Why wait? Each color now marks the history of a whole piece. Mixing the dyes before assembly would lose the information about which parts originally belonged together.</p>
+<figure><img src="media/shu20/batches.webp" loading="lazy" width="1440" height="810" alt="Red and green filaments form in separate batches.">
+<figcaption>Red and green filaments form in separate batches.</figcaption></figure><h2>Patches or speckles?</h2><p>Imagine the pieces broke down completely and their parts mixed at random. Both colors should be scattered along the rebuilt fibers. Joining intact ends predicts long blocks of color instead. After two to three days, the microscope revealed long red and green stretches on individual filaments. That supports end joining. It doesn't rule out some exchange of individual parts. Winheim and colleagues examined the filaments by total internal reflection fluorescence microscopy. Their result concerns the joining of preassembled filaments in vitro.</p>
+<figure><img src="media/shu20/colors.webp" loading="lazy" width="1440" height="810" alt="The image reconstructs the block pattern in Figure 8.">
+<figcaption>The image reconstructs the block pattern in Figure 8.</figcaption></figure><h2>Taking up slack</h2><p>Back in the cell, trace a path from the sheet toward the nucleus. At an adhesion, the cell grips the surface beneath it. As that anchor moves, the connected network rearranges. A curved fiber can first straighten, then carry more tension. Follow the highlighted vimentin filament to the nuclear surface. Adhesions couple to interconnected networks. The highlighted line condenses several contacts and does not imply that one bare filament binds the sheet directly.</p>
+<figure><img src="media/shu20/force.webp" loading="lazy" width="1440" height="810" alt="The highlighted path straightens as the anchor moves.">
+<figcaption>The highlighted path straightens as the anchor moves.</figcaption></figure><h2>An anchor on the outside</h2><p>The filament stops outside. What connects it to the membrane? A long protein called plectin grips the filament. Another part of plectin binds a protein called nesprin three. This form of nesprin spans the outer nuclear membrane. Its short end, called the KASH domain, reaches into the gap between the membranes. The alpha isoform supplies a plectin-binding site. Notice that the intermediate filament itself stays in the cytoplasm.</p>
+<figure><img src="media/shu20/outer.webp" loading="lazy" width="1440" height="810" alt="Plectin links vimentin to nesprin-3α.">
+<figcaption>Plectin links vimentin to nesprin-3α.</figcaption></figure><h2>A bridge across two membranes</h2><p>From the inner membrane, a SUN protein reaches into the same gap. The KASH tail fits into a binding site on the SUN assembly. Together they form a bridge called the LINC complex. On the nuclear side, SUN proteins can connect to the nuclear lamina. This mesh contains lamins, another family of intermediate filament proteins. The contact drawing uses SUN2 bound to a KASH1 peptide from 4DXR as a structural reference. It illustrates a related interface. The exact nesprin-3 complex is not resolved here.</p>
+<figure><img src="media/shu20/inner.webp" loading="lazy" width="1440" height="810" alt="The KASH tail contacts SUN between the membranes.">
+<figcaption>The KASH tail contacts SUN between the membranes.</figcaption></figure><h2>Follow the load</h2><p>Now pull again. Watch the connections stay together. Tension in the filament loads plectin and the outer membrane anchor. The bound tails transmit the load across the gap to the inner membrane. The lamina spreads the load, and the nuclear outline can change. We're tracing an existing connection slowly. Other fibers, including actin, can also pull. The moving light directs attention. It is not a particle or a measurement of the speed at which tension travels. The response also depends on chromatin and the mechanical properties of the nucleus.</p>
+<figure><img src="media/shu20/load.webp" loading="lazy" width="1440" height="810" alt="The nuclear mesh deforms while the contacts remain engaged.">
+<figcaption>The nuclear mesh deforms while the contacts remain engaged.</figcaption></figure><h2>Remove an anchor</h2><p>How do we test the first link? Take away nesprin three. Researchers looked at support cells called Sertoli cells in mice. Normally, plectin and vimentin could both be seen along the nuclear rim. Without nesprin three, both lost that distinctive rim pattern. That tells us about anchoring in these cells. It doesn't measure force. Ketema and colleagues found that nuclear position in these support cells remained normal. Losing a characteristic distribution does not by itself establish a change in nuclear position.</p>
+<figure><img src="media/shu20/rim.webp" loading="lazy" width="1440" height="810" alt="Two rim signals are lost in the knockout.">
+<figcaption>Two rim signals are lost in the knockout.</figcaption></figure><h2>Occupy the binding site</h2><p>For a mechanical test, another team grew mouse fibroblasts on a flexible sheet. They compared control cells with cells making a short competitor. The competitor occupies SUN binding sites, displacing normal partners. It lacks the long outside connection to the cytoskeleton. If the bridge matters, the same stretch should now deform the nucleus less. Lombardi and colleagues compared cells expressing a fluorescent marker alone with cells expressing a dominant-negative KASH construct fused to that marker. This perturbation affects multiple nesprins.</p>
+<figure><img src="media/shu20/competition.webp" loading="lazy" width="1440" height="810" alt="A short competitor replaces a long connection.">
+<figcaption>A short competitor replaces a long connection.</figcaption></figure><h2>Measure the nucleus separately</h2><p>They stretched the sheet by twenty percent in one direction. That's the stretch of the sheet. Now measure the nucleus separately. Compare each nucleus with its own starting outline. Divide the gain in length by the starting length. That's nuclear strain. On average, nuclei with disrupted bridges elongated less than controls. In Figure 4 the authors compared nuclear strain normalized to substrate strain. The red outline in the film marks the original shape. The size difference is illustrative and should not be read as a numerical effect size.</p>
+<figure><img src="media/shu20/strain.webp" loading="lazy" width="1440" height="810" alt="Both sheets stretch by 20%. Nuclear changes show the reported trend.">
+<figcaption>Both sheets stretch by 20%. Nuclear changes show the reported trend.</figcaption></figure><h2>Back to the gold marks</h2><p>Notice that some deformation remains. The competitor affects several connections, so this test cannot isolate vimentin's share. Look again at our two gold marks. Pairs of chains built a fiber. A series of links coupled that fiber to the nuclear mesh. That's one way a pull outside the cell can change the shape of its nucleus. The color experiment tests assembly, the rim experiment tests localization and the stretch experiment tests mechanical coupling. Each answers a different part of the question.</p>
+<figure><img src="media/shu20/return.webp" loading="lazy" width="1440" height="810" alt="The two marks separate along the direction of stretch.">
+<figcaption>The two marks separate along the direction of stretch.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1038/s41594-024-01261-2">Eibauer et al. · Vimentin architecture</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30191240/">Salt and lateral assembly</a></li><li><a href="https://doi.org/10.1371/journal.pone.0019202">Winheim et al. · Two colors, Fig. 8</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/23761073/">Ketema et al. · Nesprin-3</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3143636/">Lombardi et al. · Substrate stretch, Fig. 4</a></li><li><a href="https://www.rcsb.org/structure/9A3R">PDB 9A3R · Vimentin</a></li><li><a href="https://www.rcsb.org/structure/4DXR">PDB 4DXR · SUN2–KASH1</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<a class="auto-language" href="nuclear-strain.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

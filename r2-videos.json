@@ -107,5 +107,11 @@
     "sha256": "12bf7190b4bbbcf0fd3921982647b5c8872cfa1bfc7f149923d622ab8cb72a0b",
     "object": "media/shu19/12bf7190b4bbbcf0fd3921982647b5c8872cfa1bfc7f149923d622ab8cb72a0b/16x9.mp4",
     "tracks": "71964820db2104bb"
+  },
+  "media/shu20/16x9.mp4": {
+    "bytes": 71286912,
+    "sha256": "45414e109daed347659ff2f4e2614b55bd80c8e529fae8723f85638d39802490",
+    "object": "media/shu20/45414e109daed347659ff2f4e2614b55bd80c8e529fae8723f85638d39802490/16x9.mp4",
+    "tracks": "1f1adebaf12f2782"
   }
 }

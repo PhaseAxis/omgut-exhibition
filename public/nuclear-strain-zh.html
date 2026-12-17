@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拉伸细胞，细胞核为什么也会变形？ · PhaseAxis</title>
+<meta name="description" content="拉开细胞脚下的薄膜，核两端的金点也跟着分开。薄膜碰不到细胞核，力是怎么传进去的？从一条蛋白链搭起中间丝，再跟着这根丝穿过核膜上的连接。">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/nuclear-strain-zh.html">
+<meta property="og:title" content="拉伸细胞，细胞核为什么也会变形？ · PhaseAxis">
+<meta property="og:description" content="拉开细胞脚下的薄膜，核两端的金点也跟着分开。薄膜碰不到细胞核，力是怎么传进去的？从一条蛋白链搭起中间丝，再跟着这根丝穿过核膜上的连接。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu20/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/nuclear-strain-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/nuclear-strain.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/nuclear-strain-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/nuclear-strain.html">
+<link rel="stylesheet" href="meadow.css?v=9">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a>
+<a href="index-zh.html#stories">故事</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="nuclear-strain.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index-zh.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>科普故事</a>
+<div class="category">细胞生物学</div><h1>拉伸细胞，细胞核为什么也会变形？</h1>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+<p class="lead">拉开细胞脚下的薄膜，核两端的金点也跟着分开。薄膜碰不到细胞核，力是怎么传进去的？从一条蛋白链搭起中间丝，再跟着这根丝穿过核膜上的连接。</p>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 20 期 · 6:28</strong></div>
+<div class="screen">
+<video controls playsinline preload="none" poster="media/shu20/cover-16x9.zh-Hans.webp" aria-label="拉伸细胞，细胞核为什么也会变形？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu20/45414e109daed347659ff2f4e2614b55bd80c8e529fae8723f85638d39802490/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu20/en.vtt?v=1f1adebaf12f2782">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu20/zh-Hans.vtt?v=1f1adebaf12f2782" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu20/zh-en.vtt?v=1f1adebaf12f2782">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>薄膜没碰到细胞核</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>沿着核周的纤维看</button><button type="button" data-time="39"><time datetime="PT39S">0:39</time>把两个头放在同一端</button><button type="button" data-time="60"><time datetime="PT60S">1:00</time>反向，再错开</button><button type="button" data-time="81"><time datetime="PT81S">1:21</time>先看横向组装</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>再看纵向接长</button><button type="button" data-time="126"><time datetime="PT126S">2:06</time>给每一段留下来历</button><button type="button" data-time="147"><time datetime="PT147S">2:27</time>颜色会成段还是散开？</button><button type="button" data-time="174"><time datetime="PT174S">2:54</time>从黏附点到核表面</button><button type="button" data-time="196"><time datetime="PT196S">3:16</time>外核膜上的锚点</button><button type="button" data-time="218"><time datetime="PT218S">3:38</time>跨过两层核膜</button><button type="button" data-time="243"><time datetime="PT243S">4:03</time>沿连接追踪负载</button><button type="button" data-time="269"><time datetime="PT269S">4:29</time>拿掉一个锚点</button><button type="button" data-time="294"><time datetime="PT294S">4:54</time>让竞争片段占住位置</button><button type="button" data-time="318"><time datetime="PT318S">5:18</time>单独量细胞核的伸长</button><button type="button" data-time="341"><time datetime="PT341S">5:41</time>回到最初的金点</button><button type="button" data-time="364"><time datetime="PT364S">6:04</time>参考文献与模型说明</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu20/45414e109daed347659ff2f4e2614b55bd80c8e529fae8723f85638d39802490/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>薄膜没碰到细胞核</h2><p>盯住细胞核两端的金色标记。这个细胞贴在一张有弹性的薄膜上。拉开薄膜，两个标记也分开了。可薄膜根本没碰到细胞核。拉力如何穿过细胞，再跨过两层核膜？金点是画在核轮廓上的参照。假如细胞核只发生整体平移，两点间距就不会改变。</p>
+<figure><img src="media/shu20/marks.webp" loading="lazy" width="1440" height="810" alt="金点之间的距离标出细胞核的长度。">
+<figcaption>金点之间的距离标出细胞核的长度。</figcaption></figure><h2>沿着核周的纤维看</h2><p>沿着核周的一根纤维，向细胞外围看。它属于中间丝家族。这里用波形蛋白作例子。分散的分子怎样连成一根能承受拉力的长丝？从一条链开始，认准它的头部。不同细胞使用的中间丝蛋白不同，例如上皮细胞就常有丰富的角蛋白网络。</p>
+<figure><img src="media/shu20/fiber.webp" loading="lazy" width="1440" height="810" alt="青色粗线标出核周网络里的一条路径。">
+<figcaption>青色粗线标出核周网络里的一条路径。</figcaption></figure><h2>把两个头放在同一端</h2><p>柔性的头部和尾部之间，是一段含有多段螺旋的长杆。再放进一条链，两个头朝同一端。两根杆相互缠绕，形成卷曲螺旋。两条平行的链组成二聚体。看，标记头部的两个金点仍在同一端。杆部主链取自整合结构模型 9A3R，柔性末端做了简化。靠拢过程用于说明排列方式。</p>
+<figure><img src="media/shu20/parallel.webp" loading="lazy" width="1440" height="810" alt="两个头部金点落在同一端。">
+<figcaption>两个头部金点落在同一端。</figcaption></figure><h2>反向，再错开</h2><p>再看第二个二聚体，注意它的朝向。把它转过来，让两个二聚体朝向相反。再沿长轴错开，让两组杆的一部分重叠。让重叠区域靠在一起，四条链就组成了四聚体。这样反向平行、彼此错开，整体就没有统一的头尾方向了。把一组翻过来是为了比较方向。溶液里的二聚体并不需要按规定转过半圈。</p>
+<figure><img src="media/shu20/opposite.webp" loading="lazy" width="1440" height="810" alt="蓝色二聚体与青色二聚体只重叠一部分。">
+<figcaption>蓝色二聚体与青色二聚体只重叠一部分。</figcaption></figure><h2>先看横向组装</h2><p>这么细的单元怎样变粗？在试管里，改变盐浓度就能启动组装。多个四聚体从侧面并排靠拢。盯住两端。束变粗了，长度却没怎么变。这个短束叫做单位长度丝。画面只抽取几排来演示横向结合。截面链数会变化。近期一种成熟波形蛋白丝模型包含五条原纤维，横截面可见四十条多肽链。</p>
+<figure><img src="media/shu20/width.webp" loading="lazy" width="1440" height="810" alt="两条虚线标出短束的两端。">
+<figcaption>两条虚线标出短束的两端。</figcaption></figure><h2>再看纵向接长</h2><p>现在换看彼此相邻的两个端头。两段短束对齐，首尾相接。新接成的一段还能再接一段，这次增加的是长度。束内的结构还会排得更紧，直径随之减小。这些过程可以同时发生。成熟的丝直径约十纳米。比较接触前后整段的跨度。径向压实会改变丝的粗细，即使两端都没有接上新的一段。</p>
+<figure><img src="media/shu20/length.webp" loading="lazy" width="1440" height="810" alt="圆圈标出两段短束相接的位置。">
+<figcaption>圆圈标出两段短束相接的位置。</figcaption></figure><h2>给每一段留下来历</h2><p>我们真能看到两根已经形成的丝接起来吗？研究人员分开组装了两批波形蛋白丝。一批带红色染料，另一批带绿色染料。等两批都成丝以后，才把它们混在一起。为什么要等？这样每种颜色都记录了一整段丝的来历。如果一开始就把两色蛋白混合，再看颜色就很难知道哪些部分原先连在一起。</p>
+<figure><img src="media/shu20/batches.webp" loading="lazy" width="1440" height="810" alt="红丝和绿丝先在两批样品中独立形成。">
+<figcaption>红丝和绿丝先在两批样品中独立形成。</figcaption></figure><h2>颜色会成段还是散开？</h2><p>假如原来的丝完全拆散，零件又随机混合。重新组装的丝上，两种颜色应该分散交织。如果整段直接相接，颜色就会成段保留。两三天后，显微镜下同一根丝上出现了成段的红色和绿色。这支持端对端连接，也允许少量零件发生交换。Winheim 等人用全内反射荧光显微镜观察。这个结果针对体外预先组装的丝，也不能单凭颜色确定短束内部的分子排列。</p>
+<figure><img src="media/shu20/colors.webp" loading="lazy" width="1440" height="810" alt="根据论文图 8 重建颜色成段保留的现象。">
+<figcaption>根据论文图 8 重建颜色成段保留的现象。</figcaption></figure><h2>从黏附点到核表面</h2><p>回到细胞，从薄膜往细胞核追踪一条传力路径。细胞在黏附处抓住下面的表面。锚点移动，连在上面的骨架网络随之重排。弯曲的纤维可以先被拉直，再承受更大的张力。沿着高亮的波形蛋白丝，走到细胞核表面。黏附结构连着彼此交织的骨架网络。高亮线把几处连接简化在了一起，实际的丝要通过其他分子才能耦联到基底。</p>
+<figure><img src="media/shu20/force.webp" loading="lazy" width="1440" height="810" alt="锚点向外移动，弯曲的纤维逐渐拉直。">
+<figcaption>锚点向外移动，弯曲的纤维逐渐拉直。</figcaption></figure><h2>外核膜上的锚点</h2><p>丝停在核外。谁把它连到核膜上？一种叫做网蛋白的长蛋白抓住这根丝。网蛋白的另一部分结合核膜蛋白 nesprin-3。这种形式的 nesprin 跨过外核膜。它有一小截叫做 KASH 结构域，伸进两层核膜之间。这里选用能结合网蛋白的 α 亚型。留意中间丝本身始终在细胞质中。</p>
+<figure><img src="media/shu20/outer.webp" loading="lazy" width="1440" height="810" alt="网蛋白连接波形蛋白与 nesprin-3α。">
+<figcaption>网蛋白连接波形蛋白与 nesprin-3α。</figcaption></figure><h2>跨过两层核膜</h2><p>从内核膜伸出的 SUN 蛋白也探入这道间隙。KASH 尾部嵌在 SUN 复合物的结合位点上。两者搭成一座桥，叫做 LINC 复合体。在细胞核内侧，SUN 蛋白可以连接核纤层。这张网含有核纤层蛋白，也是中间丝蛋白的一类。膜间接触参考 4DXR 中 SUN2 与 KASH1 肽段的结合结构。这里只借它说明同类结合方式，未解析出画面所示的完整 nesprin-3 复合体。</p>
+<figure><img src="media/shu20/inner.webp" loading="lazy" width="1440" height="810" alt="KASH 尾部和 SUN 在两层膜之间相接。">
+<figcaption>KASH 尾部和 SUN 在两层膜之间相接。</figcaption></figure><h2>沿连接追踪负载</h2><p>现在再拉一次，注意这些连接一直扣在一起。丝上的张力通过网蛋白传给外核膜上的锚点。相互结合的结构把负载跨过间隙传到内核膜。核纤层分散负载，细胞核的轮廓就可能改变。这里放慢追踪的是已有的连接。肌动蛋白等其他纤维也能传力。亮点只是观看指引。它不代表运动的粒子，也不表示张力传播的实测速度。染色质与细胞核自身的力学性质也会影响形变。</p>
+<figure><img src="media/shu20/load.webp" loading="lazy" width="1440" height="810" alt="连接保持结合，核内网格随之变形。">
+<figcaption>连接保持结合，核内网格随之变形。</figcaption></figure><h2>拿掉一个锚点</h2><p>怎么检验核外这处连接？去掉 nesprin-3。研究人员观察了小鼠睾丸里的支持细胞。正常情况下，核边能看到网蛋白和波形蛋白。缺少 nesprin-3 时，两者沿核边分布的特征都消失了。这说明它们在这类细胞中怎样锚定。实验没有测量力。Ketema 等人还观察到，这些支持细胞中细胞核的位置仍然正常。核周分布改变本身并不能证明核的位置也变了。</p>
+<figure><img src="media/shu20/rim.webp" loading="lazy" width="1440" height="810" alt="敲除组失去了两种沿核边富集的信号。">
+<figcaption>敲除组失去了两种沿核边富集的信号。</figcaption></figure><h2>让竞争片段占住位置</h2><p>为了检验传力，另一组研究者把小鼠成纤维细胞养在弹性薄膜上。一组作为对照，另一组表达一段竞争片段。竞争片段占据 SUN 的结合位点，挤走原来的伙伴。它缺少伸向细胞骨架的长连接。假如这座桥参与传力，同样的拉伸应该让细胞核变形更小。Lombardi 等人让对照组只表达荧光标记，实验组表达与标记融合的显性负性 KASH 片段。它会干扰多种 nesprin 的连接。</p>
+<figure><img src="media/shu20/competition.webp" loading="lazy" width="1440" height="810" alt="短片段占住了原来由长连接占据的位置。">
+<figcaption>短片段占住了原来由长连接占据的位置。</figcaption></figure><h2>单独量细胞核的伸长</h2><p>他们把薄膜沿一个方向拉长了百分之二十。这是薄膜的伸长比例。细胞核要另外测。把每个细胞核和它起初的轮廓重叠比较。用增加的长度除以起始长度，就得到核应变。平均来看，连接受干扰一组的细胞核伸长得更少。论文图 4 用基底应变对核应变作了归一化。片中红线为初始核轮廓，两组差距仅示意方向，不能用画面比例倒推出实测数值。</p>
+<figure><img src="media/shu20/strain.webp" loading="lazy" width="1440" height="810" alt="两组薄膜都拉长 20%，核轮廓只示意观察到的趋势。">
+<figcaption>两组薄膜都拉长 20%，核轮廓只示意观察到的趋势。</figcaption></figure><h2>回到最初的金点</h2><p>注意，细胞核仍有一些变形。竞争片段影响多种连接，这个实验无法单独算出波形蛋白的贡献。再看开头那两个金点。蛋白链配对，组装成长丝，再经一系列连接接到核内的网。这就是细胞外的拉力能改变细胞核形状的一条途径。双色实验检验长丝如何接长，核周定位实验检验锚定，拉伸实验检验力学耦联。三组实验各自回答了问题的一部分。</p>
+<figure><img src="media/shu20/return.webp" loading="lazy" width="1440" height="810" alt="两个金点沿拉伸方向分开。">
+<figcaption>两个金点沿拉伸方向分开。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/s41594-024-01261-2">Eibauer et al. · Vimentin architecture</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30191240/">Salt and lateral assembly</a></li><li><a href="https://doi.org/10.1371/journal.pone.0019202">Winheim et al. · Two colors, Fig. 8</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/23761073/">Ketema et al. · Nesprin-3</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3143636/">Lombardi et al. · Substrate stretch, Fig. 4</a></li><li><a href="https://www.rcsb.org/structure/9A3R">PDB 9A3R · Vimentin</a></li><li><a href="https://www.rcsb.org/structure/4DXR">PDB 4DXR · SUN2–KASH1</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持枢</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="枢的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<a class="auto-language" href="nuclear-strain.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
