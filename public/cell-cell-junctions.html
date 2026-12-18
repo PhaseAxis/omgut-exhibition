@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do Neighboring Cells Hold Together? · PhaseAxis</title>
+<meta name="description" content="When one cell contracts, its neighbor changes shape. Follow the pull across two membranes, then test one link with a pair of optical traps.">
+<meta name="theme-color" content="#fffcf2">
+<meta name="author" content="Shu">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/cell-cell-junctions.html">
+<meta property="og:title" content="How Do Neighboring Cells Hold Together? · PhaseAxis">
+<meta property="og:description" content="When one cell contracts, its neighbor changes shape. Follow the pull across two membranes, then test one link with a pair of optical traps.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu22/cover-16x9.en.webp?v=e6beddde412f79bd">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/cell-cell-junctions.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/cell-cell-junctions.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/cell-cell-junctions-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/cell-cell-junctions.html">
+<link rel="stylesheet" href="meadow.css?v=8">
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a>
+<a href="index.html#stories">Stories</a>
+<a href="index.html#about">About</a>
+<a class="language" href="cell-cell-junctions-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article><a class="read back" href="index.html#stories"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Science stories</a>
+<div class="category">Cell biology</div><h1>How Do Neighboring Cells Hold Together?</h1>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg" alt="" width="38" height="38"><span>By Shu</span></a>
+<p class="lead">When one cell contracts, its neighbor changes shape. Follow the pull across two membranes, then test one link with a pair of optical traps.</p>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 22 · 3:40</strong></div>
+<div class="screen">
+<video controls data-film="shu22" playsinline preload="none" poster="media/shu22/cover-16x9.en.webp?v=e6beddde412f79bd" aria-label="How Do Neighboring Cells Hold Together?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu22/a3ff765bd199d40d0b669769cbdca4c1bc5ed681f8663c4f24e0389f0f2ac82b/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu22/en.vtt?v=9e49d8ca1bf3bcf0">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu22/zh-Hans.vtt?v=9e49d8ca1bf3bcf0">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu22/zh-en.vtt?v=9e49d8ca1bf3bcf0">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A moving border</button><button type="button" data-time="13"><time datetime="PT13S">0:13</time>Two distinct membranes</button><button type="button" data-time="27"><time datetime="PT27S">0:27</time>Five domains and calcium</button><button type="button" data-time="42"><time datetime="PT42S">0:42</time>A strand swap</button><button type="button" data-time="58"><time datetime="PT58S">0:58</time>The cytoplasmic link</button><button type="button" data-time="71"><time datetime="PT71S">1:11</time>Two actin networks</button><button type="button" data-time="86"><time datetime="PT86S">1:26</time>A filament between two beads</button><button type="button" data-time="102"><time datetime="PT102S">1:42</time>A testable prediction</button><button type="button" data-time="118"><time datetime="PT118S">1:58</time>Removing one partner</button><button type="button" data-time="133"><time datetime="PT133S">2:13</time>Timing the grip</button><button type="button" data-time="149"><time datetime="PT149S">2:29</time>A catch bond</button><button type="button" data-time="165"><time datetime="PT165S">2:45</time>A second attachment</button><button type="button" data-time="181"><time datetime="PT181S">3:01</time>The neighbor responds</button><button type="button" data-time="196"><time datetime="PT196S">3:16</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu22/a3ff765bd199d40d0b669769cbdca4c1bc5ed681f8663c4f24e0389f0f2ac82b/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script><h2>A moving border</h2><p>Watch the border between these two cells. The cell on the left contracts. The edge of its neighbor follows. How does a pull get from one cell to the next? The outer ends are constrained in this drawing. The changing outlines show one possible response to tension.</p>
+<figure><img src="media/shu22/border.webp?v=119965b0933ffcc0" loading="lazy" width="1440" height="810" alt="The left cell shortens while its neighbor stretches.">
+<figcaption>The left cell shortens while its neighbor stretches.</figcaption></figure><h2>Two distinct membranes</h2><p>Look closely at the two membranes. Even where the cells hold tight, a narrow gap remains. Here, at an adherens junction, proteins span that gap. Follow one pair of them. The gap is enlarged to make the two membranes visible. The lower attachment is a different junction.</p>
+<figure><img src="media/shu22/gap.webp?v=d1baed2be4b31497" loading="lazy" width="1440" height="810" alt="The circle locates an adherens junction.">
+<figcaption>The circle locates an adherens junction.</figcaption></figure><h2>Five domains and calcium</h2><p>Each cell supplies its own copy of E-cadherin. Each protein crosses just one membrane. Five curved segments reach into the space between cells. Calcium ions help stiffen the joints between them. EC1 lies at the outer tip and EC5 is closest to the membrane. Calcium supports the architecture of each molecule.</p>
+<figure><img src="media/shu22/calcium.webp?v=f4cd748c30c5ec07" loading="lazy" width="1440" height="810" alt="The gold rings locate clusters of calcium ions.">
+<figcaption>The gold rings locate clusters of calcium ions.</figcaption></figure><h2>A strand swap</h2><p>Here is the shape of a bound pair from a crystal structure. Look at the two tips, right where they overlap. Each tip lends a short strand to its partner. A bulky side chain fits into a pocket on the other protein. The view rotates a bound mouse E-cadherin pair from PDB 3Q2V. The highlighted outlines trace the two tryptophan side chains. The crystal does not tell us the order of binding steps.</p>
+<figure><img src="media/shu22/tips.webp?v=9e7fe9ecb8b4c89e" loading="lazy" width="1440" height="810" alt="Selected residues above the pair show the contact around Trp2.">
+<figcaption>Selected residues above the pair show the contact around Trp2.</figcaption></figure><h2>The cytoplasmic link</h2><p>Now follow the same protein back into the left cell. Its tail binds beta-catenin. That protein binds alpha-catenin. And alpha-catenin can grip an actin filament. The colored shapes inside the cell show which proteins touch. Only the extracellular pair is rendered from the crystal coordinates.</p>
+<figure><img src="media/shu22/catenins.webp?v=04467ab995223cf7" loading="lazy" width="1440" height="810" alt="β-catenin and α-catenin link the tail to actin.">
+<figcaption>β-catenin and α-catenin link the tail to actin.</figcaption></figure><h2>Two actin networks</h2><p>Trace that route across the gap and into the other cell. There is a separate actin network on each side. Neither filament has to cross a membrane. But how well does that last grip hold under tension? Following the route establishes a possible path for force. To test the connection to actin, we need a way to pull on it.</p>
+<figure><img src="media/shu22/networks.webp?v=e6cc497f3f2b72bd" loading="lazy" width="1440" height="810" alt="Each actin filament stays inside its own cell.">
+<figcaption>Each actin filament stays inside its own cell.</figcaption></figure><h2>A filament between two beads</h2><p>Researchers isolated just the link inside the cell. They suspended one actin filament between two tiny beads. Two focused laser beams held the beads like soft springs. The rings show the centers of those optical traps. The two optical traps hold the ends of a suspended filament through beads. The glass sphere below is fixed to the stage.</p>
+<figure><img src="media/shu22/traps.webp?v=eb71c8c32c2c3438" loading="lazy" width="1440" height="810" alt="Each gold dot marks a fixed trap center.">
+<figcaption>Each gold dot marks a fixed trap center.</figcaption></figure><h2>A testable prediction</h2><p>Below the filament, a glass bead rode on a moving stage. It carried the inner tail of cadherin and its binding partners. If nothing caught the filament, the stage could slide past. If the link held, both trapped beads would move with it. Compare the motion of the stage with the displacement of the upper beads. This tests a reconstituted intracellular link without two whole cells.</p>
+<figure><img src="media/shu22/stage.webp?v=0686ea10d6d66773" loading="lazy" width="1440" height="810" alt="A bound filament can carry both beads away from the trap centers.">
+<figcaption>A bound filament can carry both beads away from the trap centers.</figcaption></figure><h2>Removing one partner</h2><p>With alpha-catenin present, the beads moved together. Without it, that binding signal disappeared. The farther a bead moved from its trap center, the harder the trap pulled back over this small range. This requirement applies to this reconstituted system. A living cell has additional proteins that can regulate the junction.</p>
+<figure><img src="media/shu22/control.webp?v=d8bc9922234d4b7c" loading="lazy" width="1440" height="810" alt="The control lacks α-catenin.">
+<figcaption>The control lacks α-catenin.</figcaption></figure><h2>Timing the grip</h2><p>To time the grip, the researchers paused the stage under load. Watch the beads stay off center. When the last link let go, the beads sprang back. That return marked the end of the event. Several links can bind at once. For the force and lifetime comparison the researchers analyzed the final bound interval of stepwise releases.</p>
+<figure><img src="media/shu22/release.webp?v=f6b8d8d5c26183e4" loading="lazy" width="1440" height="810" alt="The stage has stopped and the beads remain displaced.">
+<figcaption>The stage has stopped and the beads remain displaced.</figcaption></figure><h2>A catch bond</h2><p>Would a stronger pull always break the grip sooner? Around eight piconewtons, bonds often lasted longer than at low force. That behavior is called a catch bond. It describes the link to actin in this experiment. The finding concerns the intracellular complex and actin. It does not measure how long two cadherin tips remain together, or imply that increasing force always stabilizes a bond.</p>
+<figure><img src="media/shu22/lifetime.webp?v=f51684a09cc3ff7e" loading="lazy" width="1440" height="810" alt="Two illustrative events show the direction of the trend.">
+<figcaption>Two illustrative events show the direction of the trend.</figcaption></figure><h2>A second attachment</h2><p>Back in the tissue, another junction shares the work. A desmosome uses different cadherins and a dense plaque. In these cells, the plaque anchors keratin filaments. At the adherens junction above, follow the actin again. Desmogleins and desmocollins belong to the cadherin family. The plaque includes desmoplakin, which couples to intermediate filaments.</p>
+<figure><img src="media/shu22/plaque.webp?v=d3e80526ee70156d" loading="lazy" width="1440" height="810" alt="The lower plaques anchor keratin filaments.">
+<figcaption>The lower plaques anchor keratin filaments.</figcaption></figure><h2>The neighbor responds</h2><p>One cell contracts, and the shared border shifts. The neighboring cell changes shape. The two membranes stay distinct. What passes between the cells is the pull. The animation includes two possible load paths. Their relative contributions cannot be inferred from the displacement alone.</p>
+<figure><img src="media/shu22/return.webp?v=6db4a3f8d512f5be" loading="lazy" width="1440" height="810" alt="The two sides deform together while their membranes stay distinct.">
+<figcaption>The two sides deform together while their membranes stay distinct.</figcaption></figure><aside><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1016/j.str.2010.11.016">Harrison et al. · Adherens junction architecture</a></li><li><a href="https://www.rcsb.org/structure/3Q2V">RCSB PDB 3Q2V · Mouse E-cadherin</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4364042/">Buckley et al. · Optical trap measurements</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5401585/">Epithelial desmosomes</a></li></ul></aside><a class="read" href="sodium-potassium-pump.html">How does the sodium–potassium pump work?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="cell-cell-junctions.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
