@@ -1,18 +1,18 @@
 /* Inherits the homepage palette from journal.css.
-   https://www.stylekit.top/zh/styles/magazine-grid */
+   https://www.stylekit.top/zh/styles/luxe-lookbook */
 .feature{
   display:grid;grid-template-columns:36% minmax(0,1fr);gap:4%;align-items:start;
-  background:var(--sea);color:var(--paper);border-radius:16px;
-  padding:clamp(24px,3vw,44px);overflow-wrap:anywhere
+  color:var(--ink);
+  padding:clamp(20px,2vw,32px) 0;overflow-wrap:anywhere
 }
 .intro{padding-top:clamp(16px,4vw,56px)}
-.intro .category,.chapters summary,.chapters time,.film-tools strong{color:var(--gold)}
+.intro .category,.chapters summary,.chapters time,.film-tools strong{color:var(--muted)}
 .intro h1{font-size:clamp(32px,2.9vw,43px);margin:18px 0;line-height:1.22}
 .intro:lang(zh) h1{line-height:1.42;font-size:clamp(32px,2.8vw,42px)}
 .intro p{font-size:17px;line-height:1.8;text-wrap:pretty}
 .byline{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font-size:15px}
-.byline img{background:var(--paper);width:38px;padding:5px;border-radius:50%}
-.feature :focus-visible{outline-color:var(--gold)}
+.byline img{background:var(--sand);width:38px;padding:5px;border-radius:50%}
+.feature :focus-visible{outline-color:var(--muted)}
 #watch{min-width:0;scroll-margin-top:24px;font-size:14px}
 #watch [hidden]{display:none}
 .film-tools,.film-tools strong,.formats,.film-info,.caption-tools,.caption-tools label,.start-film{display:flex;align-items:center;gap:8px}
@@ -21,7 +21,7 @@
 .film-tools strong{font-weight:500}
 .formats{gap:0}
 .formats button{padding:5px 12px;border-radius:24px}
-.formats [aria-pressed=true],.chapters button:hover{background:var(--paper);color:var(--sea)}
+.formats [aria-pressed=true],.chapters button:hover{background:var(--sand);color:var(--ink)}
 .screen{position:relative;width:100%;aspect-ratio:16/9;margin:auto}
 #watch[data-format="9x16"] .screen{width:min(100%,41svh);aspect-ratio:9/16}
 #watch[data-format="9x16"] .screen.show-cover{width:100%;aspect-ratio:4/3}
@@ -30,20 +30,20 @@ video:fullscreen{border-radius:0;background:var(--ink)}
 video::cue{color:var(--paper);background:var(--ink);font-family:var(--sans);font-size:clamp(12px,2.9vmin,30px)}
 #watch[data-size="medium"] video::cue{font-size:clamp(14px,3.5vmin,38px)}
 #watch[data-size="large"] video::cue{font-size:clamp(16px,4.2vmin,48px)}
-.start-film{position:absolute;inset:0;margin:auto;width:60px;height:60px;justify-content:center;border-radius:50%;background:var(--sea);color:var(--paper);border:2px solid var(--paper)}
+.start-film{position:absolute;inset:0;margin:auto;width:60px;height:60px;justify-content:center;border-radius:50%;background:var(--ink);color:var(--paper);border:2px solid var(--paper)}
 .start-film svg{width:28px;height:28px}
 .screen.show-cover .start-film{left:9%;width:clamp(40px,9%,64px);height:auto;aspect-ratio:1}
-.start-film:hover{background:var(--ink)}
+.start-film:hover{background:var(--muted)}
 .captions{display:grid;align-content:center;gap:2px;text-align:center;text-wrap:balance;font-size:15px;line-height:1.45;min-height:3.35em;padding:5px 0;margin-top:4px}
 .captions:lang(zh){letter-spacing:.02em}
 .captions[data-language="mul"]{min-height:4.95em}
-.captions[data-language="mul"] span:lang(en){font-size:.93em;color:var(--gold);letter-spacing:0}
+.captions[data-language="mul"] span:lang(en){font-size:.93em;color:var(--muted);letter-spacing:0}
 #watch[data-size="medium"] .captions{font-size:17px}
 #watch[data-size="large"] .captions{font-size:20px}
 .film-info{margin:12px 0}
 .captions:not([hidden])+.film-info{margin-top:0}
 .caption-tools{flex-wrap:wrap;gap:12px}
-.caption-tools select{font:inherit;border:none;border-radius:8px;background:var(--paper);color:var(--sea);padding:5px;cursor:pointer}
+.caption-tools select{font:inherit;border:none;border-radius:8px;background:var(--sand);color:var(--ink);padding:5px;cursor:pointer}
 .chapters summary{padding:6px 0;width:fit-content}
 .chapters div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:4px}
 .chapters button{text-align:left;display:flex;gap:10px;align-items:baseline;border-radius:8px;padding:8px}
@@ -51,28 +51,28 @@ video::cue{color:var(--paper);background:var(--ink);font-family:var(--sans);font
 .chapters button:hover time{color:inherit}
 .prose{width:min(88%,900px);margin:68px auto;overflow-wrap:anywhere}
 .prose>*{max-width:700px;margin-inline:auto}
-.prose h2{font-size:clamp(26px,2.35vw,34px);line-height:1.4;margin-block:1.9em .55em;color:var(--sea)}
+.prose h2{font-size:clamp(26px,2.35vw,34px);line-height:1.4;margin-block:1.9em .55em;color:var(--ink)}
 .prose p{font:21px/1.78 var(--serif);margin-bottom:1em}
 .prose:lang(zh) p{font:18px/1.95 var(--sans)}
 .prose figure{max-width:100%;margin:36px 0}
 figure img{border-radius:12px}
-figcaption{font-size:15px;line-height:1.7;color:var(--sea);margin:12px auto 0;max-width:700px}
-aside ul{padding:0 0 0 1.4em;list-style:decimal;color:var(--sea)}
+figcaption{font-size:15px;line-height:1.7;color:var(--muted);margin:12px auto 0;max-width:700px}
+aside ul{padding:0 0 0 1.4em;list-style:decimal;color:var(--ink)}
 aside li{margin:12px 0;padding-left:6px}
-aside a{text-decoration:underline;text-underline-offset:4px}
-.prose .support{margin-top:40px;color:var(--sea)}
-.next-story{display:flex;align-items:center;gap:24px;border-radius:16px;background:var(--sea);color:var(--paper);padding:36px 5%;margin-bottom:36px}
-.next-story span{color:var(--gold);white-space:nowrap}
+aside a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--bronze)}
+.prose .support{margin-top:40px;color:var(--ink)}
+.next-story{display:flex;align-items:center;gap:24px;border-radius:16px;background:var(--sand);color:var(--ink);padding:36px 5%;margin-bottom:36px}
+.next-story span{color:var(--muted);white-space:nowrap}
 .next-story strong{font:500 clamp(22px,2vw,30px)/1.45 var(--serif)}
 .next-story svg{margin-left:auto;flex:none;width:32px;height:32px}
 @media(max-width:1040px){
-  .feature{grid-template-columns:1fr;gap:24px;padding:32px}
+  .feature{grid-template-columns:1fr;gap:24px;padding:20px 0}
   .intro{padding:0}
   .intro h1{margin:10px 0}
   .byline{margin-top:16px}
 }
 @media(max-width:720px){
-  .feature{padding:24px 18px;gap:22px;width:94%}
+  .feature{padding:14px 0;gap:22px;width:90%}
   .intro h1,.intro:lang(zh) h1{font-size:28px}
   .intro p{font-size:15px}
   .byline{font-size:14px}
