@@ -97,3 +97,51 @@ aside a{text-decoration:underline;text-underline-offset:4px;text-decoration-colo
   .formats button{padding:5px 8px}
 }
 .intro h1 span{white-space:nowrap}
+
+/* Keep each figure with the paragraph that explains it. */
+.section,.section .text{display:contents}
+@media(min-width:960px){
+  .bar{min-height:74px}
+  .feature{grid-template-columns:44% minmax(0,1fr);gap:5%;padding:24px 32px}
+  .intro{padding-top:clamp(12px,2vw,32px)}
+  .intro h1,.intro:lang(zh) h1{font-size:clamp(29px,2.5vw,38px);margin:12px 0}
+  .intro p{font-size:16px;line-height:1.7}
+  .byline{margin-top:18px}
+  #watch{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px}
+  .film-tools,.screen,.captions{grid-column:1/-1}
+  .film-tools{margin-bottom:8px}
+  .screen.show-cover+.captions:empty{display:none}
+  .film-info{grid-area:4/2;margin:10px 0 0;justify-content:flex-end;gap:14px}
+  .chapters{grid-area:4/1/5/3;align-self:start;margin-top:10px;pointer-events:none}
+  .chapters summary,.chapters div{pointer-events:auto}
+  .chapters div{margin-top:12px}
+  #watch:has(.chapters[open]) .film-info{align-self:start}
+  .prose{width:min(88%,1180px);margin:36px auto 52px}
+  .prose .section{display:block;max-width:740px;margin:0 auto 34px}
+  .section .text{display:block;min-width:0}
+  .prose .section:has(figure){display:grid;max-width:none;grid-template-columns:48% minmax(0,1fr);gap:5%;align-items:start}
+  .prose .section h2{margin:0 0 10px;font-size:clamp(23px,1.85vw,29px);line-height:1.35}
+  .prose p{font-size:19px;line-height:1.6;margin-bottom:.75em}
+  .prose:lang(zh) p{font-size:17px;line-height:1.8}
+  .prose p:last-child{margin-bottom:0}
+  .prose figure{margin:0;min-width:0}
+  figcaption{margin-top:7px;font-size:14px;line-height:1.5}
+  .prose aside{max-width:100%;margin-top:44px}
+  .prose aside h2{font-size:26px;margin:0 0 16px}
+  aside ul{columns:2;column-gap:56px}
+  aside li{break-inside:avoid;margin:0 0 12px}
+  .prose .support{margin-left:0}
+}
+@media(min-width:960px) and (max-width:1150px){
+  .feature{padding:22px;gap:4%}
+  .film-info>span{display:none}
+  .caption-tools{gap:8px}
+  .caption-tools label{gap:4px}
+}
+.figure-open{display:block;width:100%;cursor:zoom-in}
+.figure-viewer{width:min(96vw,1600px);max-width:96vw;max-height:96dvh;border:none;border-radius:12px;padding:12px}
+.figure-viewer::backdrop{background:var(--ink);opacity:.78}
+.figure-viewer img{width:100%;max-height:78dvh;object-fit:contain;cursor:zoom-out}
+.figure-viewer button{float:none;display:block;margin-left:auto;height:36px}
+.figure-viewer p{max-width:78ch;margin:8px auto;font-size:15px}
+html:has(.figure-viewer[open]){overflow:hidden}
