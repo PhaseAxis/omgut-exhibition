@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Mitosis End If Cyclin B Survives? · PhaseAxis</title>
+<meta name="description" content="One change in the destruction box keeps a kinase active. Blocking protein breakdown later gives a different result.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/cyclin-b-mitotic-exit.html">
+<meta property="og:title" content="Can Mitosis End If Cyclin B Survives? · PhaseAxis">
+<meta property="og:description" content="One change in the destruction box keeps a kinase active. Blocking protein breakdown later gives a different result.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu26/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/cyclin-b-mitotic-exit.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/cyclin-b-mitotic-exit.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/cyclin-b-mitotic-exit-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/cyclin-b-mitotic-exit.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="cyclin-b-mitotic-exit-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Can Mitosis End If Cyclin B Survives?</h1>
+<p>One change in the destruction box keeps a kinase active. Blocking protein breakdown later gives a different result.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 26 · 5:20</strong></div>
+<div class="screen">
+<video controls data-film="shu26" playsinline preload="none" poster="media/shu26/cover-16x9.en.webp" aria-label="Can Mitosis End If Cyclin B Survives?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu26/32fdb06a801488252cf17b989bc460e757325f23618cedf57f5c192846b9f37a/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu26/en.vtt?v=2b443b242e5ca776">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu26/zh-Hans.vtt?v=2b443b242e5ca776">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu26/zh-en.vtt?v=2b443b242e5ca776">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Two nuclei</button><button type="button" data-time="15"><time datetime="PT15S">0:15</time>A pair of proteins</button><button type="button" data-time="32"><time datetime="PT32S">0:32</time>The way out</button><button type="button" data-time="47"><time datetime="PT47S">0:47</time>A cycle in an extract</button><button type="button" data-time="65"><time datetime="PT65S">1:05</time>One changed letter</button><button type="button" data-time="79"><time datetime="PT79S">1:19</time>The destruction box</button><button type="button" data-time="95"><time datetime="PT95S">1:35</time>Reading a sample</button><button type="button" data-time="111"><time datetime="PT111S">1:51</time>Entry in both samples</button><button type="button" data-time="124"><time datetime="PT124S">2:04</time>Follow the next lanes</button><button type="button" data-time="139"><time datetime="PT139S">2:19</time>A persistent signal</button><button type="button" data-time="153"><time datetime="PT153S">2:33</time>Recognizing a sequence</button><button type="button" data-time="172"><time datetime="PT172S">2:52</time>Two points of contact</button><button type="button" data-time="188"><time datetime="PT188S">3:08</time>The route to the proteasome</button><button type="button" data-time="205"><time datetime="PT205S">3:25</time>Through the channel</button><button type="button" data-time="220"><time datetime="PT220S">3:40</time>Blocking a later step</button><button type="button" data-time="236"><time datetime="PT236S">3:56</time>Still together?</button><button type="button" data-time="256"><time datetime="PT256S">4:16</time>Two ways to keep cyclin</button><button type="button" data-time="275"><time datetime="PT275S">4:35</time>Back to the nuclei</button><button type="button" data-time="296"><time datetime="PT296S">4:56</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu26/32fdb06a801488252cf17b989bc460e757325f23618cedf57f5c192846b9f37a/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Two nuclei</a><a href="#part-2"><span>02</span>A pair of proteins</a><a href="#part-3"><span>03</span>The way out</a><a href="#part-4"><span>04</span>A cycle in an extract</a><a href="#part-5"><span>05</span>One changed letter</a><a href="#part-6"><span>06</span>The destruction box</a><a href="#part-7"><span>07</span>Reading a sample</a><a href="#part-8"><span>08</span>Entry in both samples</a><a href="#part-9"><span>09</span>Follow the next lanes</a><a href="#part-10"><span>10</span>A persistent signal</a><a href="#part-11"><span>11</span>Recognizing a sequence</a><a href="#part-12"><span>12</span>Two points of contact</a><a href="#part-13"><span>13</span>The route to the proteasome</a><a href="#part-14"><span>14</span>Through the channel</a><a href="#part-15"><span>15</span>Blocking a later step</a><a href="#part-16"><span>16</span>Still together?</a><a href="#part-17"><span>17</span>Two ways to keep cyclin</a><a href="#part-18"><span>18</span>Back to the nuclei</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Two nuclei</h2><p>Watch these two nuclei as they enter mitosis. The chromosomes condense. The nuclear envelopes break down. Later, only one nucleus forms again. What kept the other one in mitosis? The membrane outlines show two stages of the same cycle. The chromatin regions are schematic.</p></div>
+<figure><img src="media/shu26/nuclei.webp" loading="lazy" width="1440" height="810" alt="The membrane outlines show two stages of the same cycle. The chromatin regions are schematic.">
+<figcaption>The membrane outlines show two stages of the same cycle. The chromatin regions are schematic.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>A pair of proteins</h2><p>Start with these two proteins. The blue one is Cdk1. It's a kinase. It can transfer phosphate groups to other proteins. Its partner, in gold, is cyclin B. Binding cyclin is one step toward switching the kinase on. Human Cdk1, cyclin B1 and Cks2 share the coordinates of PDB 4YC3 in the bound view.</p></div>
+<figure><img src="media/shu26/partners.webp" loading="lazy" width="1440" height="810" alt="Human Cdk1, cyclin B1 and Cks2 share the coordinates of PDB 4YC3 in the bound view.">
+<figcaption>Human Cdk1, cyclin B1 and Cks2 share the coordinates of PDB 4YC3 in the bound view.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>The way out</h2><p>Together, once active, they help drive the cell into mitosis. To get out again, kinase activity has to fall. Usually, cyclin B disappears around this time. What if we could make it stay? Binding alone does not establish the activity of a kinase.</p></div>
+<figure><img src="media/shu26/activity.webp" loading="lazy" width="1440" height="810" alt="Binding alone does not establish the activity of a kinase.">
+<figcaption>Binding alone does not establish the activity of a kinase.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>A cycle in an extract</h2><p>In a classic experiment, researchers used an extract from frog eggs. Even outside the egg, this material can run a cell cycle. They supplied sperm nuclei, giving them something to watch. Here we're following the nuclei, without a whole cell dividing. The two tubes illustrate matched samples. The readout concerns mitotic state rather than cytokinesis.</p></div>
+<figure><img src="media/shu26/extract.webp" loading="lazy" width="1440" height="810" alt="The two tubes illustrate matched samples. The readout concerns mitotic state rather than cytokinesis.">
+<figcaption>The two tubes illustrate matched samples. The readout concerns mitotic state rather than cytokinesis.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>One changed letter</h2><p>They gave each sample a message for making sea urchin cyclin B. Both versions lacked the first thirteen amino acids. The control could still be destroyed. On the right, they changed one more thing. The same short deletion in both constructs lets the comparison focus on position 42.</p></div>
+<figure><img src="media/shu26/messages.webp" loading="lazy" width="1440" height="810" alt="The same short deletion in both constructs lets the comparison focus on position 42.">
+<figcaption>The same short deletion in both constructs lets the comparison focus on position 42.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>The destruction box</h2><p>Find the first letter in this short sequence, the destruction box. At position forty-two, cysteine replaced arginine. If that change protects cyclin, will the kinase stay active too? We need two separate measurements. The numbers refer to the original sea urchin sequence. R42C changes one residue in the destruction box.</p></div>
+<figure><img src="media/shu26/sequence.webp" loading="lazy" width="1440" height="810" alt="The numbers refer to the original sea urchin sequence. R42C changes one residue in the destruction box.">
+<figcaption>The numbers refer to the original sea urchin sequence. R42C changes one residue in the destruction box.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Reading a sample</h2><p>Every ten minutes, the researchers took samples. The upper bands track labeled cyclin. In a separate test, they measured phosphate transfer to histone H1. A darker band below means more kinase activity. The two rows come from separate assays. Compare intensity across a row, never between rows.</p></div>
+<figure><img src="media/shu26/lanes.webp" loading="lazy" width="1440" height="810" alt="The two rows come from separate assays. Compare intensity across a row, never between rows.">
+<figcaption>The two rows come from separate assays. Compare intensity across a row, never between rows.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>Entry in both samples</h2><p>Read each column from top to bottom. At thirty minutes, both samples show kinase activity. In both, chromosomes condensed and nuclear envelopes broke down. The altered cyclin could still drive entry. Both samples show kinase activity at 30 minutes. The nuclear profiles illustrate the reported changes.</p></div>
+<figure><img src="media/shu26/entry.webp" loading="lazy" width="1440" height="810" alt="Both samples show kinase activity at 30 minutes. The nuclear profiles illustrate the reported changes.">
+<figcaption>Both samples show kinase activity at 30 minutes. The nuclear profiles illustrate the reported changes.</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>Follow the next lanes</h2><p>Around forty minutes, destruction began in the control. Watch the upper band weaken. Then look just below it. Kinase activity fell shortly afterward. The extract could leave mitosis. In the control, loss of labeled cyclin is followed by a fall in histone H1 kinase activity.</p></div>
+<figure><img src="media/shu26/decline.webp" loading="lazy" width="1440" height="810" alt="In the control, loss of labeled cyclin is followed by a fall in histone H1 kinase activity.">
+<figcaption>In the control, loss of labeled cyclin is followed by a fall in histone H1 kinase activity.</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>A persistent signal</h2><p>Now follow the mutant all the way to a hundred minutes. Cyclin persisted. Kinase activity stayed high. The nuclei remained in mitosis. How could one amino acid make such a difference? Cyclin can accumulate again in the control. The mutant retains strong kinase activity through the last sample.</p></div>
+<figure><img src="media/shu26/mutant.webp" loading="lazy" width="1440" height="810" alt="Cyclin can accumulate again in the control. The mutant retains strong kinase activity through the last sample.">
+<figcaption>Cyclin can accumulate again in the control. The mutant retains strong kinase activity through the last sample.</figcaption></figure></section><section class="section" id="part-11"><div class="text"><h2>Recognizing a sequence</h2><p>Here is the molecular machinery that recognizes a destruction box. It's called the APC/C, working here with Cdc20. This structure captures a short piece of a different protein. Follow that piece across the two neighboring surfaces. The short peptide belongs to yeast Hsl1. Its position illustrates recognition by human APC/C and Cdc20.</p></div>
+<figure><img src="media/shu26/apc.webp" loading="lazy" width="1440" height="810" alt="The short peptide belongs to yeast Hsl1. Its position illustrates recognition by human APC/C and Cdc20.">
+<figcaption>The short peptide belongs to yeast Hsl1. Its position illustrates recognition by human APC/C and Cdc20.</figcaption></figure></section><section class="section" id="part-12"><div class="text"><h2>Two points of contact</h2><p>The arginine end fits against Cdc20. Farther along, the same stretch contacts APC10. Changing that first residue can disrupt recognition. That's an early step on the way to destruction. The enlarged view tracks the same peptide. Hsl1 and sea urchin cyclin B have different sequences.</p></div>
+<figure><img src="media/shu26/pocket.webp" loading="lazy" width="1440" height="810" alt="The enlarged view tracks the same peptide. Hsl1 and sea urchin cyclin B have different sequences.">
+<figcaption>The enlarged view tracks the same peptide. Hsl1 and sea urchin cyclin B have different sequences.</figcaption></figure></section><section class="section" id="part-13"><div class="text"><h2>The route to the proteasome</h2><p>Once a target is recognized, the complex works with other enzymes to attach a small protein called ubiquitin. Multiple ubiquitin tags can direct cyclin to the proteasome. Now look inside this machine. Ubiquitin is enlarged separately. The figure does not specify the arrangement of tags on cyclin.</p></div>
+<figure><img src="media/shu26/ubiquitin.webp" loading="lazy" width="1440" height="810" alt="Ubiquitin is enlarged separately. The figure does not specify the arrangement of tags on cyclin.">
+<figcaption>Ubiquitin is enlarged separately. The figure does not specify the arrangement of tags on cyclin.</figcaption></figure></section><section class="section" id="part-14"><div class="text"><h2>Through the channel</h2><p>Here, a captured protein strand runs through a ring of motors. The motors can pull an unfolded chain toward the cutting chamber. But when does the kinase actually switch off? Must cyclin be cut into pieces first? The strand inside the motor comes from a captured proteasome structure. The arrow indicates the direction of transport.</p></div>
+<figure><img src="media/shu26/channel.webp" loading="lazy" width="1440" height="810" alt="The strand inside the motor comes from a captured proteasome structure. The arrow indicates the direction of transport.">
+<figcaption>The strand inside the motor comes from a captured proteasome structure. The arrow indicates the direction of transport.</figcaption></figure></section><section class="section" id="part-15"><div class="text"><h2>Blocking a later step</h2><p>A later study blocked the cutting activity of the proteasome in extracts from frog embryos. Cyclin survived, yet kinase activity still rose and fell. Where was that surviving cyclin? MG132 and ALLN were used in separate inhibitor conditions. The activity indicator is qualitative.</p></div>
+<figure><img src="media/shu26/inhibition.webp" loading="lazy" width="1440" height="810" alt="MG132 and ALLN were used in separate inhibitor conditions. The activity indicator is qualitative.">
+<figcaption>MG132 and ALLN were used in separate inhibitor conditions. The activity indicator is qualitative.</figcaption></figure></section><section class="section" id="part-16"><div class="text"><h2>Still together?</h2><p>The team distinguished total cyclin from cyclin bound to the kinase. After the kinase switched off, they looked at cyclins B1 and B2. Most of what remained had separated from the kinase. Cyclin could separate before it was destroyed. Separate measurements of total and bound cyclin help distinguish persistence from binding.</p></div>
+<figure><img src="media/shu26/release.webp" loading="lazy" width="1440" height="810" alt="Separate measurements of total and bound cyclin help distinguish persistence from binding.">
+<figcaption>Separate measurements of total and bound cyclin help distinguish persistence from binding.</figcaption></figure></section><section class="section" id="part-17"><div class="text"><h2>Two ways to keep cyclin</h2><p>So it matters where we interrupt the process. Change the recognition signal, and the kinase can stay on. Block cutting farther downstream, and the partners can still part. In those extracts, the kinase could switch off with cyclin still there. Different extracts and interventions address different steps. This comparison does not measure a single reaction rate.</p></div>
+<figure><img src="media/shu26/comparison.webp" loading="lazy" width="1440" height="810" alt="Different extracts and interventions address different steps. This comparison does not measure a single reaction rate.">
+<figcaption>Different extracts and interventions address different steps. This comparison does not measure a single reaction rate.</figcaption></figure></section><section class="section" id="part-18"><div class="text"><h2>Back to the nuclei</h2><p>Back in the first experiment, watch the control again. As kinase activity falls, phosphatases can reverse many of its marks. Chromosomes loosen. A nuclear envelope forms again. To follow the exit, watch what cyclin is doing, as well as how much remains. Nuclear reassembly illustrates exit in the first comparison. It is not an additional readout from the inhibitor study.</p></div>
+<figure><img src="media/shu26/return.webp" loading="lazy" width="1440" height="810" alt="Nuclear reassembly illustrates exit in the first comparison. It is not an additional readout from the inhibitor study.">
+<figcaption>Nuclear reassembly illustrates exit in the first comparison. It is not an additional readout from the inhibitor study.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6406801/">Mitotic phosphatases · Review</a></li><li><a href="https://doi.org/10.1038/349132a0">Glotzer, Murray & Kirschner · Nature (1991), Figs. 2–3</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/16921258/">Chesnel et al. · Cell Cycle (2006)</a></li><li><a href="https://www.rcsb.org/structure/4YC3">4YC3</a></li><li><a href="https://www.rcsb.org/structure/5G04">5G04</a></li><li><a href="https://www.rcsb.org/structure/1UBQ">1UBQ</a></li><li><a href="https://www.rcsb.org/structure/6MSK">6MSK</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How does the sodium–potassium pump work?</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="cyclin-b-mitotic-exit.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

@@ -1,0 +1,289 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:04.505
+Watch these two nuclei as they enter mitosis.
+
+2
+00:00:04.520 --> 00:00:08.445
+The chromosomes condense. The nuclear envelopes break down.
+
+3
+00:00:08.460 --> 00:00:11.635
+Later, only one nucleus forms again.
+
+4
+00:00:11.650 --> 00:00:14.420
+What kept the other one in mitosis?
+
+5
+00:00:15.780 --> 00:00:20.785
+Start with these two proteins. The blue one is Cdk1.
+
+6
+00:00:20.800 --> 00:00:25.145
+It's a kinase. It can transfer phosphate groups to other proteins.
+
+7
+00:00:25.160 --> 00:00:27.995
+Its partner, in gold, is cyclin B.
+
+8
+00:00:28.010 --> 00:00:32.230
+Binding cyclin is one step toward switching the kinase on.
+
+9
+00:00:33.040 --> 00:00:38.045
+Together, once active, they help drive the cell into mitosis.
+
+10
+00:00:38.060 --> 00:00:41.165
+To get out again, kinase activity has to fall.
+
+11
+00:00:41.180 --> 00:00:44.585
+Usually, cyclin B disappears around this time.
+
+12
+00:00:44.600 --> 00:00:46.760
+What if we could make it stay?
+
+13
+00:00:47.570 --> 00:00:53.075
+In a classic experiment, researchers used an extract from frog eggs.
+
+14
+00:00:53.090 --> 00:00:56.865
+Even outside the egg, this material can run a cell cycle.
+
+15
+00:00:56.880 --> 00:01:00.715
+They supplied sperm nuclei, giving them something to watch.
+
+16
+00:01:00.730 --> 00:01:05.110
+Here we're following the nuclei, without a whole cell dividing.
+
+17
+00:01:05.920 --> 00:01:10.765
+They gave each sample a message for making sea urchin cyclin B.
+
+18
+00:01:10.780 --> 00:01:14.025
+Both versions lacked the first thirteen amino acids.
+
+19
+00:01:14.040 --> 00:01:15.945
+The control could still be destroyed.
+
+20
+00:01:15.960 --> 00:01:19.020
+On the right, they changed one more thing.
+
+21
+00:01:19.830 --> 00:01:24.235
+Find the first letter in this short sequence, the destruction box.
+
+22
+00:01:24.250 --> 00:01:28.305
+At position forty-two, cysteine replaced arginine.
+
+23
+00:01:28.320 --> 00:01:32.385
+If that change protects cyclin, will the kinase stay active too?
+
+24
+00:01:32.400 --> 00:01:34.930
+We need two separate measurements.
+
+25
+00:01:35.740 --> 00:01:39.005
+Every ten minutes, the researchers took samples.
+
+26
+00:01:39.020 --> 00:01:41.415
+The upper bands track labeled cyclin.
+
+27
+00:01:41.430 --> 00:01:46.215
+In a separate test, they measured phosphate transfer to histone H1.
+
+28
+00:01:46.230 --> 00:01:50.100
+A darker band below means more kinase activity.
+
+29
+00:01:51.460 --> 00:01:53.835
+Read each column from top to bottom.
+
+30
+00:01:53.850 --> 00:01:57.795
+At thirty minutes, both samples show kinase activity.
+
+31
+00:01:57.810 --> 00:02:01.325
+In both, chromosomes condensed and nuclear envelopes broke down.
+
+32
+00:02:01.340 --> 00:02:04.170
+The altered cyclin could still drive entry.
+
+33
+00:02:04.980 --> 00:02:08.715
+Around forty minutes, destruction began in the control.
+
+34
+00:02:08.730 --> 00:02:12.925
+Watch the upper band weaken. Then look just below it.
+
+35
+00:02:12.940 --> 00:02:15.935
+Kinase activity fell shortly afterward.
+
+36
+00:02:15.950 --> 00:02:18.390
+The extract could leave mitosis.
+
+37
+00:02:19.750 --> 00:02:22.965
+Now follow the mutant all the way to a hundred minutes.
+
+38
+00:02:22.980 --> 00:02:27.125
+Cyclin persisted. Kinase activity stayed high.
+
+39
+00:02:27.140 --> 00:02:29.565
+The nuclei remained in mitosis.
+
+40
+00:02:29.580 --> 00:02:33.050
+How could one amino acid make such a difference?
+
+41
+00:02:33.860 --> 00:02:38.005
+Here is the molecular machinery that recognizes a destruction box.
+
+42
+00:02:38.020 --> 00:02:43.415
+It's called the APC/C, working here with Cdc20.
+
+43
+00:02:43.430 --> 00:02:47.245
+This structure captures a short piece of a different protein.
+
+44
+00:02:47.260 --> 00:02:51.100
+Follow that piece across the two neighboring surfaces.
+
+45
+00:02:52.460 --> 00:02:56.605
+The arginine end fits against Cdc20.
+
+46
+00:02:56.620 --> 00:03:01.365
+Farther along, the same stretch contacts APC10.
+
+47
+00:03:01.380 --> 00:03:04.715
+Changing that first residue can disrupt recognition.
+
+48
+00:03:04.730 --> 00:03:07.830
+That's an early step on the way to destruction.
+
+49
+00:03:09.190 --> 00:03:13.305
+Once a target is recognized, the complex works with other enzymes
+
+50
+00:03:13.320 --> 00:03:16.655
+to attach a small protein called ubiquitin.
+
+51
+00:03:16.670 --> 00:03:21.345
+Multiple ubiquitin tags can direct cyclin to the proteasome.
+
+52
+00:03:21.360 --> 00:03:24.240
+Now look inside this machine.
+
+53
+00:03:25.600 --> 00:03:29.575
+Here, a captured protein strand runs through a ring of motors.
+
+54
+00:03:29.590 --> 00:03:33.415
+The motors can pull an unfolded chain toward the cutting chamber.
+
+55
+00:03:33.430 --> 00:03:36.405
+But when does the kinase actually switch off?
+
+56
+00:03:36.420 --> 00:03:39.730
+Must cyclin be cut into pieces first?
+
+57
+00:03:41.090 --> 00:03:45.245
+A later study blocked the cutting activity of the proteasome
+
+58
+00:03:45.260 --> 00:03:48.095
+in extracts from frog embryos.
+
+59
+00:03:48.110 --> 00:03:53.115
+Cyclin survived, yet kinase activity still rose and fell.
+
+60
+00:03:53.130 --> 00:03:55.940
+Where was that surviving cyclin?
+
+61
+00:03:57.300 --> 00:04:02.375
+The team distinguished total cyclin from cyclin bound to the kinase.
+
+62
+00:04:02.390 --> 00:04:07.945
+After the kinase switched off, they looked at cyclins B1 and B2.
+
+63
+00:04:07.960 --> 00:04:11.935
+Most of what remained had separated from the kinase.
+
+64
+00:04:11.950 --> 00:04:15.600
+Cyclin could separate before it was destroyed.
+
+65
+00:04:16.410 --> 00:04:19.755
+So it matters where we interrupt the process.
+
+66
+00:04:19.770 --> 00:04:24.485
+Change the recognition signal, and the kinase can stay on.
+
+67
+00:04:24.500 --> 00:04:29.335
+Block cutting farther downstream, and the partners can still part.
+
+68
+00:04:29.350 --> 00:04:34.770
+In those extracts, the kinase could switch off with cyclin still there.
+
+69
+00:04:35.580 --> 00:04:39.875
+Back in the first experiment, watch the control again.
+
+70
+00:04:39.890 --> 00:04:44.905
+As kinase activity falls, phosphatases can reverse many of its marks.
+
+71
+00:04:44.920 --> 00:04:48.915
+Chromosomes loosen. A nuclear envelope forms again.
+
+72
+00:04:48.930 --> 00:04:54.550
+To follow the exit, watch what cyclin is doing, as well as how much remains.
