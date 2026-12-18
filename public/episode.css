@@ -98,15 +98,18 @@ aside a{text-decoration:underline;text-underline-offset:4px;text-decoration-colo
 }
 .intro h1 span{white-space:nowrap}
 
+.contents{display:none}
 /* Keep each figure with the paragraph that explains it. */
 .section,.section .text{display:contents}
 @media(min-width:960px){
   .bar{min-height:74px}
   .feature{grid-template-columns:44% minmax(0,1fr);gap:5%;padding:24px 32px}
-  .intro{padding-top:clamp(12px,2vw,32px)}
-  .intro h1,.intro:lang(zh) h1{font-size:clamp(29px,2.5vw,38px);margin:12px 0}
-  .intro p{font-size:16px;line-height:1.7}
-  .byline{margin-top:18px}
+  .intro{padding:clamp(16px,2.5vw,40px) 0 12px 8px}
+  .intro h1,.intro:lang(zh) h1{font-size:clamp(32px,3vw,46px);line-height:1.18;margin:16px 0}
+  .intro:lang(zh) h1{line-height:1.35;max-width:11em}
+  .intro p{font-size:17px;line-height:1.75;max-width:43ch}
+  .intro:lang(zh) p{max-width:26em}
+  .byline{margin-top:24px}
   #watch{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px}
   .film-tools,.screen,.captions{grid-column:1/-1}
   .film-tools{margin-bottom:8px}
@@ -117,7 +120,7 @@ aside a{text-decoration:underline;text-underline-offset:4px;text-decoration-colo
   .chapters div{margin-top:12px}
   #watch:has(.chapters[open]) .film-info{align-self:start}
   .prose{width:min(88%,1180px);margin:36px auto 52px}
-  .prose .section{display:block;max-width:740px;margin:0 auto 34px}
+  .prose .section{display:block;max-width:740px;margin:0 auto 34px;scroll-margin-top:32px}
   .section .text{display:block;min-width:0}
   .prose .section:has(figure){display:grid;max-width:none;grid-template-columns:48% minmax(0,1fr);gap:5%;align-items:start}
   .prose .section h2{margin:0 0 10px;font-size:clamp(23px,1.85vw,29px);line-height:1.35}
@@ -131,6 +134,33 @@ aside a{text-decoration:underline;text-underline-offset:4px;text-decoration-colo
   aside ul{columns:2;column-gap:56px}
   aside li{break-inside:avoid;margin:0 0 12px}
   .prose .support{margin-left:0}
+  #references{scroll-margin-top:32px}
+}
+@media(min-width:1120px){
+  .reading{
+    width:min(90%,1280px);margin:42px auto 56px;
+    display:grid;grid-template-columns:18% minmax(0,1fr);gap:3.5%;align-items:start
+  }
+  .contents{display:flex;flex-direction:column;position:sticky;top:32px;max-height:calc(100dvh - 64px)}
+  .contents strong{font-size:16px;margin-bottom:12px;font-weight:600}
+  .outline{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--sand) transparent}
+  .outline a{display:flex;align-items:baseline;gap:10px;padding:7px 8px 7px 0;color:var(--muted);font-size:14px;line-height:1.48}
+  .outline a:focus-visible{outline-offset:-2px}
+  .outline span{font:13px var(--sans);font-variant-numeric:tabular-nums}
+  .outline [aria-current]{color:var(--ink);font-weight:600}
+  .outline [aria-current] span{font-weight:700}
+  .outline a:last-child{margin-top:6px}
+  .prose{width:100%;margin:0}
+  .prose .section{margin:0 0 36px}
+  .prose .section:has(figure){grid-template-columns:46% minmax(0,1fr);gap:5%;align-items:center}
+  .prose .section h2{font-size:clamp(23px,2vw,28px);margin-bottom:14px}
+  .prose:lang(zh) p{font-size:18px;line-height:1.85}
+  .prose figure{align-self:start}
+  .prose .section:has(figure) .text{align-self:start}
+  .prose .section:has(figure) .text:lang(zh){align-self:center;padding-bottom:22px}
+  .prose .section:first-child:has(figure) .text:lang(zh){align-self:start;padding:0}
+  .prose aside{margin-top:48px}
+  .prose aside ul{columns:1;max-width:78ch}
 }
 @media(min-width:960px) and (max-width:1150px){
   .feature{padding:22px;gap:4%}
