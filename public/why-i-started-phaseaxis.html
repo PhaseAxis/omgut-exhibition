@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I Started PhaseAxis · PhaseAxis</title>
+<meta name="description" content="One electrode led me from neuroscience to mechanics and immunology. Where will your question take you?">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/why-i-started-phaseaxis.html">
+<meta property="og:title" content="Why I Started PhaseAxis · PhaseAxis">
+<meta property="og:description" content="One electrode led me from neuroscience to mechanics and immunology. Where will your question take you?">
+<meta property="og:image" content="https://phaseaxis.org/media/special/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/why-i-started-phaseaxis.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/why-i-started-phaseaxis.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/why-i-started-phaseaxis-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/why-i-started-phaseaxis.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="why-i-started-phaseaxis-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">About PhaseAxis</div><h1>Why I Started PhaseAxis</h1>
+<p>One electrode led me from neuroscience to mechanics and immunology. Where will your question take you?</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Special · 1:36</strong></div>
+<div class="screen">
+<video controls data-film="special" playsinline preload="none" poster="media/special/cover-16x9.en.webp" aria-label="Why I Started PhaseAxis" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/special/6822200f0dd41b62c00d5db228b2b9dd943b0385687bec8f4ea351f40908e846/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/special/en.vtt?v=ad5bca3817ea4c1b">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/special/zh-Hans.vtt?v=ad5bca3817ea4c1b">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/special/zh-en.vtt?v=ad5bca3817ea4c1b">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Following a question</button><button type="button" data-time="10"><time datetime="PT10S">0:10</time>My starting point</button><button type="button" data-time="20"><time datetime="PT20S">0:20</time>A flexible electrode</button><button type="button" data-time="32"><time datetime="PT32S">0:32</time>What about the cells?</button><button type="button" data-time="46"><time datetime="PT46S">0:46</time>How hard is a cell pulling?</button><button type="button" data-time="64"><time datetime="PT64S">1:04</time>Learning in public</button><button type="button" data-time="75"><time datetime="PT75S">1:15</time>Your question</button><button type="button" data-time="85"><time datetime="PT85S">1:25</time>Nice to meet you</button><button type="button" data-time="89"><time datetime="PT89S">1:29</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/special/6822200f0dd41b62c00d5db228b2b9dd943b0385687bec8f4ea351f40908e846/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Following a question</a><a href="#part-2"><span>02</span>My starting point</a><a href="#part-3"><span>03</span>A flexible electrode</a><a href="#part-4"><span>04</span>What about the cells?</a><a href="#part-5"><span>05</span>How hard is a cell pulling?</a><a href="#part-6"><span>06</span>Learning in public</a><a href="#part-7"><span>07</span>Your question</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Following a question</h2><p>I’m shukaiCAO. I started PhaseAxis to make it easier to step into an unfamiliar field and keep following a question that matters to you.</p></div>
+<figure><img src="media/special/trap.webp" loading="lazy" width="1440" height="810" alt="Light focused on a glass bead in water, from Film 19.">
+<figcaption>Light focused on a glass bead in water, from Film 19.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>My starting point</h2><p>My dream is to help build brain–computer interfaces. While studying sleep in mice, I used electrodes to record electrical activity in the brain. I found myself wondering what happens to the brain when an electrode goes in.</p></div>
+<figure><img src="media/special/recording.webp" loading="lazy" width="1440" height="810" alt="Illustrative EEG trace. The waveform does not identify a sleep stage.">
+<figcaption>Illustrative EEG trace. The waveform does not identify a sleep stage.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>A flexible electrode</h2><p>I designed a thin-film electrode with three winding tracks. To explore how it bends, I fixed one edge in a computer model and prescribed a small displacement at the three tips. That took me from neuroscience into mechanics.</p></div>
+<figure><img src="media/special/electrode.webp" loading="lazy" width="1440" height="810" alt="My finite element model. The three tips move 1 μm in the simulation. Displacements are magnified 300 times for visibility.">
+<figcaption>My finite element model. The three tips move 1 μm in the simulation. Displacements are magnified 300 times for visibility.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>What about the cells?</h2><p>Then I wondered how microglia, immune cells in the brain, respond to an implant over time. In a separate study in mice, Kozai and colleagues observed processes reaching toward a silicon probe soon after insertion. I had reached immunology without leaving the tip of an electrode.</p></div>
+<figure><img src="media/special/glia.webp" loading="lazy" width="1440" height="810" alt="A reconstruction based on Kozai et al. (2012). The silicon probe in this study differs from my thin-film design.">
+<figcaption>A reconstruction based on Kozai et al. (2012). The silicon probe in this study differs from my thin-film design.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>How hard is a cell pulling?</h2><p>When I read about an unfamiliar experiment, I try to play it out in my head. Take the flexible posts in the work of Tan and colleagues. Watch one tip move away from its resting position. Within the linear range, multiplying that sideways displacement by the calibrated stiffness gives an estimate of the lateral force on that post.</p></div>
+<figure><img src="media/special/posts.webp" loading="lazy" width="1440" height="810" alt="The outlines mark the resting positions of the post tips. Deflections are exaggerated.">
+<figcaption>The outlines mark the resting positions of the post tips. Deflections are exaggerated.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Learning in public</h2><p>AI makes it easier for me to turn the experiment I picture into an animation I can share while I learn. That is how PhaseAxis began.</p></div>
+<figure><img src="media/special/sharing.webp" loading="lazy" width="1440" height="810" alt="From an experiment to a film. The illustrated page features Film 21.">
+<figcaption>From an experiment to a film. The illustrated page features Film 21.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Your question</h2><p>What’s the question you’d love to answer? I hope the boundaries between disciplines never become the boundaries of your dreams.</p></div>
+</section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/23075490/">Kozai et al. · Microglial response</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC149857/">Tan et al. · Traction forces</a></li><li><a href="https://doi.org/10.1364/OL.11.000288">Ashkin et al. · Optical trap</a></li><li><a href="https://doi.org/10.1038/312237a0">Mitchison & Kirschner · Microtubule dynamics</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How does the sodium–potassium pump work?</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="why-i-started-phaseaxis.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
