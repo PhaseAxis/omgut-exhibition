@@ -2,6 +2,8 @@
 <html lang="zh-Hans" id="top">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>肌球蛋白 V 怎样搬运货物？ · PhaseAxis</title>
 <meta name="description" content="同一个马达，量它整体前进的距离，一步约 36 纳米。只盯着一个头看，一步却能跨出约 72 纳米。差别出在哪里？">
@@ -53,6 +55,14 @@
   for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
     document.addEventListener(type, stop, {once:true, capture:true, passive:true});
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
   function setLinks() {
     const toggle = document.querySelector('.language');
     const auto = document.querySelector('.auto-language');
@@ -193,8 +203,8 @@
 <figure><img src="media/shu15/tag.webp" loading="lazy" width="1440" height="810" alt="紫头迈步时，红头上的标记留在原位。">
 <figcaption>紫头迈步时，红头上的标记留在原位。</figcaption></figure><h2>一趟能走多远？</h2><p>一次结合就能连续走多步，这种能力叫作持续运动性。连接处有柔性，囊泡的位置可以在马达行进路线附近波动。马达完全脱离轨道，这一趟也就结束了。</p>
 <figure><img src="media/shu15/run.webp" loading="lazy" width="1440" height="810" alt="连续迈步使囊泡向正端移动。">
-<figcaption>连续迈步使囊泡向正端移动。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/23072">Processivity</a></li><li><a href="https://doi.org/10.1126/science.1084398">Single fluorophore tracking</a></li><li><a href="https://doi.org/10.1038/nsmb1206">Free head dynamics</a></li><li><a href="https://doi.org/10.1038/nature07188">Nucleotide exchange</a></li><li><a href="https://www.rcsb.org/structure/7PM5">RCSB PDB · 7PM5</a></li><li><a href="https://www.rcsb.org/structure/8F8P">RCSB PDB · 8F8P</a></li><li><a href="https://www.rcsb.org/structure/8F8Q">RCSB PDB · 8F8Q</a></li><li><a href="https://www.rcsb.org/structure/2IX7">RCSB PDB · 2IX7</a></li><li><a href="https://www.rcsb.org/structure/4J5L">RCSB PDB · 4J5L</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="microtubule-dynamics-zh.html">微管为什么会突然缩短？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<figcaption>连续迈步使囊泡向正端移动。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/23072">Processivity</a></li><li><a href="https://doi.org/10.1126/science.1084398">Single fluorophore tracking</a></li><li><a href="https://doi.org/10.1038/nsmb1206">Free head dynamics</a></li><li><a href="https://doi.org/10.1038/nature07188">Nucleotide exchange</a></li><li><a href="https://www.rcsb.org/structure/7PM5">RCSB PDB · 7PM5</a></li><li><a href="https://www.rcsb.org/structure/8F8P">RCSB PDB · 8F8P</a></li><li><a href="https://www.rcsb.org/structure/8F8Q">RCSB PDB · 8F8Q</a></li><li><a href="https://www.rcsb.org/structure/2IX7">RCSB PDB · 2IX7</a></li><li><a href="https://www.rcsb.org/structure/4J5L">RCSB PDB · 4J5L</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="microtubule-dynamics-zh.html">微管为什么会突然缩短？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
 <div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
 <h2 id="support-title">微信支持枢</h2>
 <p>谢谢你支持我制作下一期科普动画。</p>

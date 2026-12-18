@@ -2,6 +2,8 @@
 <html lang="zh-Hans" id="top">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhaseAxis · 图解生命科学</title>
 <meta name="description" content="跟随 PhaseAxis 的图文与短片，走进细胞内部，看看生命如何运转。">
@@ -53,6 +55,14 @@
   for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
     document.addEventListener(type, stop, {once:true, capture:true, passive:true});
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
   function setLinks() {
     const toggle = document.querySelector('.language');
     const auto = document.querySelector('.auto-language');
@@ -261,9 +271,9 @@
 <p>一个蛋白质怎样把离子送过细胞膜，又不在膜上留下一个洞？PhaseAxis 的每篇故事都从这样的疑问出发。跟着短片看清过程，再从文末的研究资料继续探索。</p></div>
 <div id="author" class="profile"><img src="shu.svg" alt="" width="72" height="72">
 <div><span>作者与创办人</span><strong>曹枢楷</strong>
-<a href="mailto:shukaic@outlook.com">shukaic@outlook.com</a><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
+<a href="mailto:shukaic@outlook.com">shukaic@outlook.com</a><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
-</div></section></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+</div></section></main><dialog id="wechat" aria-labelledby="support-title">
 <div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
 <h2 id="support-title">微信支持枢</h2>
 <p>谢谢你支持我制作下一期科普动画。</p>

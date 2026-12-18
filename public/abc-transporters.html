@@ -2,6 +2,8 @@
 <html lang="en" id="top">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How do ABC transporters set direction? · PhaseAxis</title>
 <meta name="description" content="One pump sends drugs out of a cell. Another brings sugar in. Both bind ATP on the same side of the membrane. What sets the direction?">
@@ -53,6 +55,14 @@
   for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
     document.addEventListener(type, stop, {once:true, capture:true, passive:true});
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
   function setLinks() {
     const toggle = document.querySelector('.language');
     const auto = document.querySelector('.auto-language');

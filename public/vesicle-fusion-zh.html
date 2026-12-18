@@ -2,6 +2,8 @@
 <html lang="zh-Hans" id="top">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>囊泡如何找到目标膜，又如何与它融合？ · PhaseAxis</title>
 <meta name="description" content="囊泡几乎贴上了内质网，里面的蛋白质能过去了吗？跟住一颗脂质和一个蛋白质，你会发现它们能通过的时间并不相同。">
@@ -53,6 +55,14 @@
   for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
     document.addEventListener(type, stop, {once:true, capture:true, passive:true});
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
   function setLinks() {
     const toggle = document.querySelector('.language');
     const auto = document.querySelector('.auto-language');
@@ -195,8 +205,8 @@
 <figure><img src="media/shu09/pore.webp" loading="lazy" width="1440" height="810" alt="融合孔连通两个腔室。">
 <figcaption>融合孔连通两个腔室。</figcaption></figure><h2>用 ATP 拆开螺旋束</h2><p>融合后，原先分属两张膜的锚点落在同一张膜上，这时称为 cis 状态。螺旋束相当稳定，α-SNAP 帮助招募 NSF，后者利用 ATP 水解来拆开复合物。由此释放的 SNARE 可以参加下一轮运输。NSF 和 α-SNAP 的排布参考神经元复合物 6MDM，内质网膜锚的位置和拆解动作是教学示意。</p>
 <figure><img src="media/shu09/reset.webp" loading="lazy" width="1440" height="810" alt="NSF、α-SNAP 与 cis 复合物。">
-<figcaption>NSF、α-SNAP 与 cis 复合物。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/30846601/">KDEL receptor</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/19758564/">Dsl1 and COPI</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/19369418/">NRZ and syntaxin 18</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/18834646/">ER SNAREs</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/22903523/">SNARE zippering</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12414697/">Hemifusion</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30198481/">NSF and α-SNAP</a></li><li><a href="https://www.rcsb.org/structure/5E84">RCSB PDB · 5E84</a></li><li><a href="https://www.rcsb.org/structure/6I6H">RCSB PDB · 6I6H</a></li><li><a href="https://www.rcsb.org/structure/6I6B">RCSB PDB · 6I6B</a></li><li><a href="https://www.rcsb.org/structure/5NZR">RCSB PDB · 5NZR</a></li><li><a href="https://www.rcsb.org/structure/8EKI">RCSB PDB · 8EKI</a></li><li><a href="https://www.rcsb.org/structure/1SFC">RCSB PDB · 1SFC</a></li><li><a href="https://www.rcsb.org/structure/6MDM">RCSB PDB · 6MDM</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="lysosomal-enzyme-sorting-zh.html">溶酶体里的酶是怎样被送到目的地的？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<figcaption>NSF、α-SNAP 与 cis 复合物。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/30846601/">KDEL receptor</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/19758564/">Dsl1 and COPI</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/19369418/">NRZ and syntaxin 18</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/18834646/">ER SNAREs</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/22903523/">SNARE zippering</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12414697/">Hemifusion</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30198481/">NSF and α-SNAP</a></li><li><a href="https://www.rcsb.org/structure/5E84">RCSB PDB · 5E84</a></li><li><a href="https://www.rcsb.org/structure/6I6H">RCSB PDB · 6I6H</a></li><li><a href="https://www.rcsb.org/structure/6I6B">RCSB PDB · 6I6B</a></li><li><a href="https://www.rcsb.org/structure/5NZR">RCSB PDB · 5NZR</a></li><li><a href="https://www.rcsb.org/structure/8EKI">RCSB PDB · 8EKI</a></li><li><a href="https://www.rcsb.org/structure/1SFC">RCSB PDB · 1SFC</a></li><li><a href="https://www.rcsb.org/structure/6MDM">RCSB PDB · 6MDM</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="lysosomal-enzyme-sorting-zh.html">溶酶体里的酶是怎样被送到目的地的？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
 <div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
 <h2 id="support-title">微信支持枢</h2>
 <p>谢谢你支持我制作下一期科普动画。</p>

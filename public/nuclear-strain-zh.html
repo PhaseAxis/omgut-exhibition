@@ -2,6 +2,8 @@
 <html lang="zh-Hans" id="top">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>拉伸细胞，细胞核为什么也会变形？ · PhaseAxis</title>
 <meta name="description" content="拉开细胞脚下的薄膜，核两端的金点也跟着分开。薄膜碰不到细胞核，力是怎么传进去的？从一条蛋白链搭起中间丝，再跟着这根丝穿过核膜上的连接。">
@@ -53,6 +55,14 @@
   for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
     document.addEventListener(type, stop, {once:true, capture:true, passive:true});
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
   function setLinks() {
     const toggle = document.querySelector('.language');
     const auto = document.querySelector('.auto-language');
@@ -211,8 +221,8 @@
 <figure><img src="media/shu20/strain.webp" loading="lazy" width="1440" height="810" alt="两组薄膜都拉长 20%，核轮廓只示意观察到的趋势。">
 <figcaption>两组薄膜都拉长 20%，核轮廓只示意观察到的趋势。</figcaption></figure><h2>回到最初的金点</h2><p>注意，细胞核仍有一些变形。竞争片段影响多种连接，这个实验无法单独算出波形蛋白的贡献。再看开头那两个金点。蛋白链配对，组装成长丝，再经一系列连接接到核内的网。这就是细胞外的拉力能改变细胞核形状的一条途径。双色实验检验长丝如何接长，核周定位实验检验锚定，拉伸实验检验力学耦联。三组实验各自回答了问题的一部分。</p>
 <figure><img src="media/shu20/return.webp" loading="lazy" width="1440" height="810" alt="两个金点沿拉伸方向分开。">
-<figcaption>两个金点沿拉伸方向分开。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/s41594-024-01261-2">Eibauer et al. · Vimentin architecture</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30191240/">Salt and lateral assembly</a></li><li><a href="https://doi.org/10.1371/journal.pone.0019202">Winheim et al. · Two colors, Fig. 8</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/23761073/">Ketema et al. · Nesprin-3</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3143636/">Lombardi et al. · Substrate stretch, Fig. 4</a></li><li><a href="https://www.rcsb.org/structure/9A3R">PDB 9A3R · Vimentin</a></li><li><a href="https://www.rcsb.org/structure/4DXR">PDB 4DXR · SUN2–KASH1</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<figcaption>两个金点沿拉伸方向分开。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/s41594-024-01261-2">Eibauer et al. · Vimentin architecture</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30191240/">Salt and lateral assembly</a></li><li><a href="https://doi.org/10.1371/journal.pone.0019202">Winheim et al. · Two colors, Fig. 8</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/23761073/">Ketema et al. · Nesprin-3</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3143636/">Lombardi et al. · Substrate stretch, Fig. 4</a></li><li><a href="https://www.rcsb.org/structure/9A3R">PDB 9A3R · Vimentin</a></li><li><a href="https://www.rcsb.org/structure/4DXR">PDB 4DXR · SUN2–KASH1</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="sodium-potassium-pump-zh.html">钠钾泵如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
 <div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
 <h2 id="support-title">微信支持枢</h2>
 <p>谢谢你支持我制作下一期科普动画。</p>

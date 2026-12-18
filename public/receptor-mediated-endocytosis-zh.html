@@ -2,6 +2,8 @@
 <html lang="zh-Hans" id="top">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>受体介导的内吞作用如何挑选货物？ · PhaseAxis</title>
 <meta name="description" content="携带铁的蛋白质在细胞外，负责收集它的装置在细胞内。沿着一条跨膜受体，看这两侧如何配合。">
@@ -53,6 +55,14 @@
   for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
     document.addEventListener(type, stop, {once:true, capture:true, passive:true});
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
   function setLinks() {
     const toggle = document.querySelector('.language');
     const auto = document.querySelector('.auto-language');
@@ -195,8 +205,8 @@
 <figure><img src="media/shu12/return.webp" loading="lazy" width="1440" height="810" alt="低 pH 下，去铁转铁蛋白仍与受体结合。">
 <figcaption>低 pH 下，去铁转铁蛋白仍与受体结合。</figcaption></figure><h2>长得像，支架却不同</h2><p>膜小窝也是质膜上的凹陷。这里展示的盘状复合物由 11 个小窝蛋白 1 分子组成。并排展示两种凹陷是为了比较支架，本片追踪的转铁蛋白受体走的是网格蛋白途径。</p>
 <figure><img src="media/shu12/caveola.webp" loading="lazy" width="1440" height="810" alt="网格蛋白包被窝与膜小窝的支架不同。">
-<figcaption>网格蛋白包被窝与膜小窝的支架不同。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/2257624/">Receptor signal</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12086608/">AP-2 core</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/20603002/">Adaptor opening</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15450295/">Constriction</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/11683998/">Uncoating</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/6300903/">Transferrin recycling</a></li><li><a href="https://www.rcsb.org/structure/3S9L">RCSB PDB · 3S9L</a></li><li><a href="https://www.rcsb.org/structure/2VGL">RCSB PDB · 2VGL</a></li><li><a href="https://www.rcsb.org/structure/2XA7">RCSB PDB · 2XA7</a></li><li><a href="https://www.rcsb.org/structure/1BPO">RCSB PDB · 1BPO</a></li><li><a href="https://www.rcsb.org/structure/6DLV">RCSB PDB · 6DLV</a></li><li><a href="https://www.rcsb.org/structure/7SC0">RCSB PDB · 7SC0</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="actin-dynamics-zh.html">肌动蛋白如何组装，又怎样不断更新？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<figcaption>网格蛋白包被窝与膜小窝的支架不同。</figcaption></figure><aside><h2>来源与延伸阅读</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/2257624/">Receptor signal</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12086608/">AP-2 core</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/20603002/">Adaptor opening</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15450295/">Constriction</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/11683998/">Uncoating</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/6300903/">Transferrin recycling</a></li><li><a href="https://www.rcsb.org/structure/3S9L">RCSB PDB · 3S9L</a></li><li><a href="https://www.rcsb.org/structure/2VGL">RCSB PDB · 2VGL</a></li><li><a href="https://www.rcsb.org/structure/2XA7">RCSB PDB · 2XA7</a></li><li><a href="https://www.rcsb.org/structure/1BPO">RCSB PDB · 1BPO</a></li><li><a href="https://www.rcsb.org/structure/6DLV">RCSB PDB · 6DLV</a></li><li><a href="https://www.rcsb.org/structure/7SC0">RCSB PDB · 7SC0</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="actin-dynamics-zh.html">肌动蛋白如何组装，又怎样不断更新？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
 <div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
 <h2 id="support-title">微信支持枢</h2>
 <p>谢谢你支持我制作下一期科普动画。</p>

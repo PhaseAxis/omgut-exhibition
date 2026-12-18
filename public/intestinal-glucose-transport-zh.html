@@ -2,6 +2,8 @@
 <html lang="zh-Hans" id="top">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>葡萄糖怎样从小肠进入血液？ · PhaseAxis</title>
 <meta name="description" content="小肠吸收葡萄糖，靠的是一台远在细胞另一侧的钠钾泵。它从不接触葡萄糖，怎么能帮糖进入细胞？">
@@ -53,6 +55,14 @@
   for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
     document.addEventListener(type, stop, {once:true, capture:true, passive:true});
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
   function setLinks() {
     const toggle = document.querySelector('.language');
     const auto = document.querySelector('.auto-language');
@@ -194,8 +204,8 @@
 <figure><img src="media/shu02/capillary.webp" loading="lazy" width="1440" height="810" alt="葡萄糖已进入毛细血管，与右侧吸收细胞之间隔着血管壁和组织间隙。">
 <figcaption>吸收细胞与毛细血管之间的浅色区域含有组织液。高亮的葡萄糖已进入血浆。</figcaption></figure><h2>如果钠钾泵停了呢？</h2><p>数一数，SGLT1 完成三轮耦联转运，带进三个葡萄糖和六个 Na⁺。钠钾泵转两轮，正好能把六个 Na⁺ 再送出去。这个算法只核对了两条通路的 Na⁺ 收支。细胞里还有其他离子流动和耗能过程，不能据此推算吸收每个葡萄糖的全部 ATP 成本。</p><p>如果钠钾泵突然停下，已经建立的梯度还能暂时驱动摄取。随着胞内 Na⁺ 积累、膜电位改变，驱动力才逐渐减弱。这也解释了为什么泵从不接触葡萄糖，却能影响远在细胞另一侧的糖吸收。</p>
 <h2>怎样读这些分子特写</h2><p>影片对齐了三份人源 SGLT1 结构。7WMV 由抑制剂稳定在外向开放态，7YNI 是结合糖类似物的闭塞态，7SL8 提供朝内构象的参照。7YNI 中没有直接分辨出两个 Na⁺，片中用示意位置标出它们。结构之间的连续动作展示一种可能的转换过程。</p><p>GLUT2 的镜头借助同家族 GLUT1 和 GLUT3 的结构，解释结合位点如何交替开放。画面体现的是家族共有的机制，不能当作对人源 GLUT2 运动轨迹的直接测量。</p>
-<aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1007/s00424-020-02439-5">Koepsell · Glucose transporters in the small intestine in health and disease</a></li><li><a href="https://doi.org/10.1152/physrev.00055.2009">Wright, Loo &amp; Hirayama · Biology of human sodium glucose transporters</a></li><li><a href="https://doi.org/10.1016/S0006-3495(95)80110-4">Chen et al. · Sodium-to-glucose coupling in SGLT1</a></li><li><a href="https://doi.org/10.1038/s41467-023-38720-1">Cui et al. · SGLT1 gate closure, figures 2–4</a></li><li><a href="https://www.rcsb.org/structure/7WMV">RCSB PDB · SGLT1 · 7WMV</a></li><li><a href="https://www.rcsb.org/structure/7YNI">RCSB PDB · SGLT1 · 7YNI</a></li><li><a href="https://www.rcsb.org/structure/7SL8">RCSB PDB · SGLT1 · 7SL8</a></li><li><a href="https://doi.org/10.1152/ajpendo.00712.2009">Thorens &amp; Mueckler · Glucose transporters in the 21st century</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat" onclick="document.getElementById('wechat').showModal()">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="atp-synthase-zh.html">ATP 合酶如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title" onclick="if(event.target===this) this.close()">
+<aside><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1007/s00424-020-02439-5">Koepsell · Glucose transporters in the small intestine in health and disease</a></li><li><a href="https://doi.org/10.1152/physrev.00055.2009">Wright, Loo &amp; Hirayama · Biology of human sodium glucose transporters</a></li><li><a href="https://doi.org/10.1016/S0006-3495(95)80110-4">Chen et al. · Sodium-to-glucose coupling in SGLT1</a></li><li><a href="https://doi.org/10.1038/s41467-023-38720-1">Cui et al. · SGLT1 gate closure, figures 2–4</a></li><li><a href="https://www.rcsb.org/structure/7WMV">RCSB PDB · SGLT1 · 7WMV</a></li><li><a href="https://www.rcsb.org/structure/7YNI">RCSB PDB · SGLT1 · 7YNI</a></li><li><a href="https://www.rcsb.org/structure/7SL8">RCSB PDB · SGLT1 · 7SL8</a></li><li><a href="https://doi.org/10.1152/ajpendo.00712.2009">Thorens &amp; Mueckler · Glucose transporters in the 21st century</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button><a class="read" href="atp-synthase-zh.html">ATP 合酶如何工作？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
 <div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
 <h2 id="support-title">微信支持枢</h2>
 <p>谢谢你支持我制作下一期科普动画。</p>
