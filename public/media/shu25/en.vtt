@@ -1,189 +1,349 @@
 WEBVTT
 
 1
-00:00:00.510 --> 00:00:04.415
-Follow the white blood cell closest to the vessel wall.
+00:00:00.510 --> 00:00:03.145
+Watch the red cells sweep past.
 
 2
-00:00:04.430 --> 00:00:07.005
-It's rolling. Now it stops.
+00:00:03.160 --> 00:00:06.705
+One white blood cell is moving much more slowly.
 
 3
-00:00:07.020 --> 00:00:09.245
-Red blood cells keep streaming past.
+00:00:06.720 --> 00:00:09.635
+Look at the patch of vessel wall just beneath it.
 
 4
-00:00:09.260 --> 00:00:11.870
-What's holding this cell in place?
+00:00:09.650 --> 00:00:12.810
+How can the cell hang on and still move forward?
 
 5
-00:00:13.230 --> 00:00:15.425
-This cell is a neutrophil.
+00:00:14.170 --> 00:00:15.955
+This is a neutrophil.
 
 6
-00:00:15.440 --> 00:00:18.525
-On the inflamed vessel wall, P-selectin
+00:00:15.970 --> 00:00:19.545
+Through the cutaway, you can see one nucleus with several lobes.
 
 7
-00:00:18.540 --> 00:00:23.445
-can catch a molecule called PSGL-1 on its surface.
+00:00:19.560 --> 00:00:21.965
+The little packets around it are granules.
 
 8
-00:00:23.460 --> 00:00:27.560
-Watch what happens to that point of contact as the cell turns.
+00:00:21.980 --> 00:00:24.685
+Now follow the outline of the cell.
 
 9
-00:00:28.370 --> 00:00:30.465
-Flow pushes the cell forward.
+00:00:24.700 --> 00:00:29.070
+Its membrane rises into tiny projections called microvilli.
 
 10
-00:00:30.480 --> 00:00:32.805
-Near the back, old bonds come apart.
+00:00:29.880 --> 00:00:32.265
+Here comes a microvillus at the front.
 
 11
-00:00:32.820 --> 00:00:36.705
-Near the front, fresh parts of the cell come within reach.
+00:00:32.280 --> 00:00:36.745
+At its tip, a molecule called PSGL-1 reaches into the gap.
 
 12
-00:00:36.720 --> 00:00:38.605
-New bonds can form there.
+00:00:36.760 --> 00:00:41.085
+On the inflamed vessel wall, P-selectin reaches up to meet it.
 
 13
-00:00:38.620 --> 00:00:41.490
-The cell keeps rolling along the wall.
+00:00:41.100 --> 00:00:44.880
+For a moment, the two surfaces are connected.
 
 14
-00:00:42.300 --> 00:00:45.915
-If a bond can hold a cell against flowing liquid,
+00:00:45.690 --> 00:00:47.675
+Look at the two ends that touch.
 
 15
-00:00:45.930 --> 00:00:49.235
-can it also catch a cell rushing past?
+00:00:47.690 --> 00:00:53.035
+A groove on P-selectin fits part of the protein and its attached sugar chain.
 
 16
-00:00:49.250 --> 00:00:51.425
-Michael Lawrence and Timothy Springer
+00:00:53.050 --> 00:00:55.465
+The shapes here come from a crystal structure.
 
 17
-00:00:51.440 --> 00:00:54.850
-separated those two jobs in a flow chamber.
+00:00:55.480 --> 00:00:59.500
+The long stalks show how those ends reach across the gap.
 
 18
-00:00:55.660 --> 00:01:00.155
-They built an artificial membrane on the floor of the chamber.
+00:01:00.310 --> 00:01:03.485
+Keep your eye on the base of that P-selectin.
 
 19
-00:01:00.170 --> 00:01:03.715
-With ICAM-1 alone, even activated neutrophils
+00:01:03.500 --> 00:01:06.725
+It stays put as the cell moves to the right.
 
 20
-00:01:03.730 --> 00:01:07.325
-had trouble attaching at the flow rates they tested.
+00:01:06.740 --> 00:01:09.955
+The tip of the microvillus lags behind.
 
 21
-00:01:07.340 --> 00:01:09.535
-Give them time to make contact first,
+00:01:09.970 --> 00:01:13.260
+At the back, the connection comes under tension.
 
 22
-00:01:09.550 --> 00:01:12.490
-and they could hold on when flow resumed.
+00:01:14.070 --> 00:01:18.165
+When the bond breaks, the stretched projection can recoil.
 
 23
-00:01:13.300 --> 00:01:17.735
-With P-selectin on the surface, moving cells could attach.
+00:01:18.180 --> 00:01:22.255
+Farther ahead, another microvillus has already made contact.
 
 24
-00:01:17.750 --> 00:01:20.335
-But look where each cell is a moment later.
+00:01:22.270 --> 00:01:24.615
+Overlapping contacts slow the cell down
 
 25
-00:01:20.350 --> 00:01:24.330
-It's farther downstream. The cells are rolling.
+00:01:24.630 --> 00:01:27.380
+while the flow keeps turning it forward.
 
 26
-00:01:25.140 --> 00:01:28.525
-Now put both proteins on the same membrane.
+00:01:28.190 --> 00:01:30.595
+How could you see underneath a rolling cell?
 
 27
-00:01:28.540 --> 00:01:31.305
-Let neutrophils roll for three minutes.
+00:01:30.610 --> 00:01:32.775
+One team put P-selectin on glass
 
 28
-00:01:31.320 --> 00:01:34.245
-Then send a chemical signal through the chamber,
+00:01:32.790 --> 00:01:35.725
+and watched mouse neutrophils roll across it.
 
 29
-00:01:34.260 --> 00:01:37.745
-a small peptide called fMLP.
+00:01:35.740 --> 00:01:39.930
+They sent light through the glass at a steep angle to the normal.
 
 30
-00:01:37.760 --> 00:01:40.700
-Start the clock when it reaches the cells.
+00:01:41.290 --> 00:01:45.095
+The beam reflects back into the glass.
 
 31
-00:01:42.060 --> 00:01:46.195
-Within thirty seconds, the average rolling speed had begun to fall.
+00:01:45.110 --> 00:01:48.355
+A thin field of light extends into the liquid.
 
 32
-00:01:46.210 --> 00:01:49.405
-By five minutes, almost all the cells had stopped.
+00:01:48.370 --> 00:01:50.765
+It fades rapidly with distance.
 
 33
-00:01:49.420 --> 00:01:50.835
-Watch the order.
+00:01:50.780 --> 00:01:53.745
+The closer a fluorescent label comes to the glass,
 
 34
-00:01:50.850 --> 00:01:54.305
-A cell could stop while it was still round.
+00:01:53.760 --> 00:01:56.110
+the more strongly it can glow.
 
 35
-00:01:54.320 --> 00:01:56.480
-Then it spread out.
+00:01:56.920 --> 00:02:00.055
+After calibration, the team could estimate distances.
 
 36
-00:01:57.290 --> 00:02:00.435
-In a vessel, neutrophils can pick up signals
+00:02:00.070 --> 00:02:04.515
+Near the front, microvillus tips were about seventy nanometers away.
 
 37
-00:02:00.450 --> 00:02:02.925
-from chemokines displayed on the lining.
+00:02:04.530 --> 00:02:07.145
+Under the middle, they came closer.
 
 38
-00:02:02.940 --> 00:02:05.195
-Those signals travel into the cell
+00:02:07.160 --> 00:02:09.810
+Near the back, the gap widened again.
 
 39
-00:02:05.210 --> 00:02:09.010
-and change how its integrins bind on the outside.
+00:02:11.170 --> 00:02:15.605
+That pattern fits a contact that stretches before release.
 
 40
-00:02:10.370 --> 00:02:14.205
-One of those integrins is LFA-1.
+00:02:15.620 --> 00:02:18.225
+The microscope measured fluorescence.
 
 41
-00:02:14.220 --> 00:02:18.105
-It can grip ICAM-1 on the lining.
+00:02:18.240 --> 00:02:21.355
+The forces on individual bonds had to be inferred.
 
 42
-00:02:18.120 --> 00:02:20.715
-As more of these contacts bear the load,
+00:02:21.370 --> 00:02:24.670
+So what turns rolling into a stop?
 
 43
-00:02:20.730 --> 00:02:24.840
-the neutrophil can come to a stop even as blood flows past.
+00:02:25.480 --> 00:02:28.955
+In a different experiment, Michael Lawrence and Timothy Springer
 
 44
-00:02:25.650 --> 00:02:29.065
-Rolling gives the cell time to sample local signals.
+00:02:28.970 --> 00:02:31.525
+passed neutrophils through a narrow channel.
 
 45
-00:02:29.080 --> 00:02:31.425
-Firm adhesion gives it a foothold.
+00:02:31.540 --> 00:02:34.525
+They built an artificial membrane on the lower plate.
 
 46
-00:02:31.440 --> 00:02:33.895
-From here, it can crawl along the lining
+00:02:34.540 --> 00:02:37.920
+They could choose which proteins to put in it.
 
 47
-00:02:33.910 --> 00:02:36.920
-and find a place to cross into the tissue.
+00:02:39.280 --> 00:02:41.735
+Start with ICAM-1 alone.
+
+48
+00:02:41.750 --> 00:02:45.515
+Activated neutrophils have integrins that can bind it.
+
+49
+00:02:45.530 --> 00:02:47.975
+Yet at the shear stresses tested here,
+
+50
+00:02:47.990 --> 00:02:51.030
+the flowing cells sailed right past.
+
+51
+00:02:52.390 --> 00:02:55.915
+Now give the cells time to settle onto the same surface.
+
+52
+00:02:55.930 --> 00:02:57.675
+Then restart the flow.
+
+53
+00:02:57.690 --> 00:02:59.795
+The attached cells hold on.
+
+54
+00:02:59.810 --> 00:03:02.145
+A surface that can hold a cell securely
+
+55
+00:03:02.160 --> 00:03:05.320
+can still have trouble catching one in motion.
+
+56
+00:03:06.680 --> 00:03:10.365
+Replace ICAM-1 with P-selectin.
+
+57
+00:03:10.380 --> 00:03:13.765
+This time, the surface catches moving cells.
+
+58
+00:03:13.780 --> 00:03:17.375
+But watch a single cell against the marks on the glass.
+
+59
+00:03:17.390 --> 00:03:20.410
+It keeps rolling downstream.
+
+60
+00:03:21.770 --> 00:03:24.375
+Now put both proteins in the membrane.
+
+61
+00:03:24.390 --> 00:03:26.005
+After three minutes of rolling,
+
+62
+00:03:26.020 --> 00:03:30.455
+the researchers added a short peptide called fMLP.
+
+63
+00:03:30.470 --> 00:03:33.525
+It takes time to travel down the tubing.
+
+64
+00:03:33.540 --> 00:03:37.250
+They checked that delay with a dye in a separate run.
+
+65
+00:03:38.610 --> 00:03:41.855
+Start the clock when the stimulus reaches the cells.
+
+66
+00:03:41.870 --> 00:03:46.095
+Within thirty seconds, average rolling speed began to fall.
+
+67
+00:03:46.110 --> 00:03:49.315
+By five minutes, almost all the cells had stopped.
+
+68
+00:03:49.330 --> 00:03:52.985
+Look closely. A cell could stop while it was still round.
+
+69
+00:03:53.000 --> 00:03:55.070
+Spreading came later.
+
+70
+00:03:55.880 --> 00:03:59.525
+Back in the vessel, rolling gives the neutrophil time
+
+71
+00:03:59.540 --> 00:04:02.155
+to encounter chemokines on the lining.
+
+72
+00:04:02.170 --> 00:04:06.155
+Signals inside the cell change the way its integrins bind.
+
+73
+00:04:06.170 --> 00:04:10.300
+One of these integrins is called LFA-1.
+
+74
+00:04:11.110 --> 00:04:15.485
+An integrin can extend, bringing its head farther from the membrane.
+
+75
+00:04:15.500 --> 00:04:20.045
+Reaching farther and binding more tightly are separate changes.
+
+76
+00:04:20.060 --> 00:04:23.355
+In human neutrophils, rolling on selectins alone
+
+77
+00:04:23.370 --> 00:04:25.495
+could expose a marker of extension
+
+78
+00:04:25.510 --> 00:04:28.680
+without exposing a marker of high affinity.
+
+79
+00:04:29.490 --> 00:04:35.055
+Here, a domain in the head of LFA-1 grips ICAM-1.
+
+80
+00:04:35.070 --> 00:04:38.865
+At their interface, an oxygen on ICAM-1
+
+81
+00:04:38.880 --> 00:04:42.745
+helps coordinate a magnesium ion in the binding site.
+
+82
+00:04:42.760 --> 00:04:46.870
+This is one of the contacts that can help hold the cell.
+
+83
+00:04:47.680 --> 00:04:50.865
+Follow the same patch of wall again.
+
+84
+00:04:50.880 --> 00:04:53.875
+Short contacts let the neutrophil roll.
+
+85
+00:04:53.890 --> 00:04:56.725
+Now stronger attachments share the load.
+
+86
+00:04:56.740 --> 00:05:00.065
+Blood keeps moving. The cell stays here.
+
+87
+00:05:00.080 --> 00:05:04.820
+From here, it can crawl along the wall and find a way into the tissue.
