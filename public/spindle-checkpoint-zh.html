@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么一个动粒没接上，所有染色体都得等？ · PhaseAxis</title>
+<meta name="description" content="一条染色体偏在一旁。用激光只移除它的一个动粒，远处的姐妹染色单体会怎样？">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/spindle-checkpoint-zh.html">
+<meta property="og:title" content="为什么一个动粒没接上，所有染色体都得等？ · PhaseAxis">
+<meta property="og:description" content="一条染色体偏在一旁。用激光只移除它的一个动粒，远处的姐妹染色单体会怎样？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu29/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/spindle-checkpoint-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/spindle-checkpoint.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/spindle-checkpoint-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/spindle-checkpoint.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="spindle-checkpoint.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1><span>为什么</span>一个动粒没接上，所有染色体都得等？</h1>
+<p>一条染色体偏在一旁。用激光只移除它的一个动粒，远处的姐妹染色单体会怎样？</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 29 期 · 4:10</strong></div>
+<div class="screen">
+<video controls data-film="shu29" playsinline preload="none" poster="media/shu29/cover-16x9.zh-Hans.webp" aria-label="为什么一个动粒没接上，所有染色体都得等？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu29/9369d53444625fc02012b44c9c63ddbc3c0836711c7d1df446005e351c507437/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu29/en.vtt?v=38d26c69b86791bf">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu29/zh-Hans.vtt?v=38d26c69b86791bf" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu29/zh-en.vtt?v=38d26c69b86791bf">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>只剩一个空动粒</button><button type="button" data-time="35"><time datetime="PT35S">0:35</time>用激光移除最后的空动粒</button><button type="button" data-time="61"><time datetime="PT61S">1:01</time>两条染色体都只连向一极</button><button type="button" data-time="87"><time datetime="PT87S">1:27</time>磷酸化怎样招募蛋白</button><button type="button" data-time="102"><time datetime="PT102S">1:42</time>Mad2 怎样扣住 Cdc20</button><button type="button" data-time="113"><time datetime="PT113S">1:53</time>同一处接连组装抑制物</button><button type="button" data-time="127"><time datetime="PT127S">2:07</time>全细胞共用的分离调控系统</button><button type="button" data-time="156"><time datetime="PT156S">2:36</time>占住底物识别位点</button><button type="button" data-time="182"><time datetime="PT182S">3:02</time>最后一个动粒接上微管</button><button type="button" data-time="210"><time datetime="PT210S">3:30</time>解除黏连</button><button type="button" data-time="234"><time datetime="PT234S">3:54</time>文献与结构</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu29/9369d53444625fc02012b44c9c63ddbc3c0836711c7d1df446005e351c507437/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=8" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>只剩一个空动粒</a><a href="#part-2"><span>02</span>用激光移除最后的空动粒</a><a href="#part-3"><span>03</span>两条染色体都只连向一极</a><a href="#part-4"><span>04</span>磷酸化怎样招募蛋白</a><a href="#part-5"><span>05</span>Mad2 怎样扣住 Cdc20</a><a href="#part-6"><span>06</span>同一处接连组装抑制物</a><a href="#part-7"><span>07</span>全细胞共用的分离调控系统</a><a href="#part-8"><span>08</span>占住底物识别位点</a><a href="#part-9"><span>09</span>最后一个动粒接上微管</a><a href="#part-10"><span>10</span>解除黏连</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>只剩一个空动粒</h2><p>盯住中间这对姐妹染色单体。两边的微管都在拉，它们依然连在一起。让它们等待的原因，远在另一边。另一条染色体上，有一个连接位点还空着。这个位点叫动粒。一个动粒没接上，怎么能让整颗细胞里的姐妹染色单体都等着？这条染色体有两处引人注意。它偏离中央，还有一个动粒没接上微管。哪一点才关键？一束激光能把两者区分开。</p><p>纺锤体组装检查点可以推迟后期开始。抑制强度随未附着位点的数量与时机而变，单个位点的作用有条件限制。</p></div>
+<figure><img src="media/shu29/empty.webp" loading="lazy" width="1440" height="810" alt="只剩一个空动粒">
+<figcaption>上排这对姐妹染色单体只连向左极。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>用激光移除最后的空动粒</h2><p>里德和同事在显微镜下跟踪活细胞。他们瞄准最后一个未附着的动粒，只破坏了这个位点。现在看其他染色体。受照的染色体依然偏在一旁。其他染色体却在平均约二十分钟后开始分离。延迟信号的来源，就在这个微小位点或它附近。</p><p>Rieder 等人测得，从选择性消融到进入后期，间隔为 20 ± 2.5 分钟。动画只重建部分染色体，时间经过压缩。</p></div>
+<figure><img src="media/shu29/laser.webp" loading="lazy" width="1440" height="810" alt="用激光移除最后的空动粒">
+<figcaption>在 PtK1 细胞中，激光瞄准未附着的动粒。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>两条染色体都只连向一极</h2><p>再看一个对照。保留原来那个空着的动粒。破坏另一对姐妹染色单体上一个已附着的动粒。现在有两条染色体都只连向一极。第一条还留着一个空动粒。那个动粒接上后，细胞随后进入后期，尽管第二条染色体依然只连着一极。</p><p>第二组的 24 ± 1.5 分钟从原先那条单向附着的染色体获得双向附着算起。两组实验把信号定位在未附着动粒或其附近，分子身份来自另外的研究。</p></div>
+<figure><img src="media/shu29/control.webp" loading="lazy" width="1440" height="810" alt="两条染色体都只连向一极">
+<figcaption>上排保留一个空动粒，下排的对应位点已被移除。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>磷酸化怎样招募蛋白</h2><p>这个位点能送出什么？我们来看人细胞里的蛋白质。在未附着的动粒上，一种叫 Mps1 的酶添加磷酸基团，帮助招募一组蛋白质。</p><p>KNL1 的 MELT 基序被磷酸化后，能招募 Bub3–Bub1。后续磷酸化与招募帮助建立含 Mad1–Mad2 的催化平台。激酶结构域和酵母识别复合物取自不同结构。</p></div>
+<figure><img src="media/shu29/melt.webp" loading="lazy" width="1440" height="810" alt="磷酸化怎样招募蛋白">
+<figcaption>以酵母肽段为例，展示蛋白如何识别磷酸化位点。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Mad2 怎样扣住 Cdc20</h2><p>这组蛋白把两个伙伴带到了一起。Mad2 改变构象，扣住 Cdc20 的一小段肽链。请盯住这段被扣住的肽链。</p><p>结合在 Mad1 上的 Mad2 帮助另一份 Mad2 捕获 Cdc20。开放态和结合态来自不同的实验结构。</p></div>
+<figure><img src="media/shu29/capture.webp" loading="lazy" width="1440" height="810" alt="Mad2 怎样扣住 Cdc20">
+<figcaption>Cdc20 的肽段被 Mad2 改变构象的部分扣住。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>同一处接连组装抑制物</h2><p>另外两种蛋白加入，组成可移动的抑制复合物 MCC。看看原地留下了什么。这处组装平台可以再次工作。一份又一份抑制复合物陆续形成。</p><p>BubR1 和 Bub3 与 Mad2、Cdc20 共同组成有丝分裂检查点复合物。画面采用 5LCW 的已解析部分，其中没有解析出 Bub3。份数、运动及间隔为示意。</p></div>
+<figure><img src="media/shu29/reuse.webp" loading="lazy" width="1440" height="810" alt="同一处接连组装抑制物">
+<figcaption>催化平台留在原处，产物陆续离开。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>全细胞共用的分离调控系统</h2><p>它们能扩散出去，分别结合不同的靶分子。这些靶分子都是同一种酶复合物 APC/C。整颗细胞都依靠它们启动姐妹分离。仔细看，这里有两份 Cdc20。一份随抑制复合物而来，另一份原本就在酶上。原来那份帮助识别即将被降解的蛋白质。</p><p>受抑制的 APC/C 上有两份 Cdc20。一份由 MCC 带来，另一份原本帮助酶识别底物。连续生产能够补充周转中损失的抑制物，所以同一处动粒可以持续影响多个靶分子。</p></div>
+<figure><img src="media/shu29/shared.webp" loading="lazy" width="1440" height="810" alt="全细胞共用的分离调控系统">
+<figcaption>多份 MCC 分别抑制不同的 APC/C。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>占住底物识别位点</h2><p>看见底物通常停靠的位置了吗？抑制复合物里的 BubR1 占据了这里的识别位点。这样一来，安全蛋白就很难被标记并送去降解。这就解释了为什么远处的染色体也会等待。安全蛋白堵住了切割酶，也就是分离酶。整颗细胞里，维系姐妹染色单体的黏连结构都得以保留。</p><p>Hsl1 作为底物识别的结构参照。安全蛋白在另一种复合物里抑制分离酶。</p></div>
+<figure><img src="media/shu29/binding.webp" loading="lazy" width="1440" height="810" alt="占住底物识别位点">
+<figcaption>两份结构分别显示 Hsl1 和 BubR1 在底物受体上的结合。</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>最后一个动粒接上微管</h2><p>当最后一个动粒接上微管，会怎样？微管和 Mps1 会竞争动粒上的结合位置。随着酶逐渐失去立足点，新抑制复合物的产量下降。细胞一直在拆解已有的抑制复合物。现在补充变少，更多 APC/C 恢复工作。所以即使信号源关闭，细胞仍要等一段时间。</p><p>微管结合限制 Mps1 招募，已有的抑制复合物通过多条途径持续周转。实验测的是进入后期前的等待时间，无法直接读出 MCC 的半衰期。</p></div>
+<figure><img src="media/shu29/attach.webp" loading="lazy" width="1440" height="810" alt="最后一个动粒接上微管">
+<figcaption>微管附着后，新抑制物的供应下降。</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>解除黏连</h2><p>安全蛋白和周期蛋白 B 被标记并降解。分离酶解除抑制，切开黏连蛋白复合物的一个亚基。纺锤体终于能把姐妹染色单体拉开。还记得中间那对姐妹染色单体吗？一个空动粒就能持续给共用的调控系统补充抑制物。等供应减少，整个纺锤体上的姐妹染色单体就能一起分离。</p><p>APC/C 促进底物泛素化，底物随后由蛋白酶体降解。9HN5 中的失活分离酶结合 RAD21 片段，Arg172 后方肽键的断开另作示意。</p></div>
+<figure><img src="media/shu29/release.webp" loading="lazy" width="1440" height="810" alt="解除黏连">
+<figcaption>RAD21 与分离酶的结合态和切割示意。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/7642709/">Rieder et al. (1995) · Laser microsurgery</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26068855/">Hiruma et al. (2015) · Mps1</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/28102834/">Faesen et al. (2017) · MCC assembly</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/25092294/">Eytan et al. (2014) · MCC turnover</a></li><li><a href="https://doi.org/10.1038/ncb2842">Dick & Gerlich (2013) · Checkpoint strength</a></li><li><a href="https://www.rcsb.org/structure/3DBQ">PDB 3DBQ</a></li><li><a href="https://www.rcsb.org/structure/4BL0">PDB 4BL0</a></li><li><a href="https://www.rcsb.org/structure/1GO4">PDB 1GO4</a></li><li><a href="https://www.rcsb.org/structure/2V64">PDB 2V64</a></li><li><a href="https://www.rcsb.org/structure/5LCW">PDB 5LCW</a></li><li><a href="https://www.rcsb.org/structure/5G04">PDB 5G04</a></li><li><a href="https://www.rcsb.org/structure/7NJ1">PDB 7NJ1</a></li><li><a href="https://www.rcsb.org/structure/9HN5">PDB 9HN5</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="cleavage-furrow-position-zh.html"><span>接着看</span>
+<strong>分裂沟已经出现，还能换位置吗？</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="spindle-checkpoint.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
