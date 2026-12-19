@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Separating Sisters Get Them to Opposite Poles? · PhaseAxis</title>
+<meta name="description" content="Two centromeres have just moved apart. In a fly embryo, researchers could trigger that first movement and ask what it takes to finish the journey.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/sister-chromatid-separation.html">
+<meta property="og:title" content="Does Separating Sisters Get Them to Opposite Poles? · PhaseAxis">
+<meta property="og:description" content="Two centromeres have just moved apart. In a fly embryo, researchers could trigger that first movement and ask what it takes to finish the journey.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu29/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/sister-chromatid-separation.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/sister-chromatid-separation.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/sister-chromatid-separation-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/sister-chromatid-separation.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="sister-chromatid-separation-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Does Separating Sisters Get Them to Opposite Poles?</h1>
+<p>Two centromeres have just moved apart. In a fly embryo, researchers could trigger that first movement and ask what it takes to finish the journey.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 29 · 5:46</strong></div>
+<div class="screen">
+<video controls data-film="shu29" playsinline preload="none" poster="media/shu29/cover-16x9.en.webp" aria-label="Does Separating Sisters Get Them to Opposite Poles?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu29/ede4641a362f56c5d5a7e5f4f7a85b14715128d5fd199100f3535426e0642359/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu29/en.vtt?v=3994081dfbfef7a4">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu29/zh-Hans.vtt?v=3994081dfbfef7a4">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu29/zh-en.vtt?v=3994081dfbfef7a4">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Pause at the first split</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>One duplicated chromosome</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>Following the spindle fibers</button><button type="button" data-time="58"><time datetime="PT58S">0:58</time>A link between sisters</button><button type="button" data-time="75"><time datetime="PT75S">1:15</time>Releasing separase</button><button type="button" data-time="92"><time datetime="PT92S">1:32</time>Two branches of one transition</button><button type="button" data-time="117"><time datetime="PT117S">1:57</time>Two questions about motion</button><button type="button" data-time="133"><time datetime="PT133S">2:13</time>Following one division</button><button type="button" data-time="148"><time datetime="PT148S">2:28</time>Holding chromosomes at metaphase</button><button type="button" data-time="163"><time datetime="PT163S">2:43</time>A separate way to cut the link</button><button type="button" data-time="181"><time datetime="PT181S">3:01</time>What cleavage alone can do</button><button type="button" data-time="201"><time datetime="PT201S">3:21</time>When does the last pair split?</button><button type="button" data-time="218"><time datetime="PT218S">3:38</time>How fast do the centromeres travel?</button><button type="button" data-time="239"><time datetime="PT239S">3:59</time>Changing kinase activity alone</button><button type="button" data-time="256"><time datetime="PT256S">4:16</time>Why two masses can be misleading</button><button type="button" data-time="275"><time datetime="PT275S">4:35</time>Combining the changes</button><button type="button" data-time="293"><time datetime="PT293S">4:53</time>Where the sisters end up</button><button type="button" data-time="312"><time datetime="PT312S">5:12</time>What to watch on a replay</button><button type="button" data-time="330"><time datetime="PT330S">5:30</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu29/ede4641a362f56c5d5a7e5f4f7a85b14715128d5fd199100f3535426e0642359/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=8" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Pause at the first split</a><a href="#part-2"><span>02</span>One duplicated chromosome</a><a href="#part-3"><span>03</span>Following the spindle fibers</a><a href="#part-4"><span>04</span>A link between sisters</a><a href="#part-5"><span>05</span>Releasing separase</a><a href="#part-6"><span>06</span>Two branches of one transition</a><a href="#part-7"><span>07</span>Two questions about motion</a><a href="#part-8"><span>08</span>Following one division</a><a href="#part-9"><span>09</span>Holding chromosomes at metaphase</a><a href="#part-10"><span>10</span>A separate way to cut the link</a><a href="#part-11"><span>11</span>What cleavage alone can do</a><a href="#part-12"><span>12</span>When does the last pair split?</a><a href="#part-13"><span>13</span>How fast do the centromeres travel?</a><a href="#part-14"><span>14</span>Changing kinase activity alone</a><a href="#part-15"><span>15</span>Why two masses can be misleading</a><a href="#part-16"><span>16</span>Combining the changes</a><a href="#part-17"><span>17</span>Where the sisters end up</a><a href="#part-18"><span>18</span>What to watch on a replay</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Pause at the first split</h2><p>Freeze the movie the moment these two dots move apart. One dot belongs to each sister chromatid. If we start the movie again, where will they end up? It's tempting to point to opposite ends of the spindle. But how much can we really tell from that first movement?</p></div>
+<figure><img src="media/shu29/pause.webp" loading="lazy" width="1440" height="810" alt="Two highlighted centromere markers separate while the other pairs remain close.">
+<figcaption>The middle pair has separated. Can you tell whether the two sisters will reach opposite poles?</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>One duplicated chromosome</h2><p>Let's go back a few moments, to metaphase. The DNA has already been copied. Here are the two sisters of one duplicated chromosome, side by side. Each sister has a region called the centromere. That's the region we're tracking with each dot.</p></div>
+<figure><img src="media/shu29/sisters.webp" loading="lazy" width="1440" height="810" alt="A centromere is marked on each of two adjacent chromatids.">
+<figcaption>The two colors help us follow the sisters. Each dot marks a region of centromeric chromatin.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Following the spindle fibers</h2><p>On each centromere sits a structure called the kinetochore. Follow the microtubules from the left pole to one kinetochore. Microtubules from the right pole attach to its sister. The two sides are already pulling in opposite directions. What keeps the sisters together?</p></div>
+<figure><img src="media/shu29/pull.webp" loading="lazy" width="1440" height="810" alt="Microtubules from opposite poles end at the two outward-facing kinetochores.">
+<figcaption>Trace a microtubule inward from either pole. The kinetochore sits on the outer face of the corresponding sister centromere.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>A link between sisters</h2><p>Part of the answer is a protein complex called cohesin. Cohesin forms a ring that can hold sister DNA molecules together. One piece of that ring is a protein called Rad21. Cut that piece and the ring can open.</p></div>
+<figure><img src="media/shu29/cohesin.webp" loading="lazy" width="1440" height="810" alt="Two DNA duplexes pass through a ring closed by Rad21.">
+<figcaption>The loop illustrates how a cohesin complex can entrap segments of two DNA duplexes. Its shape conveys topology, with molecular details omitted.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Releasing separase</h2><p>In a normal division, an enzyme called separase makes the cut. An inhibitor called securin keeps separase in check. At the transition into anaphase, the cell destroys securin. That frees separase to cut cohesin.</p></div>
+<figure><img src="media/shu29/separase.webp" loading="lazy" width="1440" height="810" alt="Arrows connect securin degradation to separase activation and cohesin cleavage.">
+<figcaption>The sequence runs from loss of securin to release of separase activity and cleavage of cohesin.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Two branches of one transition</h2><p>Something else happens around the same time. The cell also breaks down mitotic cyclins. That brings down the activity of CDK1, the kinase that helped drive the cell into mitosis. One complex marks both securin and mitotic cyclins for destruction. It's called the anaphase-promoting complex, or APC/C.</p></div>
+<figure><img src="media/shu29/apc.webp" loading="lazy" width="1440" height="810" alt="The APC/C pathway branches toward securin and mitotic cyclins.">
+<figcaption>APC/C targets proteins for degradation. One branch allows cleavage. The other lowers mitotic kinase activity.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Two questions about motion</h2><p>So when sisters move apart and travel to opposite poles, which part of that journey can we explain just by cutting cohesin? Raquel Oliveira and colleagues found a way to pull these events apart.</p></div>
+<figure><img src="media/shu29/question.webp" loading="lazy" width="1440" height="810" alt="Two questions distinguish release from subsequent movement.">
+<figcaption>First ask whether the sisters come apart. Then follow their paths toward the poles.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>Following one division</h2><p>They filmed early fruit fly embryos. At this stage, many nuclei share one cytoplasm. Let's follow one spindle. One fluorescent label showed the chromosomes. Another marked the centromeres, the dots we saw at the start.</p></div>
+<figure><img src="media/shu29/labels.webp" loading="lazy" width="1440" height="810" alt="Brackets identify individual divisions within a common cytoplasm.">
+<figcaption>The researchers used separate markers for chromatin and centromeres. Sister colors in this drawing are a tracking aid.</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>Holding chromosomes at metaphase</h2><p>First, the team blocked the APC/C pathway. The chromosomes lined up and stayed in metaphase. Now the researchers needed a way to cut cohesin while keeping that pathway blocked.</p></div>
+<figure><img src="media/shu29/arrest.webp" loading="lazy" width="1440" height="810" alt="One row advances to anaphase. The blocked row remains in metaphase.">
+<figcaption>An unperturbed division proceeds into anaphase. Blocking the APC/C pathway allows the researchers to test individual downstream events.</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>A separate way to cut the link</h2><p>The flies carried a special version of Rad21. It could be cut by a different enzyme, called TEV protease. If cohesin was what held the sisters against the pull of the spindle, then cutting it should let the sister centromeres move apart.</p></div>
+<figure><img src="media/shu29/modified.webp" loading="lazy" width="1440" height="810" alt="The modified Rad21 segment closes the lower part of the ring.">
+<figcaption>In the engineered flies, TEV protease could cut modified Rad21 independently of the normal trigger.</figcaption></figure></section><section class="section" id="part-11"><div class="text"><h2>What cleavage alone can do</h2><p>They introduced the protease into the arrested embryos. If other links were enough to hold the sisters together, the dots would stay paired. The sister centromeres did separate. That's the moment where we paused the movie. Now keep watching, and include the other pairs.</p></div>
+<figure><img src="media/shu29/disjunction.webp" loading="lazy" width="1440" height="810" alt="The central pair separates before the other selected pairs.">
+<figcaption>The dots split during metaphase arrest. Other connections could not keep those centromeres paired under these conditions.</figcaption></figure></section><section class="section" id="part-12"><div class="text"><h2>When does the last pair split?</h2><p>In an undisturbed division, the pairs split almost together. To put a number on that, start a clock when the first pair splits. Stop it when the last pair on that spindle splits. A short interval means the pairs separated in close succession.</p></div>
+<figure><img src="media/shu29/timing.webp" loading="lazy" width="1440" height="810" alt="A horizontal interval is bounded by the first and last separation.">
+<figcaption>Measure the time between the first and last separation on one spindle. A short interval means the pairs split close together in time.</figcaption></figure></section><section class="section" id="part-13"><div class="text"><h2>How fast do the centromeres travel?</h2><p>With the artificial cut alone, that interval stretched out. And even after a pair split, its movement was different. On average, centromeres moved toward the poles at about a quarter to a third of their usual speed. Releasing the sisters got them moving. Why were they so slow?</p></div>
+<figure><img src="media/shu29/speed.webp" loading="lazy" width="1440" height="810" alt="A short bracket indicates the approximate speed range relative to the control.">
+<figcaption>With cleavage alone, centromeres moved at roughly one quarter to one third of normal speed. This ratio describes motion after separation.</figcaption></figure></section><section class="section" id="part-14"><div class="text"><h2>Changing kinase activity alone</h2><p>Remember the second change that normally comes with the cut. CDK1 activity falls. What would happen if they lowered kinase activity without cutting cohesin? They used a protein called p27 to inhibit cyclin-dependent kinases.</p></div>
+<figure><img src="media/shu29/inhibit.webp" loading="lazy" width="1440" height="810" alt="The treatment includes p27 and omits artificial cohesin cleavage.">
+<figcaption>The team used p27 without TEV cleavage. This inhibitor can act on several cyclin-dependent kinases.</figcaption></figure></section><section class="section" id="part-15"><div class="text"><h2>Why two masses can be misleading</h2><p>The chromosomes began to spread out again. In most cases, a single nucleus formed. Even when the chromatin formed two masses, sister centromeres could still travel together to the same pole. Now you can see why it mattered to label the centromeres.</p></div>
+<figure><img src="media/shu29/paired.webp" loading="lazy" width="1440" height="810" alt="Each mass at right contains both colors of one sister pair.">
+<figcaption>A single nucleus was common. Even in occasional examples with two masses, the sisters of a pair could travel together.</figcaption></figure></section><section class="section" id="part-16"><div class="text"><h2>Combining the changes</h2><p>Finally, the team combined the two changes. They gave the arrested embryos both the protease and p27. Start the clock again. This time the pairs split in quick succession. And the centromeres moved toward opposite poles at nearly normal speeds.</p></div>
+<figure><img src="media/shu29/combined.webp" loading="lazy" width="1440" height="810" alt="Two selected pairs move toward opposite sides of the spindle.">
+<figcaption>With cleavage and kinase inhibition together, separation became more synchronous and movement approached normal speed.</figcaption></figure></section><section class="section" id="part-17"><div class="text"><h2>Where the sisters end up</h2><p>They stayed there as the chromosomes spread out and two daughter nuclei formed. This comparison tells us what the two changes can accomplish together. It leaves another question open. Which targets of the kinase change how the spindle moves the chromosomes?</p></div>
+<figure><img src="media/shu29/nuclei.webp" loading="lazy" width="1440" height="810" alt="Two nuclear outlines enclose different members of each tracked pair.">
+<figcaption>The two nuclei form within a common cytoplasm. This early embryo lets us follow nuclear division without a cell boundary between the daughters.</figcaption></figure></section><section class="section" id="part-18"><div class="text"><h2>What to watch on a replay</h2><p>Go back to those first two dots. Seeing them split tells us that those sisters came apart. To find out whether the division went well, keep the movie running. Watch when the other pairs split, how fast they move, and which nucleus each sister ends up in.</p></div>
+<figure><img src="media/shu29/replay.webp" loading="lazy" width="1440" height="810" alt="Two centromere markers sit above three questions about the division.">
+<figcaption>Follow the timing across pairs, the speed of motion, and the final destination of each sister.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3284228/">Oliveira et al. (2010) · Figs. 1, 2 and 5, Supplementary Fig. S10b</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12724352/">Leismann and Lehner (2003) · Securin and cyclin degradation</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How does the sodium–potassium pump work?</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="sister-chromatid-separation.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>姐妹染色单体分开后，就能各归一极吗？ · PhaseAxis</title>
+<meta name="description" content="姐妹着丝粒刚刚分开。研究者在果蝇胚胎中单独触发了这一步，接下来，它们能顺利抵达两极吗？">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/sister-chromatid-separation-zh.html">
+<meta property="og:title" content="姐妹染色单体分开后，就能各归一极吗？ · PhaseAxis">
+<meta property="og:description" content="姐妹着丝粒刚刚分开。研究者在果蝇胚胎中单独触发了这一步，接下来，它们能顺利抵达两极吗？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu29/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/sister-chromatid-separation-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/sister-chromatid-separation.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/sister-chromatid-separation-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/sister-chromatid-separation.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="sister-chromatid-separation.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>姐妹染色单体分开后，就能各归一极吗？</h1>
+<p>姐妹着丝粒刚刚分开。研究者在果蝇胚胎中单独触发了这一步，接下来，它们能顺利抵达两极吗？</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 29 期 · 5:46</strong></div>
+<div class="screen">
+<video controls data-film="shu29" playsinline preload="none" poster="media/shu29/cover-16x9.zh-Hans.webp" aria-label="姐妹染色单体分开后，就能各归一极吗？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu29/ede4641a362f56c5d5a7e5f4f7a85b14715128d5fd199100f3535426e0642359/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu29/en.vtt?v=3994081dfbfef7a4">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu29/zh-Hans.vtt?v=3994081dfbfef7a4" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu29/zh-en.vtt?v=3994081dfbfef7a4">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>第一对刚分开</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>一条染色体的两份拷贝</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>沿着微管找动粒</button><button type="button" data-time="58"><time datetime="PT58S">0:58</time>姐妹之间的连接</button><button type="button" data-time="75"><time datetime="PT75S">1:15</time>解除对分离酶的抑制</button><button type="button" data-time="92"><time datetime="PT92S">1:32</time>一次转换，两条支路</button><button type="button" data-time="117"><time datetime="PT117S">1:57</time>把运动拆成两个问题</button><button type="button" data-time="133"><time datetime="PT133S">2:13</time>追踪同一套纺锤体</button><button type="button" data-time="148"><time datetime="PT148S">2:28</time>让分裂停在中期</button><button type="button" data-time="163"><time datetime="PT163S">2:43</time>另给黏连蛋白留一个切口</button><button type="button" data-time="181"><time datetime="PT181S">3:01</time>单独切割会发生什么</button><button type="button" data-time="201"><time datetime="PT201S">3:21</time>最后一对何时分开？</button><button type="button" data-time="218"><time datetime="PT218S">3:38</time>着丝粒向两极移动多快？</button><button type="button" data-time="239"><time datetime="PT239S">3:59</time>单独降低激酶活性</button><button type="button" data-time="256"><time datetime="PT256S">4:16</time>两团染色质说明了什么？</button><button type="button" data-time="275"><time datetime="PT275S">4:35</time>把两项改变放在一起</button><button type="button" data-time="293"><time datetime="PT293S">4:53</time>姐妹各自的归宿</button><button type="button" data-time="312"><time datetime="PT312S">5:12</time>回放时要看什么？</button><button type="button" data-time="330"><time datetime="PT330S">5:30</time>参考文献与模型说明</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu29/ede4641a362f56c5d5a7e5f4f7a85b14715128d5fd199100f3535426e0642359/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=8" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>第一对刚分开</a><a href="#part-2"><span>02</span>一条染色体的两份拷贝</a><a href="#part-3"><span>03</span>沿着微管找动粒</a><a href="#part-4"><span>04</span>姐妹之间的连接</a><a href="#part-5"><span>05</span>解除对分离酶的抑制</a><a href="#part-6"><span>06</span>一次转换，两条支路</a><a href="#part-7"><span>07</span>把运动拆成两个问题</a><a href="#part-8"><span>08</span>追踪同一套纺锤体</a><a href="#part-9"><span>09</span>让分裂停在中期</a><a href="#part-10"><span>10</span>另给黏连蛋白留一个切口</a><a href="#part-11"><span>11</span>单独切割会发生什么</a><a href="#part-12"><span>12</span>最后一对何时分开？</a><a href="#part-13"><span>13</span>着丝粒向两极移动多快？</a><a href="#part-14"><span>14</span>单独降低激酶活性</a><a href="#part-15"><span>15</span>两团染色质说明了什么？</a><a href="#part-16"><span>16</span>把两项改变放在一起</a><a href="#part-17"><span>17</span>姐妹各自的归宿</a><a href="#part-18"><span>18</span>回放时要看什么？</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>第一对刚分开</h2><p>这两个亮点刚分开，先把画面停在这里。一个亮点对应一条姐妹染色单体。继续播放，它们最后会去哪里？你可能会指向纺锤体的两极。可光凭分开的这一下，究竟能判断多少？</p></div>
+<figure><img src="media/shu29/pause.webp" loading="lazy" width="1440" height="810" alt="中间两个着丝粒标记拉开距离，其余各对仍靠在一起。">
+<figcaption>中间一对已经分开。单凭这一刻，能判断它们最终会不会到达相反两极吗？</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>一条染色体的两份拷贝</h2><p>往回看一小段，回到中期。DNA 已经复制完毕。同一条染色体的两份拷贝并排靠在一起。每条姐妹染色单体上，都有一段叫作着丝粒的区域。我们用亮点追踪的就是这个区域。</p></div>
+<figure><img src="media/shu29/sisters.webp" loading="lazy" width="1440" height="810" alt="两条并排的单体上各有一个着丝粒标记。">
+<figcaption>用两种颜色分别追踪两条姐妹染色单体。每个点标出一段着丝粒染色质。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>沿着微管找动粒</h2><p>每个着丝粒上都组装了一个叫作动粒的结构。沿左极伸来的微管走，到达其中一个动粒。右极伸来的微管则连着姐妹动粒。两边已经在往相反的方向拉。是什么让姐妹染色单体仍然连在一起？</p></div>
+<figure><img src="media/shu29/pull.webp" loading="lazy" width="1440" height="810" alt="来自两极的微管分别止于朝外的两个动粒。">
+<figcaption>从任意一极沿着微管往里看，动粒位于对应姐妹着丝粒朝向该极的一面。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>姐妹之间的连接</h2><p>其中一个关键是黏连蛋白复合体。它能形成环，把姐妹 DNA 维系在一起。环的一部分是一种叫作 Rad21 的蛋白。切断这部分，环就能打开。</p></div>
+<figure><img src="media/shu29/cohesin.webp" loading="lazy" width="1440" height="810" alt="两段双链 DNA 穿过由 Rad21 闭合的环。">
+<figcaption>示意图画出黏连蛋白复合体如何同时环抱两段双链 DNA。这里强调穿环关系，省略了分子构象细节。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>解除对分离酶的抑制</h2><p>正常分裂时，负责切割的是分离酶。平时，一种叫作 securin 的蛋白会抑制分离酶。进入后期时，细胞会降解 securin。分离酶由此得以切开黏连蛋白复合体。</p></div>
+<figure><img src="media/shu29/separase.webp" loading="lazy" width="1440" height="810" alt="箭头依次连接 securin 降解、分离酶活化与黏连蛋白复合体切割。">
+<figcaption>抑制蛋白 securin 被降解，分离酶解除抑制，随后切开黏连蛋白复合体。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>一次转换，两条支路</h2><p>差不多在同一时间，还有另一件事发生。细胞也在降解有丝分裂周期蛋白。这使 CDK1 的活性下降，正是这种激酶先前推动细胞进入了分裂期。同一个复合体给 securin 和有丝分裂周期蛋白都加上降解标记。它叫作后期促进复合体，简称 APC/C。</p></div>
+<figure><img src="media/shu29/apc.webp" loading="lazy" width="1440" height="810" alt="后期促进复合体分别指向 securin 和有丝分裂周期蛋白。">
+<figcaption>后期促进复合体给靶蛋白加上降解标记。一条支路让切割得以发生，另一条使分裂期激酶活性下降。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>把运动拆成两个问题</h2><p>那么，看到姐妹染色单体分开、移向两极时，其中哪一段仅靠切断黏连就能解释？Raquel Oliveira 和同事想出了把两件事拆开研究的办法。</p></div>
+<figure><img src="media/shu29/question.webp" loading="lazy" width="1440" height="810" alt="并列提出解除连接和向极运动两个问题。">
+<figcaption>先问姐妹能不能分开，再跟踪分开以后它们怎样向两极运动。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>追踪同一套纺锤体</h2><p>他们拍摄了早期果蝇胚胎。这个阶段，许多细胞核共用一片细胞质。我们盯住其中一套纺锤体。一种荧光标记显示染色体。另一种标记显示着丝粒，也就是开头的那些亮点。</p></div>
+<figure><img src="media/shu29/labels.webp" loading="lazy" width="1440" height="810" alt="括号标出共享细胞质中的不同核分裂单元。">
+<figcaption>研究者分别标记染色质和着丝粒。这里给姐妹单体分配两种颜色，方便追踪。</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>让分裂停在中期</h2><p>研究团队先阻断后期促进复合体通路。染色体排好队，停在了中期。现在，研究者得想办法切开黏连蛋白复合体，同时让这条通路继续保持阻断。</p></div>
+<figure><img src="media/shu29/arrest.webp" loading="lazy" width="1440" height="810" alt="上排进入后期，下排停在中期。">
+<figcaption>正常组进入后期。阻断后期促进复合体通路后，研究者就能逐一检验下游事件。</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>另给黏连蛋白留一个切口</h2><p>这些果蝇带有一种特殊的 Rad21。另一种酶可以切开它，这种酶叫作 TEV 蛋白酶。假如抵抗纺锤体拉力、维系姐妹的是黏连蛋白复合体，那么研究者一旦切开它，姐妹着丝粒就应该分开。</p></div>
+<figure><img src="media/shu29/modified.webp" loading="lazy" width="1440" height="810" alt="环下方标出改造型 Rad21。">
+<figcaption>果蝇携带的改造型 Rad21 可以由 TEV 蛋白酶切割，绕开正常的切割触发途径。</figcaption></figure></section><section class="section" id="part-11"><div class="text"><h2>单独切割会发生什么</h2><p>他们把这种蛋白酶引入停在中期的胚胎。如果其他连接足以维系姐妹，亮点就会继续成对靠在一起。姐妹着丝粒确实分开了。这就是片头我们按下暂停的那一刻。接着往下看，这次把其他几对也看进去。</p></div>
+<figure><img src="media/shu29/disjunction.webp" loading="lazy" width="1440" height="810" alt="中间一对先于其他几对分开。">
+<figcaption>在原本停留于中期的样品中，亮点分开了。在这些条件下，剩余连接不足以让这对着丝粒继续靠在一起。</figcaption></figure></section><section class="section" id="part-12"><div class="text"><h2>最后一对何时分开？</h2><p>正常分裂时，各对姐妹几乎同时分开。怎样把这个现象变成一个数？第一对分开时开始计时。同一套纺锤体上最后一对分开时停止计时。间隔越短，各对分开的时间就越接近。</p></div>
+<figure><img src="media/shu29/timing.webp" loading="lazy" width="1440" height="810" alt="横线两端标出第一对和最后一对分开的时刻。">
+<figcaption>同一套纺锤体上，从第一对分开计时，到最后一对分开为止。间隔越短，分离就越同步。</figcaption></figure></section><section class="section" id="part-13"><div class="text"><h2>着丝粒向两极移动多快？</h2><p>单独进行人工切割，各对分开的时间拉开了。就连已经分开的一对，运动也有差别。着丝粒向两极移动的平均速度，大约只有正常分裂时的四分之一到三分之一。解除黏连让它们动了起来。可为什么这么慢？</p></div>
+<figure><img src="media/shu29/speed.webp" loading="lazy" width="1440" height="810" alt="短括号表示相对于对照组的速度范围。">
+<figcaption>单独切割时，着丝粒移动的速度约为正常值的四分之一到三分之一。这个比值描述的是分开后的运动速度。</figcaption></figure></section><section class="section" id="part-14"><div class="text"><h2>单独降低激酶活性</h2><p>再看通常伴随切割发生的另一项变化。CDK1 活性会下降。如果研究者只降低激酶活性呢？他们用一种叫作 p27 的蛋白抑制周期蛋白依赖性激酶。</p></div>
+<figure><img src="media/shu29/inhibit.webp" loading="lazy" width="1440" height="810" alt="本组有 p27，没有人工切割。">
+<figcaption>这一组只用 p27，省去 TEV 切割。p27 可以抑制多种周期蛋白依赖性激酶。</figcaption></figure></section><section class="section" id="part-15"><div class="text"><h2>两团染色质说明了什么？</h2><p>染色体开始重新舒展。大多数情况下，只形成了一个核。即便染色质分成了两团，姐妹着丝粒仍会结伴走向同一极。现在就能看出为什么要专门标记着丝粒了。</p></div>
+<figure><img src="media/shu29/paired.webp" loading="lazy" width="1440" height="810" alt="右侧每一团中都能看到同一对姐妹的两种颜色。">
+<figcaption>常见的结局是形成一个核。少数情况下染色质分成两团，同一对姐妹仍可能结伴走向同一极。</figcaption></figure></section><section class="section" id="part-16"><div class="text"><h2>把两项改变放在一起</h2><p>最后，研究团队把两项改变合在一起。他们给停在中期的胚胎同时引入蛋白酶和 p27。再计一次时。这一次，各对姐妹紧接着分开了。着丝粒也以接近正常的速度移向相反两极。</p></div>
+<figure><img src="media/shu29/combined.webp" loading="lazy" width="1440" height="810" alt="两对姐妹分开后分别移向两侧。">
+<figcaption>同时切割黏连蛋白并抑制激酶后，各对分开的时间更加接近，移动速度也接近正常。</figcaption></figure></section><section class="section" id="part-17"><div class="text"><h2>姐妹各自的归宿</h2><p>它们留在两极附近，染色体逐渐舒展，两个子核随之形成。这组比较揭示了两项改变合起来能做到什么。它也留下一个问题。激酶作用于哪些靶标，进而改变纺锤体运送染色体的方式？</p></div>
+<figure><img src="media/shu29/nuclei.webp" loading="lazy" width="1440" height="810" alt="两个子核分别容纳被追踪的每一对姐妹中的一条。">
+<figcaption>两个子核出现在共同的细胞质中。这个阶段的胚胎里，两个子核之间还没有把它们隔开的细胞边界。</figcaption></figure></section><section class="section" id="part-18"><div class="text"><h2>回放时要看什么？</h2><p>回到最开始的两个亮点。看见它们分开，说明这对姐妹已经分离。要判断这次分裂是否顺利，还得让影片继续播放。看看其他各对何时分开，走得多快，最后每条姐妹染色单体又进了哪个核。</p></div>
+<figure><img src="media/shu29/replay.webp" loading="lazy" width="1440" height="810" alt="两个着丝粒标记下方列出时间、速度和归属三个问题。">
+<figcaption>比较各对分开的时间、向极运动的速度，以及每条姐妹染色单体最终进入哪个核。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3284228/">Oliveira et al. (2010) · Figs. 1, 2 and 5, Supplementary Fig. S10b</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/12724352/">Leismann and Lehner (2003) · Securin and cyclin degradation</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵如何工作？</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="sister-chromatid-separation.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
