@@ -150,23 +150,5 @@
     "sha256": "6822200f0dd41b62c00d5db228b2b9dd943b0385687bec8f4ea351f40908e846",
     "object": "media/special/6822200f0dd41b62c00d5db228b2b9dd943b0385687bec8f4ea351f40908e846/16x9.mp4",
     "tracks": "ad5bca3817ea4c1b"
-  },
-  "media/shu27/16x9.mp4": {
-    "bytes": 23599818,
-    "sha256": "1bd8c679fa57ae6a66734aa07c27d47a69def1beb1faee203e07900967871867",
-    "object": "media/shu27/1bd8c679fa57ae6a66734aa07c27d47a69def1beb1faee203e07900967871867/16x9.mp4",
-    "tracks": "668c60559e56d904"
-  },
-  "media/shu28/16x9.mp4": {
-    "bytes": 25988294,
-    "sha256": "69795b9a9d68a4dd74d169ece48adc70fb41f37968ac79c912d16e118b4eabf2",
-    "object": "media/shu28/69795b9a9d68a4dd74d169ece48adc70fb41f37968ac79c912d16e118b4eabf2/16x9.mp4",
-    "tracks": "74a8aa2e06f54942"
-  },
-  "media/shu29/16x9.mp4": {
-    "bytes": 27432700,
-    "sha256": "ede4641a362f56c5d5a7e5f4f7a85b14715128d5fd199100f3535426e0642359",
-    "object": "media/shu29/ede4641a362f56c5d5a7e5f4f7a85b14715128d5fd199100f3535426e0642359/16x9.mp4",
-    "tracks": "3994081dfbfef7a4"
   }
 }
