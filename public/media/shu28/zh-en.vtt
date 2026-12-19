@@ -1,0 +1,401 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:03.595
+二十四纳摩尔每升。先记住这个数。
+Twenty-four nanomolar. Remember that number.
+
+2
+00:00:03.610 --> 00:00:08.205
+两份样品里，外加的这种蛋白质浓度都是这个数。
+It's the concentration of a protein added to both of these samples.
+
+3
+00:00:08.220 --> 00:00:11.415
+左边，可以沿着细胞核的边缘描出一圈。
+Here, you can trace the edge of a nucleus.
+
+4
+00:00:11.430 --> 00:00:16.035
+右边，染色体已经凝缩，核膜已经解体。
+Here, the chromosomes are condensed and the nuclear envelope is gone.
+
+5
+00:00:16.050 --> 00:00:18.530
+在我们看到这一幕之前，发生过什么？
+What happened before we looked?
+
+6
+00:00:19.890 --> 00:00:23.995
+这种蛋白是难以降解的周期蛋白 B。
+The protein is a form of cyclin B that resists destruction.
+
+7
+00:00:24.010 --> 00:00:29.025
+第 26 期里，我们看到，周期蛋白 B 持续存在会推迟有丝分裂的退出。
+In episode twenty-six, keeping cyclin B around could delay mitotic exit.
+
+8
+00:00:29.040 --> 00:00:30.625
+现在换个问题。
+Here's a different question.
+
+9
+00:00:30.640 --> 00:00:35.740
+足以维持有丝分裂的量，够不够启动有丝分裂？
+If there's enough to keep mitosis going, is there enough to get it started?
+
+10
+00:00:36.550 --> 00:00:38.895
+先看这对搭档。
+Start with the molecular partners.
+
+11
+00:00:38.910 --> 00:00:44.225
+周期蛋白 B 与一种叫 CDK1 的蛋白结合。
+Cyclin B binds to a protein called CDK1.
+
+12
+00:00:44.240 --> 00:00:49.255
+这种酶活化后，能把磷酸基团转移到其他蛋白质上。
+Once active, this enzyme can transfer phosphate groups to other proteins.
+
+13
+00:00:49.270 --> 00:00:53.870
+这有助于染色体凝缩、核膜解体。
+That helps chromosomes condense and the nuclear envelope come apart.
+
+14
+00:00:54.680 --> 00:00:57.555
+现在看两套这样的复合物。
+Now watch two copies of the complex.
+
+15
+00:00:57.570 --> 00:00:59.585
+两套都结合了周期蛋白。
+Both have cyclin bound.
+
+16
+00:00:59.600 --> 00:01:04.085
+其中一套在第 15 位酪氨酸上多了一个磷酸基团。
+One has an extra phosphate on Tyr15.
+
+17
+00:01:04.100 --> 00:01:06.985
+这个磷酸基团会抑制激酶活性。
+That phosphate holds the kinase back.
+
+18
+00:01:07.000 --> 00:01:11.480
+只数周期蛋白，就不知道有多少酶正在工作。
+Counting cyclin alone won't tell you how many of these enzymes are active.
+
+19
+00:01:12.290 --> 00:01:16.605
+一种叫 Wee1 的激酶能加上这个磷酸基团。
+A kinase called Wee1 can put that phosphate on.
+
+20
+00:01:16.620 --> 00:01:21.205
+一种叫 Cdc25 的磷酸酶能把它去掉。
+A phosphatase called Cdc25 takes it off.
+
+21
+00:01:21.220 --> 00:01:23.505
+这里先追踪这一个位点。
+For now, follow just this one site.
+
+22
+00:01:23.520 --> 00:01:27.570
+看看少数复合物活化以后会发生什么。
+Watch what changes when a few complexes become active.
+
+23
+00:01:28.380 --> 00:01:36.185
+活化的 CDK1 能促进更多 Cdc25 活化。
+Active CDK1 helps activate more Cdc25.
+
+24
+00:01:36.200 --> 00:01:40.425
+这样一来，更多复合物就能脱去抑制性的磷酸基团。
+That lets more complexes lose their inhibitory phosphate.
+
+25
+00:01:40.440 --> 00:01:45.525
+刚刚活化的复合物又能进一步增强磷酸酶的活性。
+And those complexes can help activate still more of the phosphatase.
+
+26
+00:01:45.540 --> 00:01:50.690
+跟着这个回路再走一圈。一个小变化很快就能放大。
+Follow the loop once more. A small change can grow very quickly.
+
+27
+00:01:51.500 --> 00:01:59.605
+还有第二个回路。活化的 CDK1 也会促使 Wee1 失活。
+There's a second loop. Active CDK1 also helps shut down Wee1.
+
+28
+00:01:59.620 --> 00:02:03.805
+这下，要再把抑制性的磷酸基团加回去就更难了。
+Now it's harder to put the inhibitory phosphate back on.
+
+29
+00:02:03.820 --> 00:02:08.570
+一旦活性升高，这两个回路都有助于维持高活性。
+Once activity is high, both loops help keep it high.
+
+30
+00:02:09.930 --> 00:02:14.625
+从低活性出发。要多少周期蛋白才能启动系统？
+Start with low activity. How much cyclin will turn the system on?
+
+31
+00:02:14.640 --> 00:02:19.225
+再从高活性出发，看看少到什么程度还能维持系统运转。
+Then start with high activity and ask how little cyclin can keep it on.
+
+32
+00:02:19.240 --> 00:02:23.250
+如果反馈足够强，这两个问题就可能得到不同的答案。
+If the feedback is strong enough, those answers can be different.
+
+33
+00:02:24.060 --> 00:02:29.725
+Wei Sha 和同事用蛙卵提取物检验了这个想法。
+Wei Sha and colleagues tested this idea in frog egg extracts.
+
+34
+00:02:29.740 --> 00:02:33.725
+这些提取物能在间期和有丝分裂期之间转换。
+The extracts could cycle between interphase and mitosis.
+
+35
+00:02:33.740 --> 00:02:39.430
+研究人员加入精子核，用核的形态判断提取物处在哪个阶段。
+The team added sperm nuclei so they could see which state the extract was in.
+
+36
+00:02:40.790 --> 00:02:44.955
+想象你正从显微镜里看一份取出的样品。
+Imagine looking down the microscope at a sample taken from the extract.
+
+37
+00:02:44.970 --> 00:02:49.605
+间期的染色质比较松散，外围有清晰的核膜。
+In interphase, the chromatin spreads out inside a distinct nuclear envelope.
+
+38
+00:02:49.620 --> 00:02:54.505
+到了有丝分裂期，要找的是染色体凝缩和核膜解体这两个特征。
+In mitosis, look for condensed chromosomes and loss of that envelope.
+
+39
+00:02:54.520 --> 00:02:56.855
+在这项比较中，研究人员把样品判为有丝分裂期的标准是，
+The team scored a sample as mitotic
+
+40
+00:02:56.870 --> 00:03:01.110
+超过九成的核同时出现这两种变化。
+when over ninety percent of nuclei showed both changes.
+
+41
+00:03:01.920 --> 00:03:06.025
+他们把同一批提取物分成两组。
+They divided the same preparation into two sets of samples.
+
+42
+00:03:06.040 --> 00:03:09.045
+起初，两组都在间期。
+At the start, both sets were in interphase.
+
+43
+00:03:09.060 --> 00:03:13.255
+每一对样品加入的稳定型周期蛋白浓度相同。
+Within each pair, the dose of stable cyclin was the same.
+
+44
+00:03:13.270 --> 00:03:15.555
+不同对之间的浓度各不相同。
+The dose varied from pair to pair.
+
+45
+00:03:15.570 --> 00:03:19.480
+关键区别在于，他们什么时候阻断新蛋白质的合成。
+The key difference was when they stopped new protein synthesis.
+
+46
+00:03:20.840 --> 00:03:23.625
+第一组一开始就阻断。
+In the first set, they stopped it right away.
+
+47
+00:03:23.640 --> 00:03:27.635
+这时，提取物只能靠已有的周期蛋白来启动有丝分裂。
+Now the extract had to enter mitosis with the cyclin it had available.
+
+48
+00:03:27.650 --> 00:03:30.035
+第二组则等了一个小时。
+In the second set, they waited an hour.
+
+49
+00:03:30.050 --> 00:03:34.530
+这段时间足够提取物合成自身的周期蛋白，进入有丝分裂期。
+That gave the extract time to make its own cyclin and enter mitosis.
+
+50
+00:03:35.890 --> 00:03:39.435
+然后，他们也阻断了第二组的蛋白质合成。
+Then they stopped protein synthesis in that set too.
+
+51
+00:03:39.450 --> 00:03:44.265
+随着提取物降解自身的周期蛋白，稳定型的那一部分留了下来。
+As the extract broke down its own cyclin, the stable form remained.
+
+52
+00:03:44.280 --> 00:03:47.565
+剩下这些够维持有丝分裂状态吗？
+Would that be enough to hold the extract in mitosis?
+
+53
+00:03:47.580 --> 00:03:50.290
+我们分两行来看。
+Let's read the two rows separately.
+
+54
+00:03:51.650 --> 00:03:57.175
+先看启动。外加浓度为每升三十二纳摩尔时，提取物停留在间期。
+Start with entry. At thirty-two nanomolar, the extract stayed in interphase.
+
+55
+00:03:57.190 --> 00:04:00.135
+升到四十，提取物进入了有丝分裂期。
+At forty, it entered mitosis.
+
+56
+00:04:00.150 --> 00:04:03.205
+这就把启动阈值限定在了这两个浓度之间。
+That puts the threshold somewhere between the two doses.
+
+57
+00:04:03.220 --> 00:04:06.850
+再从高到低读第二行。
+Now read the second row from high to low.
+
+58
+00:04:08.210 --> 00:04:11.885
+在每升二十四纳摩尔的那份样品里，有丝分裂状态得以维持。
+In the twenty-four nanomolar sample, mitosis continued.
+
+59
+00:04:11.900 --> 00:04:14.665
+在十六这个浓度，它回到了间期。
+At sixteen, it returned to interphase.
+
+60
+00:04:14.680 --> 00:04:17.665
+看看两段阈值范围之间的间隔。
+Look at the gap between those two ranges.
+
+61
+00:04:17.680 --> 00:04:22.270
+能让一份样品维持分裂状态的浓度，却不足以让另一份开始分裂。
+The dose that held one sample in mitosis couldn't get the other one in.
+
+62
+00:04:23.630 --> 00:04:28.315
+回到二十四。沿两行分别往前追溯。
+Go back to twenty-four. Trace each sample back along its own row.
+
+63
+00:04:28.330 --> 00:04:32.905
+一份从未进入有丝分裂期，另一份早已跨过了启动阈值。
+One had never entered mitosis. The other had already crossed into it.
+
+64
+00:04:32.920 --> 00:04:35.815
+在三十二这个浓度，也能看到同样的差别。
+You can make the same comparison at thirty-two.
+
+65
+00:04:35.830 --> 00:04:40.030
+这种状态依赖于先前经历的现象，叫作滞后。
+This dependence on the path you took is called hysteresis.
+
+66
+00:04:40.840 --> 00:04:46.735
+多等一小时，提取物还可能合成其他蛋白质。
+An extra hour also gives the extract time to make other proteins.
+
+67
+00:04:46.750 --> 00:04:49.935
+为此，作者还做了另一项比较。
+So the authors tried a second comparison.
+
+68
+00:04:49.950 --> 00:04:54.735
+这次，他们同时阻断两组的蛋白质合成。
+This time they stopped protein synthesis in both groups at once.
+
+69
+00:04:54.750 --> 00:05:00.535
+其中一组靠额外补充的可降解周期蛋白进入有丝分裂期。
+An extra supply of degradable cyclin got one group into mitosis.
+
+70
+00:05:00.550 --> 00:05:04.800
+维持有丝分裂所需的阈值仍然更低。
+The threshold for staying in mitosis was still lower.
+
+71
+00:05:05.610 --> 00:05:09.115
+这种表现有多少来自反馈？
+How much of that behavior comes from feedback?
+
+72
+00:05:09.130 --> 00:05:13.505
+在另一项研究里，Joseph Pomerening 和同事加入了一种改造过的激酶，
+In a separate study, Joseph Pomerening and colleagues added a version
+
+73
+00:05:13.520 --> 00:05:18.235
+绕开了经由两个抑制位点的反馈。
+of the kinase that bypasses feedback at two inhibitory sites.
+
+74
+00:05:18.250 --> 00:05:20.675
+激酶活性依然时高时低。
+Kinase activity still rose and fell.
+
+75
+00:05:20.690 --> 00:05:24.545
+但变化没那么突然，波动幅度也逐渐缩小。
+The changes were less abrupt, and the swings got smaller.
+
+76
+00:05:24.560 --> 00:05:28.490
+这说明反馈有助于让状态转换变得更急剧。
+That tells us the feedback helps sharpen the transition.
+
+77
+00:05:29.300 --> 00:05:32.205
+所以，片头那个数字少告诉了我们什么？
+So what was missing from that number at the start?
+
+78
+00:05:32.220 --> 00:05:35.205
+它告诉我们稳定型周期蛋白有多少。
+It told us how much stable cyclin was there.
+
+79
+00:05:35.220 --> 00:05:40.005
+它没有告诉我们，激酶已经怎样改变了那些调控它的蛋白质。
+It left out what the kinase had already done to the proteins that control it.
+
+80
+00:05:40.020 --> 00:05:45.610
+要预测接下来会发生什么，还得知道系统是从哪种状态走到这里的。
+To predict what happens next, you need to know which way the system came in.

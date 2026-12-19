@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>进入有丝分裂，为什么比维持它更难？ · PhaseAxis</title>
+<meta name="description" content="同样加了 24 nM 稳定型周期蛋白 B，一份样品停在间期，另一份维持分裂期。看看两组样品在那一个小时里各自经历了什么。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/mitotic-hysteresis-zh.html">
+<meta property="og:title" content="进入有丝分裂，为什么比维持它更难？ · PhaseAxis">
+<meta property="og:description" content="同样加了 24 nM 稳定型周期蛋白 B，一份样品停在间期，另一份维持分裂期。看看两组样品在那一个小时里各自经历了什么。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu28/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/mitotic-hysteresis-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/mitotic-hysteresis.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/mitotic-hysteresis-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/mitotic-hysteresis.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="mitotic-hysteresis.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1><span>进入</span>有丝分裂，<span>为什么</span>比维持它更难？</h1>
+<p>同样加了 24 nM 稳定型周期蛋白 B，一份样品停在间期，另一份维持分裂期。看看两组样品在那一个小时里各自经历了什么。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 28 期 · 6:03</strong></div>
+<div class="screen">
+<video controls data-film="shu28" playsinline preload="none" poster="media/shu28/cover-16x9.zh-Hans.webp" aria-label="进入有丝分裂，为什么比维持它更难？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu28/69795b9a9d68a4dd74d169ece48adc70fb41f37968ac79c912d16e118b4eabf2/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu28/en.vtt?v=74a8aa2e06f54942">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu28/zh-Hans.vtt?v=74a8aa2e06f54942" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu28/zh-en.vtt?v=74a8aa2e06f54942">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>同样的剂量，两种结果</button><button type="button" data-time="20"><time datetime="PT20S">0:20</time>进入和维持</button><button type="button" data-time="37"><time datetime="PT37S">0:37</time>激酶与它的伙伴</button><button type="button" data-time="55"><time datetime="PT55S">0:55</time>第 15 位酪氨酸</button><button type="button" data-time="72"><time datetime="PT72S">1:12</time>谁加上，谁移走</button><button type="button" data-time="89"><time datetime="PT89S">1:29</time>活性如何进一步升高</button><button type="button" data-time="112"><time datetime="PT112S">1:52</time>减慢反向反应</button><button type="button" data-time="130"><time datetime="PT130S">2:10</time>怎样检验反馈的影响</button><button type="button" data-time="144"><time datetime="PT144S">2:24</time>怎样看出提取物的状态</button><button type="button" data-time="161"><time datetime="PT161S">2:41</time>一管样品怎样判分</button><button type="button" data-time="182"><time datetime="PT182S">3:02</time>先按列配对</button><button type="button" data-time="201"><time datetime="PT201S">3:21</time>多出一小时</button><button type="button" data-time="216"><time datetime="PT216S">3:36</time>哪部分周期蛋白留了下来？</button><button type="button" data-time="232"><time datetime="PT232S">3:52</time>夹住进入阈值</button><button type="button" data-time="248"><time datetime="PT248S">4:08</time>从高往低读下排</button><button type="button" data-time="264"><time datetime="PT264S">4:24</time>再看 24 nM</button><button type="button" data-time="281"><time datetime="PT281S">4:41</time>把阻断时间对齐</button><button type="button" data-time="306"><time datetime="PT306S">5:06</time>改变反馈，再看振荡</button><button type="button" data-time="329"><time datetime="PT329S">5:29</time>数字里少了什么</button><button type="button" data-time="347"><time datetime="PT347S">5:47</time>参考文献与模型说明</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu28/69795b9a9d68a4dd74d169ece48adc70fb41f37968ac79c912d16e118b4eabf2/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=8" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>同样的剂量，两种结果</a><a href="#part-2"><span>02</span>进入和维持</a><a href="#part-3"><span>03</span>激酶与它的伙伴</a><a href="#part-4"><span>04</span>第 15 位酪氨酸</a><a href="#part-5"><span>05</span>谁加上，谁移走</a><a href="#part-6"><span>06</span>活性如何进一步升高</a><a href="#part-7"><span>07</span>减慢反向反应</a><a href="#part-8"><span>08</span>怎样检验反馈的影响</a><a href="#part-9"><span>09</span>怎样看出提取物的状态</a><a href="#part-10"><span>10</span>一管样品怎样判分</a><a href="#part-11"><span>11</span>先按列配对</a><a href="#part-12"><span>12</span>多出一小时</a><a href="#part-13"><span>13</span>哪部分周期蛋白留了下来？</a><a href="#part-14"><span>14</span>夹住进入阈值</a><a href="#part-15"><span>15</span>从高往低读下排</a><a href="#part-16"><span>16</span>再看 24 nM</a><a href="#part-17"><span>17</span>把阻断时间对齐</a><a href="#part-18"><span>18</span>改变反馈，再看振荡</a><a href="#part-19"><span>19</span>数字里少了什么</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>同样的剂量，两种结果</h2><p>二十四纳摩尔每升。先记住这个数。两份样品里，外加的这种蛋白质浓度都是这个数。左边，可以沿着细胞核的边缘描出一圈。右边，染色体已经凝缩，核膜已经解体。在我们看到这一幕之前，发生过什么？</p></div>
+<figure><img src="media/shu28/dose.webp" loading="lazy" width="1440" height="810" alt="同一剂量下，左侧染色质分散，右侧染色体凝缩。">
+<figcaption>两份样品都加了 24 nM 稳定型周期蛋白 B。要猜中哪一份会进入分裂期，还得知道什么？</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>进入和维持</h2><p>这种蛋白是难以降解的周期蛋白 B。第 26 期里，我们看到，周期蛋白 B 持续存在会推迟有丝分裂的退出。现在换个问题。足以维持有丝分裂的量，够不够启动有丝分裂？</p></div>
+<figure><img src="media/shu28/states.webp" loading="lazy" width="1440" height="810" alt="完整的核下方标出进入问题，凝缩染色体下方标出维持问题。">
+<figcaption>先让一份样品处在间期，问它能否进入分裂期。换一份已经进入分裂期的样品，再问它能否留下来。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>激酶与它的伙伴</h2><p>先看这对搭档。周期蛋白 B 与一种叫 CDK1 的蛋白结合。这种酶活化后，能把磷酸基团转移到其他蛋白质上。这有助于染色体凝缩、核膜解体。</p></div>
+<figure><img src="media/shu28/partners.webp" loading="lazy" width="1440" height="810" alt="蓝色 CDK1 分别接触金色周期蛋白 B1 和青色 Cks2。">
+<figcaption>这幅人源结构图用来辨认蛋白的相对位置。后面用来测阈值的材料是蛙卵提取物。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>第 15 位酪氨酸</h2><p>现在看两套这样的复合物。两套都结合了周期蛋白。其中一套在第 15 位酪氨酸上多了一个磷酸基团。这个磷酸基团会抑制激酶活性。只数周期蛋白，就不知道有多少酶正在工作。</p></div>
+<figure><img src="media/shu28/site.webp" loading="lazy" width="1440" height="810" alt="两条引线分别指向左侧 pTyr15 和右侧 Tyr15。">
+<figcaption>左右复用了同一个分子表面。两根引线指向 CDK1 同一个位点，标签分别表示带有和不带抑制性磷酸基团的状态。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>谁加上，谁移走</h2><p>一种叫 Wee1 的激酶能加上这个磷酸基团。一种叫 Cdc25 的磷酸酶能把它去掉。这里先追踪这一个位点。看看少数复合物活化以后会发生什么。</p></div>
+<figure><img src="media/shu28/enzymes.webp" loading="lazy" width="1440" height="810" alt="抑制态和活性态之间有两条方向相反的箭头。">
+<figcaption>沿上方箭头向右，Cdc25 移去抑制性磷酸基团。沿下方箭头返回，Wee1 又能把这个位点磷酸化。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>活性如何进一步升高</h2><p>活化的 CDK1 能促进更多 Cdc25 活化。这样一来，更多复合物就能脱去抑制性的磷酸基团。刚刚活化的复合物又能进一步增强磷酸酶的活性。跟着这个回路再走一圈。一个小变化很快就能放大。</p></div>
+<figure><img src="media/shu28/feedback.webp" loading="lazy" width="1440" height="810" alt="活性态 CDK1 的箭头折回上方的 Cdc25，后者促进解除抑制。">
+<figcaption>一部分 CDK1 活化后，会促进 Cdc25 的活性，让更多复合物解除抑制。横条总长不变，变化的是活性态所占比例。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>减慢反向反应</h2><p>还有第二个回路。活化的 CDK1 也会促使 Wee1 失活。这下，要再把抑制性的磷酸基团加回去就更难了。一旦活性升高，这两个回路都有助于维持高活性。</p></div>
+<figure><img src="media/shu28/wee1.webp" loading="lazy" width="1440" height="810" alt="平头线表示抑制 Wee1，返回抑制态的箭头变淡。">
+<figcaption>Wee1 受到抑制，新加上磷酸基团的速度就慢了下来。已经带上磷酸基团的位点，仍需要磷酸酶来处理。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>怎样检验反馈的影响</h2><p>从低活性出发。要多少周期蛋白才能启动系统？再从高活性出发，看看少到什么程度还能维持系统运转。如果反馈足够强，这两个问题就可能得到不同的答案。</p></div>
+<figure><img src="media/shu28/prediction.webp" loading="lazy" width="1440" height="810" alt="起始活性一低一高，两行外加剂量相同。">
+<figcaption>假如当前剂量足以决定最终状态，两排的答案就应该一致。如果同一列出现两种结果，就要回头看样品从哪里出发。</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>怎样看出提取物的状态</h2><p>Wei Sha 和同事用蛙卵提取物检验了这个想法。这些提取物能在间期和有丝分裂期之间转换。研究人员加入精子核，用核的形态判断提取物处在哪个阶段。</p></div>
+<figure><img src="media/shu28/extract.webp" loading="lazy" width="1440" height="810" alt="蛙卵提取物旁依次示意间期和分裂期的染色质形态。">
+<figcaption>加入精子核后，研究者就能通过核形态判断提取物所处的周期阶段。图中画出两个代表性状态。</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>一管样品怎样判分</h2><p>想象你正从显微镜里看一份取出的样品。间期的染色质比较松散，外围有清晰的核膜。到了有丝分裂期，要找的是染色体凝缩和核膜解体这两个特征。在这项比较中，研究人员把样品判为有丝分裂期的标准是，超过九成的核同时出现这两种变化。</p></div>
+<figure><img src="media/shu28/scoring.webp" loading="lazy" width="1440" height="810" alt="左侧保留核边界，右侧染色体凝缩，完整核边界消失。">
+<figcaption>在这组比较中，超过 90% 的核都出现染色体凝缩和核膜解体这两个特征，整份样品才记作分裂期。</figcaption></figure></section><section class="section" id="part-11"><div class="text"><h2>先按列配对</h2><p>他们把同一批提取物分成两组。起初，两组都在间期。每一对样品加入的稳定型周期蛋白浓度相同。不同对之间的浓度各不相同。关键区别在于，他们什么时候阻断新蛋白质的合成。</p></div>
+<figure><img src="media/shu28/pairs.webp" loading="lazy" width="1440" height="810" alt="两排样品共用 16、24、32 和 40 nM 四个列标。">
+<figcaption>同一列的两管取自同一批提取物，外加浓度相同。横向换一列，看的就是另一对样品。</figcaption></figure></section><section class="section" id="part-12"><div class="text"><h2>多出一小时</h2><p>第一组一开始就阻断。这时，提取物只能靠已有的周期蛋白来启动有丝分裂。第二组则等了一个小时。这段时间足够提取物合成自身的周期蛋白，进入有丝分裂期。</p></div>
+<figure><img src="media/shu28/timing.webp" loading="lazy" width="1440" height="810" alt="上排在零时加入 CHX，下排仍能合成蛋白。">
+<figcaption>环己酰亚胺会阻断新蛋白的合成。下排比上排多出一小时，期间可以合成包括内源周期蛋白 B 在内的多种蛋白。</figcaption></figure></section><section class="section" id="part-13"><div class="text"><h2>哪部分周期蛋白留了下来？</h2><p>然后，他们也阻断了第二组的蛋白质合成。随着提取物降解自身的周期蛋白，稳定型的那一部分留了下来。剩下这些够维持有丝分裂状态吗？我们分两行来看。</p></div>
+<figure><img src="media/shu28/stability.webp" loading="lazy" width="1440" height="810" alt="下排在第 60 分钟加入 CHX，右侧区分内源和外加周期蛋白的去向。">
+<figcaption>内源周期蛋白被降解时，外加的稳定型仍能保留。Sha 等人在图 2c 和 2d 中分别检查了这两种来源。</figcaption></figure></section><section class="section" id="part-14"><div class="text"><h2>夹住进入阈值</h2><p>先看启动。外加浓度为每升三十二纳摩尔时，提取物停留在间期。升到四十，提取物进入了有丝分裂期。这就把启动阈值限定在了这两个浓度之间。再从高到低读第二行。</p></div>
+<figure><img src="media/shu28/entry.webp" loading="lazy" width="1440" height="810" alt="进入测试一行的括号跨过 32 到 40 nM。">
+<figcaption>32 nM 的样品留在间期，40 nM 的样品进入分裂期。这两点给出了这批提取物进入阈值的范围。</figcaption></figure></section><section class="section" id="part-15"><div class="text"><h2>从高往低读下排</h2><p>在每升二十四纳摩尔的那份样品里，有丝分裂状态得以维持。在十六这个浓度，它回到了间期。看看两段阈值范围之间的间隔。能让一份样品维持分裂状态的浓度，却不足以让另一份开始分裂。</p></div>
+<figure><img src="media/shu28/exit.webp" loading="lazy" width="1440" height="810" alt="下排括号跨过 16 到 24 nM，位于上排括号左侧。">
+<figcaption>加 24 nM 的样品维持分裂期，加 16 nM 的另一份样品退回间期。退出阈值所在的区间低于进入阈值所在的区间。</figcaption></figure></section><section class="section" id="part-16"><div class="text"><h2>再看 24 nM</h2><p>回到二十四。沿两行分别往前追溯。一份从未进入有丝分裂期，另一份早已跨过了启动阈值。在三十二这个浓度，也能看到同样的差别。这种状态依赖于先前经历的现象，叫作滞后。</p></div>
+<figure><img src="media/shu28/history.webp" loading="lazy" width="1440" height="810" alt="24 nM 一列上排为间期，下排为分裂期。">
+<figcaption>沿 24 nM 这一列往下看，相同的外加浓度对应两种结果。系统对来路的这种依赖叫作滞后。</figcaption></figure></section><section class="section" id="part-17"><div class="text"><h2>把阻断时间对齐</h2><p>多等一小时，提取物还可能合成其他蛋白质。为此，作者还做了另一项比较。这次，他们同时阻断两组的蛋白质合成。其中一组靠额外补充的可降解周期蛋白进入有丝分裂期。维持有丝分裂所需的阈值仍然更低。</p></div>
+<figure><img src="media/shu28/control.webp" loading="lazy" width="1440" height="810" alt="两组零时都加 CHX，只有下排额外加入可降解的周期蛋白 B。">
+<figcaption>这次两组同时加入抑制剂，靠额外的可降解周期蛋白让其中一组先进入分裂期。作者在正文报告阈值差异依然存在，未另附数据图。</figcaption></figure></section><section class="section" id="part-18"><div class="text"><h2>改变反馈，再看振荡</h2><p>这种表现有多少来自反馈？在另一项研究里，Joseph Pomerening 和同事加入了一种改造过的激酶，绕开了经由两个抑制位点的反馈。激酶活性依然时高时低。但变化没那么突然，波动幅度也逐渐缩小。这说明反馈有助于让状态转换变得更急剧。</p></div>
+<figure><img src="media/shu28/oscillator.webp" loading="lazy" width="1440" height="810" alt="上方曲线转折陡峭，下方曲线起伏平缓，振幅逐次减小。">
+<figcaption>另一项研究绕开了两个抑制性位点，活性变化随之变缓，振幅逐渐减小。曲线只示意变化趋势，周期和振幅均未按原始数据标定。</figcaption></figure></section><section class="section" id="part-19"><div class="text"><h2>数字里少了什么</h2><p>所以，片头那个数字少告诉了我们什么？它告诉我们稳定型周期蛋白有多少。它没有告诉我们，激酶已经怎样改变了那些调控它的蛋白质。要预测接下来会发生什么，还得知道系统是从哪种状态走到这里的。</p></div>
+<figure><img src="media/shu28/return.webp" loading="lazy" width="1440" height="810" alt="左侧一直留在间期，右侧在阻断前已进入分裂期，随后仍保持分裂状态。">
+<figcaption>24 nM 告诉我们加了多少稳定型周期蛋白。要预测这批样品的结局，还得知道它先前是否进入过分裂期。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC298711/#F2">Sha et al. (2003) · Figure 2</a></li><li><a href="https://www.rcsb.org/structure/4YC3">Human CDK1–cyclin B1–Cks2 · PDB 4YC3</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/17360425/">Wee1 regulation · Xenopus</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/16122424/">Pomerening et al. (2005) · Feedback and oscillations</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵如何工作？</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="mitotic-hysteresis.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
