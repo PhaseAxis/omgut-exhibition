@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Is DNA Copied Only Once? · PhaseAxis</title>
+<meta name="description" content="Both copies inherit the origin sequence. Follow the pair of rings that made the first start possible.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/dna-replication-licensing.html">
+<meta property="og:title" content="Why Is DNA Copied Only Once? · PhaseAxis">
+<meta property="og:description" content="Both copies inherit the origin sequence. Follow the pair of rings that made the first start possible.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu27/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/dna-replication-licensing.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/dna-replication-licensing.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/dna-replication-licensing-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/dna-replication-licensing.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="dna-replication-licensing-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Why Is DNA Copied Only Once?</h1>
+<p>Both copies inherit the origin sequence. Follow the pair of rings that made the first start possible.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 27 · 4:58</strong></div>
+<div class="screen">
+<video controls data-film="shu27" playsinline preload="none" poster="media/shu27/cover-16x9.en.webp" aria-label="Why Is DNA Copied Only Once?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu27/34dc2a2aac7f37b0f69f557b21f1732baa1d7973e4f94fb13e574b83546c848f/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu27/en.vtt?v=6bd48dc51c039d8c">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu27/zh-Hans.vtt?v=6bd48dc51c039d8c">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu27/zh-en.vtt?v=6bd48dc51c039d8c">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Two copies</button><button type="button" data-time="16"><time datetime="PT16S">0:16</time>A sequence and a pair of rings</button><button type="button" data-time="29"><time datetime="PT29S">0:29</time>Loading the first ring</button><button type="button" data-time="47"><time datetime="PT47S">0:47</time>Through both rings</button><button type="button" data-time="61"><time datetime="PT61S">1:01</time>Activating the helicases</button><button type="button" data-time="79"><time datetime="PT79S">1:19</time>Passing on opposite strands</button><button type="button" data-time="96"><time datetime="PT96S">1:36</time>Building the new strands</button><button type="button" data-time="117"><time datetime="PT117S">1:57</time>Count the rings again</button><button type="button" data-time="136"><time datetime="PT136S">2:16</time>When loading is possible</button><button type="button" data-time="161"><time datetime="PT161S">2:41</time>Testing the controls</button><button type="button" data-time="184"><time datetime="PT184S">3:04</time>Where did copying start?</button><button type="button" data-time="204"><time datetime="PT204S">3:24</time>Reading a two-dimensional gel</button><button type="button" data-time="223"><time datetime="PT223S">3:43</time>An origin fires again</button><button type="button" data-time="244"><time datetime="PT244S">4:04</time>Copied by a neighboring fork</button><button type="button" data-time="274"><time datetime="PT274S">4:34</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu27/34dc2a2aac7f37b0f69f557b21f1732baa1d7973e4f94fb13e574b83546c848f/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=8" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Two copies</a><a href="#part-2"><span>02</span>A sequence and a pair of rings</a><a href="#part-3"><span>03</span>Loading the first ring</a><a href="#part-4"><span>04</span>Through both rings</a><a href="#part-5"><span>05</span>Activating the helicases</a><a href="#part-6"><span>06</span>Passing on opposite strands</a><a href="#part-7"><span>07</span>Building the new strands</a><a href="#part-8"><span>08</span>Count the rings again</a><a href="#part-9"><span>09</span>When loading is possible</a><a href="#part-10"><span>10</span>Testing the controls</a><a href="#part-11"><span>11</span>Where did copying start?</a><a href="#part-12"><span>12</span>Reading a two-dimensional gel</a><a href="#part-13"><span>13</span>An origin fires again</a><a href="#part-14"><span>14</span>Copied by a neighboring fork</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Two copies</h2><p>Take a short stretch of DNA in a budding yeast cell. After this stretch has replicated, there will be two copies of it. Both will carry the sequence where copying began. So what keeps either copy from starting again?</p></div>
+<figure><img src="media/shu27/origin.webp" loading="lazy" width="1440" height="810" alt="Two copies">
+<figcaption>Both copies retain the same sequence. Blue marks the newly made strands.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>A sequence and a pair of rings</h2><p>Let's follow two things at that spot. One is the sequence of bases along the DNA. The other is a pair of protein rings that the cell puts around it. Watch what happens to each of them.</p></div>
+<figure><img src="media/shu27/bases.webp" loading="lazy" width="1440" height="810" alt="A sequence and a pair of rings">
+<figcaption>The bracket marks a sequence on the duplex. It is a location marker.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Loading the first ring</h2><p>Before copying begins, in G1, a complex called ORC recognizes the origin. With help from Cdc6 and Cdt1, it loads the first MCM ring. A second ring loads facing the first. Each ring has six subunits. The loading intermediate and the completed pair are separate structural snapshots. Loading the second ring involves additional rearrangements.</p></div>
+<figure><img src="media/shu27/loader.webp" loading="lazy" width="1440" height="810" alt="Loading the first ring">
+<figcaption>The loading intermediate in 5V8F contains 39 modeled base pairs. Partners are highlighted within the same structure.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Through both rings</h2><p>Let's look through the front of the rings. Trace the red strand from left to right. Now follow the gold one. Both strands pass through both rings, still paired together. This is what it means for an origin to be licensed.</p></div>
+<figure><img src="media/shu27/lens.webp" loading="lazy" width="1440" height="810" alt="Through both rings">
+<figcaption>The viewing lens reveals both strands inside the loaded double hexamer. DNA beyond 5BK4 is illustrative.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Activating the helicases</h2><p>Now the cell enters S phase. Two kinases, DDK and S phase CDK, help set the rings in motion. Each ring joins up with Cdc45 and a complex called GINS. Together they form a helicase, a motor that opens DNA.</p></div>
+<figure><img src="media/shu27/firing.webp" loading="lazy" width="1440" height="810" alt="Activating the helicases">
+<figcaption>The CMG pair comes from 7Z13. Polymerase ε is omitted to expose the central region.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Passing on opposite strands</h2><p>As the origin opens, another protein, Mcm10, helps activate the motors. Look again at what runs through each ring. One motor now surrounds the red strand. The other surrounds the gold. They travel in opposite directions, passing each other on the way out. Each motor follows a template from 3′ to 5′. The widened region illustrates the topology after strand exclusion.</p></div>
+<figure><img src="media/shu27/bypass.webp" loading="lazy" width="1440" height="810" alt="Passing on opposite strands">
+<figcaption>Two copies of the 8P62 helicase core illustrate the bypass model. The paths between structures are inferred.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Building the new strands</h2><p>Behind them, each exposed strand serves as a template. DNA polymerases build a complementary strand along each one. They can add bases only at the growing strand's 3′ end. So at each fork, one new strand grows with the fork. The other grows in short pieces that are later joined.</p></div>
+<figure><img src="media/shu27/synthesis.webp" loading="lazy" width="1440" height="810" alt="Building the new strands">
+<figcaption>Blue strands grow from their 3′ ends. Short segments and their spacing are illustrative.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>Count the rings again</h2><p>Come back to the stretch we marked. Each copy now has one old strand and one new strand. Count the copies of the origin sequence. Two. Now count the pairs of rings waiting there. Zero. The very rings that started the process have traveled away with the forks.</p></div>
+<figure><img src="media/shu27/copies.webp" loading="lazy" width="1440" height="810" alt="Count the rings again">
+<figcaption>Each duplex has a parental strand and a new strand. The original motors have moved away.</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>When loading is possible</h2><p>So why can't the cell just load another pair? The timing of loading gives us the answer. Low CDK activity in G1 allows rings to load. As activity rises, it helps fire licensed origins and blocks fresh loading. In yeast, these controls act on ORC, Cdc6, and the supply of free MCM in the nucleus.</p></div>
+<figure><img src="media/shu27/timing.webp" loading="lazy" width="1440" height="810" alt="When loading is possible">
+<figcaption>The low CDK window permits licensing. The timing diagram has no quantitative activity scale.</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>Testing the controls</h2><p>What if we loosen some of those controls after the DNA has already been copied? Brian Green and his colleagues held budding yeast cells in the cell cycle after S phase. In both groups, they kept MCM available in the nucleus. In the test group, they also switched on a modified form of Cdc6 that escaped some of its usual controls.</p></div>
+<figure><img src="media/shu27/arrest.webp" loading="lazy" width="1440" height="810" alt="Testing the controls">
+<figcaption>Green and colleagues induced both groups in G2/M. The test strain also expressed a modified Cdc6.</figcaption></figure></section><section class="section" id="part-11"><div class="text"><h2>Where did copying start?</h2><p>They focused on one stretch of chromosome three. Even if they found extra DNA there, copying might have started next door. How could they tell where it began? Imagine cutting out the same fragment from many cells. A fork coming in from one end gives a Y shape. A start inside the fragment opens a bubble between two forks.</p></div>
+<figure><img src="media/shu27/fragment.webp" loading="lazy" width="1440" height="810" alt="Where did copying start?">
+<figcaption>An incoming fork and a bubble formed inside the fragment give distinct DNA shapes.</figcaption></figure></section><section class="section" id="part-12"><div class="text"><h2>Reading a two-dimensional gel</h2><p>They separated the fragments in a gel, first in one direction, then in another. Size and shape affect how far each fragment travels. A probe picked out fragments containing the region of interest. Together, bubbles of different sizes trace a distinctive arc.</p></div>
+<figure><img src="media/shu27/gel.webp" loading="lazy" width="1440" height="810" alt="Reading a two-dimensional gel">
+<figcaption>Each point illustrates a population of fragments. Together the bubble intermediates produce an arc.</figcaption></figure></section><section class="section" id="part-13"><div class="text"><h2>An origin fires again</h2><p>Two hours after induction, that arc appeared in the test group. The control showed no such arc. Copying had started again inside the fragment. In a separate test, removing the origin there eliminated most of the extra copying in that region. Even with other controls still in place, this particular origin could slip through. The two-hour experiment used a probe for ARS317. The deletion test compared copy number after three hours. These results apply to this locus and genetic background.</p></div>
+<figure><img src="media/shu27/signal.webp" loading="lazy" width="1440" height="810" alt="An origin fires again">
+<figcaption>Only the bubble signal from Figure 7A is illustrated. Other blot signals are omitted.</figcaption></figure></section><section class="section" id="part-14"><div class="text"><h2>Copied by a neighboring fork</h2><p>Now we can see why the cell separates loading from firing. The DNA carries the sequence forward into both copies. The rings leave with the forks, and the window for loading has closed. An origin can even be copied by a neighboring fork before it ever fires. What matters is that each stretch of DNA gets copied once. As the cell leaves mitosis, kinase activity falls, and loading can begin again.</p></div>
+<figure><img src="media/shu27/incoming.webp" loading="lazy" width="1440" height="810" alt="Copied by a neighboring fork">
+<figcaption>A fork from outside can copy the origin sequence before the origin itself fires.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://www.rcsb.org/structure/5V8F">Loading intermediate · PDB 5V8F</a></li><li><a href="https://doi.org/10.1038/s41586-019-1768-0">Second MCM · Miller et al. (2019)</a></li><li><a href="https://www.rcsb.org/structure/5BK4">Loaded rings · PDB 5BK4</a></li><li><a href="https://www.rcsb.org/structure/7Z13">Opening the origin · PDB 7Z13</a></li><li><a href="https://www.rcsb.org/structure/8P62">Single template · PDB 8P62</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6847044/">Helicase activation · Douglas et al. (2018)</a></li><li><a href="https://www.nature.com/articles/35082600">CDK control · Nguyen et al. (2001)</a></li><li><a href="https://derisilab.ucsf.edu/pdfs/Green_MBC06.pdf#page=11">Reinitiation · Green et al. (2006), Fig. 7</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How does the sodium–potassium pump work?</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="dna-replication-licensing.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
