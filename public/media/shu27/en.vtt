@@ -1,257 +1,245 @@
 WEBVTT
 
 1
-00:00:00.250 --> 00:00:03.928
-Take a short stretch of DNA in a budding yeast cell.
+00:00:00.250 --> 00:00:06.138
+Every time this stretch of DNA gets copied, the starting sequence gets copied too.
 
 2
-00:00:03.940 --> 00:00:07.768
-After this stretch has replicated, there will be two copies of it.
+00:00:06.150 --> 00:00:09.338
+So why can't either copy start again right away?
 
 3
-00:00:07.780 --> 00:00:11.208
-Both will carry the sequence where copying began.
+00:00:09.350 --> 00:00:15.538
+In budding yeast, starting here takes a pair of protein rings called MCM.
 
 4
-00:00:11.220 --> 00:00:14.851
-So what keeps either copy from starting again?
+00:00:15.550 --> 00:00:17.918
+Let's try to catch them in the act.
 
 5
-00:00:15.283 --> 00:00:17.951
-Let's follow two things at that spot.
+00:00:18.350 --> 00:00:21.318
+Watch the glow on each piece of DNA.
 
 6
-00:00:17.963 --> 00:00:21.471
-One is the sequence of bases along the DNA.
+00:00:21.330 --> 00:00:24.218
+Each arriving ring brings one dye.
 
 7
-00:00:21.483 --> 00:00:25.751
-The other is a pair of protein rings that the cell puts around it.
+00:00:24.230 --> 00:00:27.218
+There’s one on the left. And one on the right.
 
 8
-00:00:25.763 --> 00:00:28.251
-Watch what happens to each of them.
+00:00:27.230 --> 00:00:30.418
+Now watch the right side. The light goes out.
 
 9
-00:00:28.683 --> 00:00:35.041
-Before copying begins, in G1, a complex called ORC recognizes the origin.
+00:00:30.430 --> 00:00:34.618
+Here comes another ring on the left. Twice as bright.
 
 10
-00:00:35.053 --> 00:00:40.521
-With help from Cdc6 and Cdt1, it loads the first MCM ring.
+00:00:34.630 --> 00:00:39.285
+The right lights up again, too. But only one ring at a time.
 
 11
-00:00:40.533 --> 00:00:42.801
-A second ring loads facing the first.
+00:00:39.717 --> 00:00:46.865
+What changed? On the right, a kinase had added phosphate groups to the loader, called ORC.
 
 12
-00:00:42.813 --> 00:00:45.851
-Each ring has six subunits.
+00:00:46.877 --> 00:00:49.065
+So what happened to that first ring?
 
 13
-00:00:46.283 --> 00:00:48.711
-Let's look through the front of the rings.
+00:00:49.077 --> 00:00:51.765
+Look at the gap between these two pieces.
 
 14
-00:00:48.723 --> 00:00:53.471
-Trace the red strand from left to right. Now follow the gold one.
+00:00:51.777 --> 00:00:54.885
+The whole DNA double helix fits through it.
 
 15
-00:00:53.483 --> 00:00:56.321
-Both strands pass through both rings, still paired together.
+00:00:55.317 --> 00:01:00.305
+To see if that gate stayed shut, the team put a dye on each side.
 
 16
-00:00:56.333 --> 00:01:00.651
-This is what it means for an origin to be licensed.
+00:01:00.317 --> 00:01:04.505
+On the left, the two sides came close and stayed close.
 
 17
-00:01:01.083 --> 00:01:03.151
-Now the cell enters S phase.
+00:01:04.517 --> 00:01:09.335
+On the right, even when the gate closed, the ring could still slip away.
 
 18
-00:01:03.163 --> 00:01:09.451
-Two kinases, DDK and S-phase CDK, help set the rings in motion.
+00:01:09.347 --> 00:01:13.718
+And without the first ring, there's nothing for the second one to pair with.
 
 19
-00:01:09.463 --> 00:01:13.941
-Each ring joins up with Cdc45 and a complex called GINS.
+00:01:14.150 --> 00:01:17.408
+So did the phosphate groups jam the gate open?
 
 20
-00:01:13.953 --> 00:01:18.385
-Together they form a helicase, a motor that opens DNA.
+00:01:17.420 --> 00:01:22.608
+Here's what another team caught by freezing the molecules and imaging them with electrons.
 
 21
-00:01:18.817 --> 00:01:24.415
-As the origin opens, another protein, Mcm10, helps activate the motors.
+00:01:22.620 --> 00:01:28.708
+A single ring around DNA. Look at the seam. It's completely shut.
 
 22
-00:01:24.427 --> 00:01:26.645
-Look again at what runs through each ring.
+00:01:28.720 --> 00:01:32.785
+Closing the ring is one thing. Keeping it there is another.
 
 23
-00:01:26.657 --> 00:01:30.835
-One motor now surrounds the red strand. The other surrounds the gold.
+00:01:33.217 --> 00:01:39.935
+To see what holds it there, follow the loader, ORC, at a yeast origin called ARS1.
 
 24
-00:01:30.847 --> 00:01:35.818
-They travel in opposite directions, passing each other on the way out.
+00:01:39.947 --> 00:01:44.635
+It grabs the DNA. With two helpers, it brings in the first ring.
 
 25
-00:01:36.250 --> 00:01:40.028
-Behind them, each exposed strand serves as a template.
+00:01:44.647 --> 00:01:47.135
+Notice which face of the ring it's touching.
 
 26
-00:01:40.040 --> 00:01:43.968
-DNA polymerases build a complementary strand along each one.
+00:01:47.147 --> 00:01:52.051
+As the loading complex comes apart, the ring closes around the DNA.
 
 27
-00:01:43.980 --> 00:01:47.538
-They can add bases only at the growing strand's 3′ end.
+00:01:52.483 --> 00:01:55.501
+Now look on the opposite face of that ring.
 
 28
-00:01:47.550 --> 00:01:51.338
-So at each fork, one new strand grows with the fork.
+00:01:55.513 --> 00:01:59.518
+An ORC binds a second stretch of DNA here.
 
 29
-00:01:51.350 --> 00:01:56.018
-The other grows in short pieces that are later joined.
+00:01:59.530 --> 00:02:04.701
+This site is weak. The loader gets an extra grip on the ring itself.
 
 30
-00:01:56.450 --> 00:01:58.188
-Come back to the stretch we marked.
+00:02:04.713 --> 00:02:07.901
+Follow the two sides of the gate up to the loader.
 
 31
-00:01:58.200 --> 00:02:02.928
-Each copy now has one old strand and one new strand.
+00:02:07.913 --> 00:02:12.451
+This contact helps position the loader to bring in the second ring.
 
 32
-00:02:02.940 --> 00:02:05.798
-Count the copies of the origin sequence. Two.
+00:02:12.883 --> 00:02:16.508
+There's a flexible stretch of protein tucked into that junction.
 
 33
-00:02:05.810 --> 00:02:09.588
-Now count the pairs of rings waiting there. Zero.
+00:02:16.520 --> 00:02:19.251
+It belongs to a piece of the loader called Orc2.
 
 34
-00:02:09.600 --> 00:02:15.818
-The very rings that started the process have traveled away with the forks.
+00:02:19.263 --> 00:02:23.701
+Its exact path is a prediction fitted to the microscope map.
 
 35
-00:02:16.250 --> 00:02:19.328
-So why can't the cell just load another pair?
+00:02:23.713 --> 00:02:27.751
+Here are three sites where a kinase can attach phosphate groups.
 
 36
-00:02:19.340 --> 00:02:21.808
-The timing of loading gives us the answer.
+00:02:27.763 --> 00:02:33.221
+Each addition takes up space and brings negative charge into the junction.
 
 37
-00:02:21.820 --> 00:02:25.728
-Low CDK activity in G1 allows rings to load.
+00:02:33.233 --> 00:02:39.318
+That could change how the two surfaces fit. The precise rearrangement is still unknown.
 
 38
-00:02:25.740 --> 00:02:30.678
-As activity rises, it helps fire licensed origins and blocks fresh loading.
+00:02:39.750 --> 00:02:43.318
+How can we tell which step actually fails?
 
 39
-00:02:30.690 --> 00:02:40.251
-In yeast, these controls act on ORC, Cdc6, and the supply of free MCM in the nucleus.
+00:02:43.330 --> 00:02:47.568
+The researchers protected another part of the loader from phosphorylation,
 
 40
-00:02:40.683 --> 00:02:45.161
-What if we loosen some of those controls after the DNA has already been copied?
+00:02:47.580 --> 00:02:49.918
+so they could test Orc2 separately.
 
 41
-00:02:45.173 --> 00:02:50.321
-Brian Green and his colleagues held budding yeast cells in the cell cycle after S phase.
+00:02:49.930 --> 00:02:52.288
+The first ring still arrived.
 
 42
-00:02:50.333 --> 00:02:54.881
-In both groups, they kept MCM available in the nucleus.
+00:02:52.300 --> 00:02:55.918
+But now they couldn't detect the loader docked on its other face.
 
 43
-00:02:54.893 --> 00:03:03.185
-In the test group, they also switched on a modified form of Cdc6 that escaped some of its usual controls.
+00:02:55.930 --> 00:02:59.251
+And the number of pairs fell sharply.
 
 44
-00:03:03.617 --> 00:03:06.315
-They focused on one stretch of chromosome three.
+00:02:59.683 --> 00:03:02.801
+Take a look at a finished pair, end on.
 
 45
-00:03:06.327 --> 00:03:10.595
-Even if they found extra DNA there, copying might have started next door.
+00:03:02.813 --> 00:03:08.141
+Here's the gate of the first ring. Where would you put the other one?
 
 46
-00:03:10.607 --> 00:03:12.305
-How could they tell where it began?
+00:03:08.153 --> 00:03:10.278
+Almost exactly opposite.
 
 47
-00:03:12.317 --> 00:03:15.335
-Imagine cutting out the same fragment from many cells.
+00:03:10.290 --> 00:03:16.301
+Even if both gates opened, the DNA would have no straight way out through both.
 
 48
-00:03:15.347 --> 00:03:18.215
-A fork coming in from one end gives a Y shape.
+00:03:16.313 --> 00:03:22.051
+That offset may help explain why a pair holds on so much longer than a single ring.
 
 49
-00:03:18.227 --> 00:03:23.485
-A start inside the fragment opens a bubble between two forks.
+00:03:22.483 --> 00:03:24.551
+Now the cell enters S phase.
 
 50
-00:03:23.917 --> 00:03:29.255
-They separated the fragments in a gel, first in one direction, then in another.
+00:03:24.563 --> 00:03:30.851
+Two kinases, DDK and S-phase CDK, help set the rings in motion.
 
 51
-00:03:29.267 --> 00:03:32.805
-Size and shape affect how far each fragment travels.
+00:03:30.863 --> 00:03:35.341
+Each ring joins up with Cdc45 and a complex called GINS.
 
 52
-00:03:32.817 --> 00:03:35.955
-A probe picked out fragments containing the region of interest.
+00:03:35.353 --> 00:03:39.785
+Together they form a helicase, a motor that opens DNA.
 
 53
-00:03:35.967 --> 00:03:42.285
-Together, bubbles of different sizes trace a distinctive arc.
+00:03:40.217 --> 00:03:45.815
+As the origin opens, another protein, Mcm10, helps activate the motors.
 
 54
-00:03:42.717 --> 00:03:46.385
-Two hours after induction, that arc appeared in the test group.
+00:03:45.827 --> 00:03:48.045
+Look again at what runs through each ring.
 
 55
-00:03:46.397 --> 00:03:48.505
-The control showed no such arc.
+00:03:48.057 --> 00:03:52.235
+One motor now surrounds the red strand. The other surrounds the gold.
 
 56
-00:03:48.517 --> 00:03:51.355
-Copying had started again inside the fragment.
+00:03:52.247 --> 00:03:57.218
+They travel in opposite directions, passing each other on the way out.
 
 57
-00:03:51.367 --> 00:03:57.215
-In a separate test, removing the origin there eliminated most of the extra copying in that region.
+00:03:57.650 --> 00:04:01.088
+Now go back to the two copies of that starting sequence.
 
 58
-00:03:57.227 --> 00:04:03.051
-Even with other controls still in place, this particular origin could slip through.
+00:04:01.100 --> 00:04:05.908
+Each has the instructions. Neither inherits a waiting pair of rings.
 
 59
-00:04:03.483 --> 00:04:08.411
-Now we can see why the cell separates loading from firing.
+00:04:05.920 --> 00:04:12.128
+While copying is underway, kinase activity keeps the loader from easily rebuilding that pair.
 
 60
-00:04:08.423 --> 00:04:12.711
-The DNA carries the sequence forward into both copies.
+00:04:12.140 --> 00:04:16.788
+The cell also limits the supply of its helpers and free rings.
 
 61
-00:04:12.723 --> 00:04:17.111
-The rings leave with the forks, and the window for loading has closed.
-
-62
-00:04:17.123 --> 00:04:21.921
-An origin can even be copied by a neighboring fork before it ever fires.
-
-63
-00:04:21.933 --> 00:04:27.261
-What matters is that each stretch of DNA gets copied once.
-
-64
-00:04:27.273 --> 00:04:33.485
-As the cell leaves mitosis, kinase activity falls, and loading can begin again.
+00:04:16.800 --> 00:04:22.885
+Only as the cell leaves mitosis does kinase activity fall enough to let loading start again.

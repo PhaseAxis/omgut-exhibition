@@ -1,321 +1,306 @@
 WEBVTT
 
 1
-00:00:00.250 --> 00:00:03.928
-看出芽酵母细胞里这一小段 DNA。
-Take a short stretch of DNA in a budding yeast cell.
+00:00:00.250 --> 00:00:06.138
+每复制一次 DNA，复制起点的序列也跟着多了一份。
+Every time this stretch of DNA gets copied, the starting sequence gets copied too.
 
 2
-00:00:03.940 --> 00:00:07.768
-复制完成后，这一段就会有两份。
-After this stretch has replicated, there will be two copies of it.
+00:00:06.150 --> 00:00:09.338
+那两份 DNA 为什么不能马上再复制一轮？
+So why can't either copy start again right away?
 
 3
-00:00:07.780 --> 00:00:11.208
-两份都保留着复制开始处的序列。
-Both will carry the sequence where copying began.
+00:00:09.350 --> 00:00:15.538
+出芽酵母要从这里启动复制，得先装好一对叫 MCM 的蛋白环。
+In budding yeast, starting here takes a pair of protein rings called MCM.
 
 4
-00:00:11.220 --> 00:00:14.851
-那为什么其中任何一份都不会就地再启动一次？
-So what keeps either copy from starting again?
+00:00:15.550 --> 00:00:17.918
+我们来看看这对环是怎么凑齐的。
+Let's try to catch them in the act.
 
 5
-00:00:15.283 --> 00:00:17.951
-我们在原地盯住两样东西。
-Let's follow two things at that spot.
+00:00:18.350 --> 00:00:21.318
+盯住两段 DNA 上的亮光。
+Watch the glow on each piece of DNA.
 
 6
-00:00:17.963 --> 00:00:21.471
-一样是沿 DNA 排列的碱基序列。
-One is the sequence of bases along the DNA.
+00:00:21.330 --> 00:00:24.218
+每只环都带着一个荧光标记。
+Each arriving ring brings one dye.
 
 7
-00:00:21.483 --> 00:00:25.751
-另一样是细胞套在 DNA 上的一对蛋白环。
-The other is a pair of protein rings that the cell puts around it.
+00:00:24.230 --> 00:00:27.218
+左边来了一只。右边也来了一只。
+There’s one on the left. And one on the right.
 
 8
-00:00:25.763 --> 00:00:28.251
-看看它们接下来的去向。
-Watch what happens to each of them.
+00:00:27.230 --> 00:00:30.418
+注意右边，光灭了。
+Now watch the right side. The light goes out.
 
 9
-00:00:28.683 --> 00:00:35.041
-复制开始前，在 G1 期，称为 ORC 的复合体识别复制起点。
-Before copying begins, in G1, a complex called ORC recognizes the origin.
+00:00:30.430 --> 00:00:34.618
+左边又来了一只。亮度翻了一倍。
+Here comes another ring on the left. Twice as bright.
 
 10
-00:00:35.053 --> 00:00:40.521
-在 Cdc6 和 Cdt1 的帮助下，它装上第一个 MCM 环。
-With help from Cdc6 and Cdt1, it loads the first MCM ring.
+00:00:34.630 --> 00:00:39.285
+右边也又亮了一次。可每次都只有一只环。
+The right lights up again, too. But only one ring at a time.
 
 11
-00:00:40.533 --> 00:00:42.801
-第二个环朝着第一个环装上去。
-A second ring loads facing the first.
+00:00:39.717 --> 00:00:46.865
+哪里变了？右边的装载蛋白 ORC 被激酶加上了磷酸基团。
+What changed? On the right, a kinase had added phosphate groups to the loader, called ORC.
 
 12
-00:00:42.813 --> 00:00:45.851
-每个环都有六个亚基。
-Each ring has six subunits.
+00:00:46.877 --> 00:00:49.065
+第一只环到底出了什么事？
+So what happened to that first ring?
 
 13
-00:00:46.283 --> 00:00:48.711
-透过这两个环的正面，看看里面。
-Let's look through the front of the rings.
+00:00:49.077 --> 00:00:51.765
+看这两个亚基之间的缺口。
+Look at the gap between these two pieces.
 
 14
-00:00:48.723 --> 00:00:53.471
-从左到右追踪红色链。再看金色链。
-Trace the red strand from left to right. Now follow the gold one.
+00:00:51.777 --> 00:00:54.885
+整条双螺旋都能从这里进去。
+The whole DNA double helix fits through it.
 
 15
-00:00:53.483 --> 00:00:56.321
-两条链一起穿过两个环，碱基依然配对。
-Both strands pass through both rings, still paired together.
+00:00:55.317 --> 00:01:00.305
+为了知道门能不能一直关着，研究者在门的两边各放了一个荧光标记。
+To see if that gate stayed shut, the team put a dye on each side.
 
 16
-00:00:56.333 --> 00:01:00.651
-这就是复制起点获得许可的含义。
-This is what it means for an origin to be licensed.
+00:01:00.317 --> 00:01:04.505
+左边，两侧靠拢后一直贴得很近。
+On the left, the two sides came close and stayed close.
 
 17
-00:01:01.083 --> 00:01:03.151
+00:01:04.517 --> 00:01:09.335
+右边，即使门一度合上，环仍可能脱落。
+On the right, even when the gate closed, the ring could still slip away.
+
+18
+00:01:09.347 --> 00:01:13.718
+第一只环走了，第二只来了也凑不成一对。
+And without the first ring, there's nothing for the second one to pair with.
+
+19
+00:01:14.150 --> 00:01:17.408
+难道磷酸基团把门卡在了打开的位置？
+So did the phosphate groups jam the gate open?
+
+20
+00:01:17.420 --> 00:01:22.608
+另一组研究者把分子快速冷冻，用电子显微镜看到了这一幕。
+Here's what another team caught by freezing the molecules and imaging them with electrons.
+
+21
+00:01:22.620 --> 00:01:28.708
+一只环套着 DNA。看这条接缝，门关得严严实实。
+A single ring around DNA. Look at the seam. It's completely shut.
+
+22
+00:01:28.720 --> 00:01:32.785
+环能关上。接下来，它怎样才能留在 DNA 上？
+Closing the ring is one thing. Keeping it there is another.
+
+23
+00:01:33.217 --> 00:01:39.935
+要找出是什么让环留住，来跟踪酵母 ARS1 起点的装载蛋白 ORC。
+To see what holds it there, follow the loader, ORC, at a yeast origin called ARS1.
+
+24
+00:01:39.947 --> 00:01:44.635
+它抓住 DNA，在两种辅助蛋白的帮助下招来第一只环。
+It grabs the DNA. With two helpers, it brings in the first ring.
+
+25
+00:01:44.647 --> 00:01:47.135
+记住它碰到的是环的哪一面。
+Notice which face of the ring it's touching.
+
+26
+00:01:47.147 --> 00:01:52.051
+装载复合物拆开时，环在 DNA 周围合拢。
+As the loading complex comes apart, the ring closes around the DNA.
+
+27
+00:01:52.483 --> 00:01:55.501
+现在看环的另一面。
+Now look on the opposite face of that ring.
+
+28
+00:01:55.513 --> 00:01:59.518
+一个 ORC 在这里结合另一段 DNA。
+An ORC binds a second stretch of DNA here.
+
+29
+00:01:59.530 --> 00:02:04.701
+这个位点结合得弱，装载蛋白还要抓住环本身。
+This site is weak. The loader gets an extra grip on the ring itself.
+
+30
+00:02:04.713 --> 00:02:07.901
+顺着门的两边，看到它们和装载蛋白接触的地方。
+Follow the two sides of the gate up to the loader.
+
+31
+00:02:07.913 --> 00:02:12.451
+这处接触帮助装载蛋白就位，好招来第二只环。
+This contact helps position the loader to bring in the second ring.
+
+32
+00:02:12.883 --> 00:02:16.508
+接合处藏着一段柔软的肽链，
+There's a flexible stretch of protein tucked into that junction.
+
+33
+00:02:16.520 --> 00:02:19.251
+来自装载蛋白的 Orc2 亚基。
+It belongs to a piece of the loader called Orc2.
+
+34
+00:02:19.263 --> 00:02:23.701
+这段链的具体走向，是结合电镜密度图预测的。
+Its exact path is a prediction fitted to the microscope map.
+
+35
+00:02:23.713 --> 00:02:27.751
+这里有三处位点，激酶可以在这些位置接上磷酸基团。
+Here are three sites where a kinase can attach phosphate groups.
+
+36
+00:02:27.763 --> 00:02:33.221
+每接上一个磷酸基团，就会多占一点空间，还会在这片区域引入负电荷。
+Each addition takes up space and brings negative charge into the junction.
+
+37
+00:02:33.233 --> 00:02:39.318
+两侧还能不能像原来那样贴合，就可能受到影响。具体怎么变，还没有定论。
+That could change how the two surfaces fit. The precise rearrangement is still unknown.
+
+38
+00:02:39.750 --> 00:02:43.318
+怎样才能看出到底是哪一步出了问题？
+How can we tell which step actually fails?
+
+39
+00:02:43.330 --> 00:02:47.568
+研究者把另一个亚基的磷酸化位点改掉，
+The researchers protected another part of the loader from phosphorylation,
+
+40
+00:02:47.580 --> 00:02:49.918
+单独检验 Orc2 的作用。
+so they could test Orc2 separately.
+
+41
+00:02:49.930 --> 00:02:52.288
+第一只环照样能来。
+The first ring still arrived.
+
+42
+00:02:52.300 --> 00:02:55.918
+可是研究者再也检测不到装载蛋白停靠在环另一面的复合物。
+But now they couldn't detect the loader docked on its other face.
+
+43
+00:02:55.930 --> 00:02:59.251
+成对的环也大幅减少。
+And the number of pairs fell sharply.
+
+44
+00:02:59.683 --> 00:03:02.801
+从端面看一对已经装好的环。
+Take a look at a finished pair, end on.
+
+45
+00:03:02.813 --> 00:03:08.141
+这是第一只环的门。你猜另一扇门在哪里？
+Here's the gate of the first ring. Where would you put the other one?
+
+46
+00:03:08.153 --> 00:03:10.278
+两扇门几乎正好相对。
+Almost exactly opposite.
+
+47
+00:03:10.290 --> 00:03:16.301
+即使同时打开，DNA 也找不到一道贯穿两只环的直通出口。
+Even if both gates opened, the DNA would have no straight way out through both.
+
+48
+00:03:16.313 --> 00:03:22.051
+这或许能解释为什么一对环能比单环留得久得多。
+That offset may help explain why a pair holds on so much longer than a single ring.
+
+49
+00:03:22.483 --> 00:03:24.551
 现在，细胞进入 S 期。
 Now the cell enters S phase.
 
-18
-00:01:03.163 --> 00:01:09.451
+50
+00:03:24.563 --> 00:03:30.851
 两种激酶 DDK 和 S 期 CDK 帮助启动这对环。
 Two kinases, DDK and S-phase CDK, help set the rings in motion.
 
-19
-00:01:09.463 --> 00:01:13.941
+51
+00:03:30.863 --> 00:03:35.341
 每个环都与 Cdc45 和 GINS 复合体组装起来。
 Each ring joins up with Cdc45 and a complex called GINS.
 
-20
-00:01:13.953 --> 00:01:18.385
+52
+00:03:35.353 --> 00:03:39.785
 它们组成一台能打开 DNA 的分子马达，也就是解旋酶。
 Together they form a helicase, a motor that opens DNA.
 
-21
-00:01:18.817 --> 00:01:24.415
+53
+00:03:40.217 --> 00:03:45.815
 起点打开的过程中，另一种蛋白 Mcm10 协助激活马达。
 As the origin opens, another protein, Mcm10, helps activate the motors.
 
-22
-00:01:24.427 --> 00:01:26.645
+54
+00:03:45.827 --> 00:03:48.045
 再看每个环里穿过的是什么。
 Look again at what runs through each ring.
 
-23
-00:01:26.657 --> 00:01:30.835
+55
+00:03:48.057 --> 00:03:52.235
 现在一台马达环抱红色链，另一台环抱金色链。
 One motor now surrounds the red strand. The other surrounds the gold.
 
-24
-00:01:30.847 --> 00:01:35.818
+56
+00:03:52.247 --> 00:03:57.218
 两台马达沿相反方向移动，交错而过，向外走去。
 They travel in opposite directions, passing each other on the way out.
 
-25
-00:01:36.250 --> 00:01:40.028
-在它们身后，每条露出的链都成了模板。
-Behind them, each exposed strand serves as a template.
-
-26
-00:01:40.040 --> 00:01:43.968
-DNA 聚合酶沿着每一条模板合成互补链。
-DNA polymerases build a complementary strand along each one.
-
-27
-00:01:43.980 --> 00:01:47.538
-它们只能在生长链的 3′ 端添加核苷酸。
-They can add bases only at the growing strand's 3′ end.
-
-28
-00:01:47.550 --> 00:01:51.338
-所以在每个复制叉，一条新链跟着复制叉向前延伸。
-So at each fork, one new strand grows with the fork.
-
-29
-00:01:51.350 --> 00:01:56.018
-另一条新链分段合成，随后连接起来。
-The other grows in short pieces that are later joined.
-
-30
-00:01:56.450 --> 00:01:58.188
-回到我们标出的这段 DNA。
-Come back to the stretch we marked.
-
-31
-00:01:58.200 --> 00:02:02.928
-每份 DNA 都有一条旧链和一条新链。
-Each copy now has one old strand and one new strand.
-
-32
-00:02:02.940 --> 00:02:05.798
-数数起点序列，有两份。
-Count the copies of the origin sequence. Two.
-
-33
-00:02:05.810 --> 00:02:09.588
-再数数还在原地等待的环，一对也没有。
-Now count the pairs of rings waiting there. Zero.
-
-34
-00:02:09.600 --> 00:02:15.818
-最初启动复制的那些环已经随复制叉离开了。
-The very rings that started the process have traveled away with the forks.
-
-35
-00:02:16.250 --> 00:02:19.328
-那细胞为什么不能再装一对？
-So why can't the cell just load another pair?
-
-36
-00:02:19.340 --> 00:02:21.808
-答案藏在装环的时机里。
-The timing of loading gives us the answer.
-
-37
-00:02:21.820 --> 00:02:25.728
-G1 期 CDK 活性低，环可以装上去。
-Low CDK activity in G1 allows rings to load.
-
-38
-00:02:25.740 --> 00:02:30.678
-活性升高后，CDK 帮助已获许可的起点启动，同时抑制再次装载。
-As activity rises, it helps fire licensed origins and blocks fresh loading.
-
-39
-00:02:30.690 --> 00:02:40.251
-在酵母中，这些调控作用于 ORC、Cdc6 和核内可供装载的游离 MCM。
-In yeast, these controls act on ORC, Cdc6, and the supply of free MCM in the nucleus.
-
-40
-00:02:40.683 --> 00:02:45.161
-如果等 DNA 复制完，再放松其中一部分限制，会怎样？
-What if we loosen some of those controls after the DNA has already been copied?
-
-41
-00:02:45.173 --> 00:02:50.321
-Brian Green 和同事让出芽酵母细胞停在 S 期之后。
-Brian Green and his colleagues held budding yeast cells in the cell cycle after S phase.
-
-42
-00:02:50.333 --> 00:02:54.881
-两组都让 MCM 留在细胞核里。
-In both groups, they kept MCM available in the nucleus.
-
-43
-00:02:54.893 --> 00:03:03.185
-实验组还诱导表达一种能避开部分正常调控的改造型 Cdc6。
-In the test group, they also switched on a modified form of Cdc6 that escaped some of its usual controls.
-
-44
-00:03:03.617 --> 00:03:06.315
-他们把目光放到第三号染色体上的一段 DNA。
-They focused on one stretch of chromosome three.
-
-45
-00:03:06.327 --> 00:03:10.595
-即使这里有额外复制，复制也可能从附近开始。
-Even if they found extra DNA there, copying might have started next door.
-
-46
-00:03:10.607 --> 00:03:12.305
-怎样知道从哪里开始？
-How could they tell where it began?
-
-47
-00:03:12.317 --> 00:03:15.335
-想象从很多细胞里切出同一段 DNA。
-Imagine cutting out the same fragment from many cells.
-
-48
-00:03:15.347 --> 00:03:18.215
-复制叉从一端进入，片段就呈 Y 形。
-A fork coming in from one end gives a Y shape.
-
-49
-00:03:18.227 --> 00:03:23.485
-从片段内部启动，两个复制叉之间就会出现复制泡。
-A start inside the fragment opens a bubble between two forks.
-
-50
-00:03:23.917 --> 00:03:29.255
-他们让片段在凝胶中先沿一个方向分离，再换一个方向。
-They separated the fragments in a gel, first in one direction, then in another.
-
-51
-00:03:29.267 --> 00:03:32.805
-片段的大小和形状都会影响它移动的距离。
-Size and shape affect how far each fragment travels.
-
-52
-00:03:32.817 --> 00:03:35.955
-探针标出含有目标区域的片段。
-A probe picked out fragments containing the region of interest.
-
-53
-00:03:35.967 --> 00:03:42.285
-大小不同的复制泡汇在一起，形成一条特征性的弧线。
-Together, bubbles of different sizes trace a distinctive arc.
-
-54
-00:03:42.717 --> 00:03:46.385
-诱导两小时后，实验组出现了这条弧。
-Two hours after induction, that arc appeared in the test group.
-
-55
-00:03:46.397 --> 00:03:48.505
-对照组没有这条弧。
-The control showed no such arc.
-
-56
-00:03:48.517 --> 00:03:51.355
-复制确实在片段内部再次启动了。
-Copying had started again inside the fragment.
-
 57
-00:03:51.367 --> 00:03:57.215
-另一项实验中，删掉那里的复制起点后，该区域大部分额外复制也消失了。
-In a separate test, removing the origin there eliminated most of the extra copying in that region.
+00:03:57.650 --> 00:04:01.088
+再看开头那两份起点序列。
+Now go back to the two copies of that starting sequence.
 
 58
-00:03:57.227 --> 00:04:03.051
-即使还有其他调控，这个特定起点仍有机会突破限制。
-Even with other controls still in place, this particular origin could slip through.
+00:04:01.100 --> 00:04:05.908
+每份都有起点序列，却都没有继承一对等着启动的环。
+Each has the instructions. Neither inherits a waiting pair of rings.
 
 59
-00:04:03.483 --> 00:04:08.411
-现在可以看出，细胞为什么把装载和启动分在两个时段。
-Now we can see why the cell separates loading from firing.
+00:04:05.920 --> 00:04:12.128
+复制期间，激酶的作用让装载蛋白很难重新凑齐这对环。
+While copying is underway, kinase activity keeps the loader from easily rebuilding that pair.
 
 60
-00:04:08.423 --> 00:04:12.711
-两份 DNA 都继承了起点序列。
-The DNA carries the sequence forward into both copies.
+00:04:12.140 --> 00:04:16.788
+细胞还会限制辅助蛋白和游离环的供应。
+The cell also limits the supply of its helpers and free rings.
 
 61
-00:04:12.723 --> 00:04:17.111
-环随复制叉离开，装环的时间窗口也已经关闭。
-The rings leave with the forks, and the window for loading has closed.
-
-62
-00:04:17.123 --> 00:04:21.921
-有些起点还没来得及启动，就被邻近的复制叉复制了。
-An origin can even be copied by a neighboring fork before it ever fires.
-
-63
-00:04:21.933 --> 00:04:27.261
-关键在于每段 DNA 都复制一次。
-What matters is that each stretch of DNA gets copied once.
-
-64
-00:04:27.273 --> 00:04:33.485
-细胞退出有丝分裂时，相关激酶活性降低，新一轮装载才得以开始。
-As the cell leaves mitosis, kinase activity falls, and loading can begin again.
+00:04:16.800 --> 00:04:22.885
+直到细胞退出有丝分裂，相关激酶的活性才降得足够低，让装载重新开始。
+Only as the cell leaves mitosis does kinase activity fall enough to let loading start again.
