@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA 受损，细胞怎样推迟复制？ · PhaseAxis</title>
+<meta name="description" content="两组细胞都加回了血清。18 小时后，为什么第二组里复制 DNA 的细胞少了这么多？">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/dna-damage-delay-zh.html">
+<meta property="og:title" content="DNA 受损，细胞怎样推迟复制？ · PhaseAxis">
+<meta property="og:description" content="两组细胞都加回了血清。18 小时后，为什么第二组里复制 DNA 的细胞少了这么多？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu31/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/dna-damage-delay-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/dna-damage-delay.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/dna-damage-delay-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/dna-damage-delay.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="dna-damage-delay.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>DNA 受损，<span>细胞</span><span>怎样</span>推迟复制？</h1>
+<p>两组细胞都加回了血清。18 小时后，为什么第二组里复制 DNA 的细胞少了这么多？</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 31 期 · 4:02</strong></div>
+<div class="screen">
+<video controls data-film="shu31" playsinline preload="none" poster="media/shu31/cover-16x9.zh-Hans.webp" aria-label="DNA 受损，细胞怎样推迟复制？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu31/d9b7afbafbd08156ff0dccc4c618d5b3210a76d95a37308786b8f5e48cb31c97/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu31/en.vtt?v=9b96448a870f7a56">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu31/zh-Hans.vtt?v=9b96448a870f7a56" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu31/zh-en.vtt?v=9b96448a870f7a56">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>两组细胞，同样的信号</button><button type="button" data-time="29"><time datetime="PT29S">0:29</time>2C 峰里藏着谁？</button><button type="button" data-time="66"><time datetime="PT66S">1:06</time>怎样看出 DNA 正在合成？</button><button type="button" data-time="87"><time datetime="PT87S">1:27</time>再取一批细胞</button><button type="button" data-time="109"><time datetime="PT109S">1:49</time>生长信号怎样放大？</button><button type="button" data-time="143"><time datetime="PT143S">2:23</time>从断裂到基因表达</button><button type="button" data-time="163"><time datetime="PT163S">2:43</time>ATP 在哪里结合？</button><button type="button" data-time="184"><time datetime="PT184S">3:04</time>去掉 p21 再试一次</button><button type="button" data-time="226"><time datetime="PT226S">3:46</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu31/d9b7afbafbd08156ff0dccc4c618d5b3210a76d95a37308786b8f5e48cb31c97/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>两组细胞，同样的信号</a><a href="#part-2"><span>02</span>2C 峰里藏着谁？</a><a href="#part-3"><span>03</span>怎样看出 DNA 正在合成？</a><a href="#part-4"><span>04</span>再取一批细胞</a><a href="#part-5"><span>05</span>生长信号怎样放大？</a><a href="#part-6"><span>06</span>从断裂到基因表达</a><a href="#part-7"><span>07</span>ATP 在哪里结合？</a><a href="#part-8"><span>08</span>去掉 p21 再试一次</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>两组细胞，同样的信号</h2><p>两组细胞收到了相同的生长信号。18 小时后，看看有多少细胞正在复制 DNA。这边约有 22%，另一边只有约 8%。第二组经历了什么？这是小鼠胚胎成纤维细胞。研究者撤去大部分血清，让多数细胞进入静息状态。他们用伽马射线照射其中一组，造成 DNA 损伤。在同一时间段，两组都加回血清。</p><p>研究者先用 0.1% 血清培养 96 小时，在照射前后将血清恢复到 10%。方法段写先重悬于含血清培养基，随即照射。结果段顺序相反。这里仅比较两组的照射条件。</p></div>
+<figure><img src="media/shu31/serum.webp" loading="lazy" width="1440" height="810" alt="两组细胞，同样的信号">
+<figcaption>每个点代表约一个百分点。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>2C 峰里藏着谁？</h2><p>怎样看出哪些细胞已经开始复制？先看每个细胞含有多少 DNA。把复制前的 DNA 含量记作 2C。经过 S 期，含量翻倍，达到 4C。让染色的细胞逐个通过流式细胞仪。荧光信号反映每个细胞的 DNA 含量。把读数叠起来，2C 附近出现一个峰。静息细胞和正在准备复制的细胞都落在这里。刚开始复制的细胞也可能藏在峰里。</p><p>碘化丙啶染色后，用荧光强度估计每个细胞的 DNA 含量。G2 期与分裂期细胞都可能落在 4C 附近。</p></div>
+<figure><img src="media/shu31/content.webp" loading="lazy" width="1440" height="810" alt="2C 峰里藏着谁？">
+<figcaption>按 DNA 含量堆叠的模拟读数。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>怎样看出 DNA 正在合成？</h2><p>于是，每次取样前的最后两小时，研究者都提供一种叫 BrdU 的原料。细胞能把它掺入新合成的 DNA。用抗体检出标记，把信号画在纵轴上。现在，即使接近 2C，强标记也一眼可见。</p><p>散点用于演示读图。修复过程也能掺入标记。判断 S 期要结合两种信号与群体分布，标记期间还可能跨期。</p></div>
+<figure><img src="media/shu31/pulse.webp" loading="lazy" width="1440" height="810" alt="怎样看出 DNA 正在合成？">
+<figcaption>纵轴换成 BrdU 标记信号，横轴位置保持不变。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>再取一批细胞</h2><p>回到第 18 小时，看标记群下方。照射后，更多细胞留在 DNA 含量低的那一群。24 小时重新取样，已有许多细胞进入 S 期。这种分布变化提示进入 S 期有所推迟。它无法测出单个复制叉的速度。</p><p>照射组的 S 期比例从约 8% 升至约 38%。取样破坏细胞，前后两次看到的是不同样本。受照射的细胞也可能在后续阶段延迟。</p></div>
+<figure><img src="media/shu31/samples.webp" loading="lazy" width="1440" height="810" alt="再取一批细胞">
+<figcaption>图 3 B、D 的柱高估读，保留论文分组，未画误差线。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>生长信号怎样放大？</h2><p>平时，是什么推动细胞走过 G1 期？生长信号促进周期蛋白 D 积累。周期蛋白和称为 CDK 的酶配对。这些复合物给一种叫 Rb 的蛋白加上磷酸基团。随着 Rb 的抑制减弱，E2F 能启动一批基因，帮助细胞复制 DNA，并制造更多周期蛋白。激酶活性随之升高，进一步减弱 Rb 的抑制。这样，进入 S 期的推动力就会自我增强。</p><p>周期蛋白 D 与 CDK4 或 CDK6 配对。周期蛋白 E 和 CDK2 帮助维持 Rb 的磷酸化。画面只显示一个结合界面，省略调控位点。</p></div>
+<figure><img src="media/shu31/rb.webp" loading="lazy" width="1440" height="810" alt="生长信号怎样放大？">
+<figcaption>Rb 口袋和 E2F2 激活肽段。分离路径为示意。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>从断裂到基因表达</h2><p>DNA 两条链都断裂时，情况就可能改变。经过 ATM 的损伤信号有助于稳定 p53。随着 p53 积累，它会启动编码 p21 的基因。p21 能抑制其中一些周期蛋白与激酶的复合物。</p><p>断口和 p53 结合的调控序列是两处不同的位置。平时 MDM2 促进 p53 降解，损伤信号能减慢这一过程。这里聚焦转录反应，省略其他快速检查点通路。</p></div>
+<figure><img src="media/shu31/p53.webp" loading="lazy" width="1440" height="810" alt="从断裂到基因表达">
+<figcaption>人 p53 与 CDKN1A 调控序列结合。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>ATP 在哪里结合？</h2><p>看看它的近亲 p27 是怎么结合的。一段抓住周期蛋白 A。顺着这条链往前看。它伸进了 CDK2 结合 ATP 所需的口袋。这样就阻碍了反应所需的磷酸基团供给。生化研究支持 p21 采用类似的抑制方式。</p><p>两个结构分别展示 ATP 和 p27 结合态。关于 p21 的类似模型有生化依据。CDK2 只是一个例子，缺少它的细胞仍可推迟进入 S 期。</p></div>
+<figure><img src="media/shu31/pocket.webp" loading="lazy" width="1440" height="810" alt="ATP 在哪里结合？">
+<figcaption>以 CDK2 为参照并排展示两个结构，红色为 p27。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>去掉 p21 再试一次</h2><p>如果 p21 能让细胞等一等，缺少它会怎样？另一组研究者用了处在不同周期阶段的细胞。对每种基因型，用照射后的 S 期比例除以它自身未照射对照的 S 期比例。比值为 1，就表示比例没有下降。野生型的比值约为 0.42。缺少 p21 时，约为 0.74。降幅变小了，但仍有下降。可见，p21 是促成等待的因素之一。生长信号可以准时到达，细胞却能推迟复制受损的 DNA。</p><p>这次用 5.5 Gy 照射，14 小时后开始标记 4 小时。图 1 给出四次实验的均值和标准差，片中只取近似均值。0.74 表示 S 期比例保留了对照值的 74%，不能读作全部细胞的 74%。</p></div>
+<figure><img src="media/shu31/ratio.webp" loading="lazy" width="1440" height="810" alt="去掉 p21 再试一次">
+<figcaption>两组各自与同基因型未照射组比较。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2174178/">Serum stimulation and irradiation · Fig. 3</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC15340/">Genetic tests of arrest · Figs. 1–2</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4297576/">p21 inhibition models</a></li><li><a href="https://www.rcsb.org/structure/1N4M">PDB 1N4M</a></li><li><a href="https://www.rcsb.org/structure/3TS8">PDB 3TS8</a></li><li><a href="https://www.rcsb.org/structure/1JSU">PDB 1JSU</a></li><li><a href="https://www.rcsb.org/structure/1FIN">PDB 1FIN</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="mitotic-switch-zh.html"><span>接着看</span>
+<strong>周期蛋白慢慢积累，细胞为什么突然进入分裂？</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="dna-damage-delay.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

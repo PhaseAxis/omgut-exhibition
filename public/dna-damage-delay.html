@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does DNA Damage Delay Replication? · PhaseAxis</title>
+<meta name="description" content="Two cultures receive fresh serum. Eighteen hours later, why are so few cells in the second culture copying DNA?">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/dna-damage-delay.html">
+<meta property="og:title" content="How Does DNA Damage Delay Replication? · PhaseAxis">
+<meta property="og:description" content="Two cultures receive fresh serum. Eighteen hours later, why are so few cells in the second culture copying DNA?">
+<meta property="og:image" content="https://phaseaxis.org/media/shu31/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/dna-damage-delay.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/dna-damage-delay.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/dna-damage-delay-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/dna-damage-delay.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="dna-damage-delay-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>How Does DNA Damage Delay Replication?</h1>
+<p>Two cultures receive fresh serum. Eighteen hours later, why are so few cells in the second culture copying DNA?</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 31 · 4:02</strong></div>
+<div class="screen">
+<video controls data-film="shu31" playsinline preload="none" poster="media/shu31/cover-16x9.en.webp" aria-label="How Does DNA Damage Delay Replication?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu31/d9b7afbafbd08156ff0dccc4c618d5b3210a76d95a37308786b8f5e48cb31c97/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu31/en.vtt?v=9b96448a870f7a56">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu31/zh-Hans.vtt?v=9b96448a870f7a56">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu31/zh-en.vtt?v=9b96448a870f7a56">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Two cultures, one signal</button><button type="button" data-time="29"><time datetime="PT29S">0:29</time>What hides in the first peak?</button><button type="button" data-time="66"><time datetime="PT66S">1:06</time>A second measurement</button><button type="button" data-time="87"><time datetime="PT87S">1:27</time>A later sample</button><button type="button" data-time="109"><time datetime="PT109S">1:49</time>Reinforcing entry</button><button type="button" data-time="143"><time datetime="PT143S">2:23</time>From a break to a gene</button><button type="button" data-time="163"><time datetime="PT163S">2:43</time>The ATP site</button><button type="button" data-time="184"><time datetime="PT184S">3:04</time>Remove p21</button><button type="button" data-time="226"><time datetime="PT226S">3:46</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu31/d9b7afbafbd08156ff0dccc4c618d5b3210a76d95a37308786b8f5e48cb31c97/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Two cultures, one signal</a><a href="#part-2"><span>02</span>What hides in the first peak?</a><a href="#part-3"><span>03</span>A second measurement</a><a href="#part-4"><span>04</span>A later sample</a><a href="#part-5"><span>05</span>Reinforcing entry</a><a href="#part-6"><span>06</span>From a break to a gene</a><a href="#part-7"><span>07</span>The ATP site</a><a href="#part-8"><span>08</span>Remove p21</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Two cultures, one signal</h2><p>Both cultures get the same signals to grow. Eighteen hours later, look at the cells copying their DNA. About twenty-two percent here. Just eight percent here. What happened to the second group? These are mouse embryo fibroblasts. Researchers reduced serum, so most cells went quiet. They exposed one group to gamma rays, damaging DNA. Both groups got fresh serum at around the same time.</p><p>After 96 hours at 0.1% serum, the researchers restored 10% serum around the time of irradiation. These are estimates from the wild-type bars in Figure 3.</p></div>
+<figure><img src="media/shu31/serum.webp" loading="lazy" width="1440" height="810" alt="Two cultures, one signal">
+<figcaption>Each mark represents about one percent of the population.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>What hides in the first peak?</h2><p>Which cells have begun DNA replication? Start with the amount of DNA in each cell. Take the amount before replication and call it 2C. During S phase, that amount doubles to 4C. Now pass stained cells through a flow cytometer. A flash of fluorescence tells us how much DNA each carries. Stack the readings. A peak forms near 2C. Quiet cells land there. So do cells preparing to copy. Even a cell just starting can hide in that peak.</p><p>Propidium iodide fluorescence estimates DNA content. The same 4C reading can belong to a cell in G2 or mitosis.</p></div>
+<figure><img src="media/shu31/content.webp" loading="lazy" width="1440" height="810" alt="What hides in the first peak?">
+<figcaption>Simulated DNA readings stacked by content.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>A second measurement</h2><p>So for the last two hours before each collection, the team supplied a building block called BrdU. Cells work it into newly made DNA. An antibody reveals the label. Plot that signal vertically. Now even near 2C, strong labeling stands out.</p><p>The scatter is illustrative. Synthesis during a pulse can include repair. The assay uses both signals and a population pattern to identify S phase.</p></div>
+<figure><img src="media/shu31/pulse.webp" loading="lazy" width="1440" height="810" alt="A second measurement">
+<figcaption>The vertical axis now shows BrdU labeling.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>A later sample</h2><p>Go back to eighteen hours. Look below the labeled cells. After irradiation, more cells remain in the low DNA group. At twenty-four hours, a fresh sample shows many in S phase. That pattern suggests a delay in entry. It can't tell us how fast an individual fork moves.</p><p>In irradiated cultures the estimated S fraction rises from about 8% to 38%. Each collection uses a different sample. The cells can also be delayed later in the cycle.</p></div>
+<figure><img src="media/shu31/samples.webp" loading="lazy" width="1440" height="810" alt="A later sample">
+<figcaption>Figure 3 B and D, read approximately from the bars.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Reinforcing entry</h2><p>So what normally gets a cell moving through G1? Growth signals raise cyclin D levels. Cyclins partner with enzymes called CDKs. Together they add phosphate groups to a protein called Rb. As Rb loosens its hold, E2F can turn on genes that help the cell copy DNA and make more cyclins. That boosts kinase activity and further weakens the restraint. So the push toward S phase reinforces itself.</p><p>Cyclin D partners with CDK4 or CDK6. Cyclin E and CDK2 help sustain Rb phosphorylation. The structure shows a binding interface, with regulatory sites omitted.</p></div>
+<figure><img src="media/shu31/rb.webp" loading="lazy" width="1440" height="810" alt="Reinforcing entry">
+<figcaption>Rb pocket and the E2F2 activation peptide.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>From a break to a gene</h2><p>A break in both DNA strands can change that outcome. Damage signaling through ATM helps stabilize p53. As p53 builds up, it turns on the gene for p21. And p21 can inhibit those cyclin kinase pairs.</p><p>The break and the response element are distinct sites. MDM2 normally promotes p53 turnover. Reduced turnover can raise p53 levels after DNA damage.</p></div>
+<figure><img src="media/shu31/p53.webp" loading="lazy" width="1440" height="810" alt="From a break to a gene">
+<figcaption>Human p53 on a CDKN1A regulatory sequence.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>The ATP site</h2><p>Look at how a close relative, p27, fits. One stretch grips cyclin A. Follow the chain across. It reaches into the pocket where CDK2 needs ATP. That blocks the supply of phosphate for the reaction. Biochemical studies support a similar strategy for p21.</p><p>The structures show alternative binding states. A related model for p21 is supported by biochemical evidence. CDK2 is one example. Cells lacking it can still delay S phase.</p></div>
+<figure><img src="media/shu31/pocket.webp" loading="lazy" width="1440" height="810" alt="The ATP site">
+<figcaption>Two structures aligned on CDK2. The red chain is p27.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>Remove p21</h2><p>If p21 helps cells wait, what happens without it? Another team used cells at mixed stages of the cycle. For each genotype, divide the S phase fraction after radiation by the fraction in its own untreated control. A value of one means no drop at all. With p21, the ratio was about point four two. Without it, about point seven four. The drop got smaller, but some of it remained. So p21 helps explain the wait. Growth signals can arrive on time, while the cell puts off copying damaged DNA.</p><p>This experiment used 5.5 Gy and a four-hour label starting 14 hours later. Figure 1 reports means and standard deviations for four experiments. A ratio of 0.74 means 74% of the control fraction.</p></div>
+<figure><img src="media/shu31/ratio.webp" loading="lazy" width="1440" height="810" alt="Remove p21">
+<figcaption>Each bar compares a genotype with its own untreated control.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2174178/">Serum stimulation and irradiation · Fig. 3</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC15340/">Genetic tests of arrest · Figs. 1–2</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4297576/">p21 inhibition models</a></li><li><a href="https://www.rcsb.org/structure/1N4M">PDB 1N4M</a></li><li><a href="https://www.rcsb.org/structure/3TS8">PDB 3TS8</a></li><li><a href="https://www.rcsb.org/structure/1JSU">PDB 1JSU</a></li><li><a href="https://www.rcsb.org/structure/1FIN">PDB 1FIN</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="mitotic-switch.html"><span>Up next</span>
+<strong>Why Does Mitosis Start So Suddenly?</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="dna-damage-delay.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
