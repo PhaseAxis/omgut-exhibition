@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>染色体已经分开了，为什么又掉头？ · PhaseAxis</title>
+<meta name="description" content="果蝇胚胎里，一条染色体慢下来，停住，又往相反方向走去。是什么改变了牵引的方向？">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/chromosome-reversal-zh.html">
+<meta property="og:title" content="染色体已经分开了，为什么又掉头？ · PhaseAxis">
+<meta property="og:description" content="果蝇胚胎里，一条染色体慢下来，停住，又往相反方向走去。是什么改变了牵引的方向？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu28/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/chromosome-reversal-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/chromosome-reversal.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/chromosome-reversal-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/chromosome-reversal.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="chromosome-reversal.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>染色体已经分开了，<span>为什么</span>又掉头？</h1>
+<p>果蝇胚胎里，一条染色体慢下来，停住，又往相反方向走去。是什么改变了牵引的方向？</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 28 期 · 4:54</strong></div>
+<div class="screen">
+<video controls data-film="shu28" playsinline preload="none" poster="media/shu28/cover-16x9.zh-Hans.webp" aria-label="染色体已经分开了，为什么又掉头？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu28/401fee41c234cd9e3c4d52c6b067c812d74a2582252bd9ffaf61a7cbd4c823f9/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu28/en.vtt?v=42608eb6c1035f68">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu28/zh-Hans.vtt?v=42608eb6c1035f68" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu28/zh-en.vtt?v=42608eb6c1035f68">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>走到一半，突然折返</button><button type="button" data-time="24"><time datetime="PT24S">0:24</time>两股相反的拉力</button><button type="button" data-time="43"><time datetime="PT43S">0:43</time>把两件事拆开</button><button type="button" data-time="72"><time datetime="PT72S">1:12</time>纠错的代价</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>Aurora B 留在了哪里？</button><button type="button" data-time="133"><time datetime="PT133S">2:13</time>一条带电的尾巴</button><button type="button" data-time="164"><time datetime="PT164S">2:44</time>一次结合能持续多久？</button><button type="button" data-time="193"><time datetime="PT193S">3:13</time>停下之后，谁来接手？</button><button type="button" data-time="221"><time datetime="PT221S">3:41</time>松开姐妹，保持牵引</button><button type="button" data-time="254"><time datetime="PT254S">4:14</time>这次没有折返</button><button type="button" data-time="278"><time datetime="PT278S">4:38</time>文献与结构</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu28/401fee41c234cd9e3c4d52c6b067c812d74a2582252bd9ffaf61a7cbd4c823f9/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=8" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>走到一半，突然折返</a><a href="#part-2"><span>02</span>两股相反的拉力</a><a href="#part-3"><span>03</span>把两件事拆开</a><a href="#part-4"><span>04</span>纠错的代价</a><a href="#part-5"><span>05</span>Aurora B 留在了哪里？</a><a href="#part-6"><span>06</span>一条带电的尾巴</a><a href="#part-7"><span>07</span>一次结合能持续多久？</a><a href="#part-8"><span>08</span>停下之后，谁来接手？</a><a href="#part-9"><span>09</span>松开姐妹，保持牵引</a><a href="#part-10"><span>10</span>这次没有折返</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>走到一半，突然折返</h2><p>看准这个金色标记。两份染色单体分开，其中一份往左走。它慢下来，居然又往右走了。是谁让它掉了头？这个现象发生在果蝇胚胎里。科学家拍下着丝粒上的荧光标记，每条姐妹染色单体各有一个。有些标记穿过纺锤体，又折了回来。</p><p>原片中，研究者给着丝粒组蛋白 Cid 加上荧光标记。动画用金色跟踪其中一个，运动经过重建与时间压缩。</p></div>
+<figure><img src="media/shu28/turn.webp" loading="lazy" width="1440" height="810" alt="走到一半，突然折返">
+<figcaption>盯住金色标记，看它如何折返。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>两股相反的拉力</h2><p>回到分离前的一刻。两条姐妹染色单体已经绷紧了。两极伸出的微管分别牵拉一条姐妹染色单体，力通过一个叫动粒的蛋白质复合体传递。黏连蛋白把姐妹维系在一起。</p></div>
+<figure><img src="media/shu28/tension.webp" loading="lazy" width="1440" height="810" alt="两股相反的拉力">
+<figcaption>两条姐妹的动粒分别朝向两极。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>把两件事拆开</h2><p>为了观察单独切开这道连接的后果，研究者先阻断了正常的后期启动。他们预先在黏连蛋白的一个亚基里插入了一小段序列。随后注入一种叫 TEV 蛋白酶的酶。这段序列正好嵌进酶的沟槽。就在这两个氨基酸之间，酶切断了蛋白质主链。现在，两条姐妹染色单体可以分开了。</p><p>Oliveira 团队用 Mad2 L13Q 阻断 APC/C 介导的正常后期启动。在这些胚胎里，改造过的 Rad21 仍可被 TEV 切开。</p></div>
+<figure><img src="media/shu28/cleave.webp" loading="lazy" width="1440" height="810" alt="把两件事拆开">
+<figcaption>底物肽段示意人工插入的 TEV 切点。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>纠错的代价</h2><p>起初，每一份都往原来那一极走。第一次折返出现的时间，平均在分离后约两分半钟。好好的连接怎么会松动？在分离前，松开连接有时能救下一条染色体。想象两条姐妹都被同一极捕获。它们之间的张力很低。松开一侧，对面那一极才有机会接手。</p></div>
+<figure><img src="media/shu28/correction.webp" loading="lazy" width="1440" height="810" alt="纠错的代价">
+<figcaption>画面演示同极附着，松开一边才有机会改正。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Aurora B 留在了哪里？</h2><p>看两个着丝粒之间被拉伸的区域。切开黏连蛋白，这种拉伸随之解除，即使两边本来都连对了。如果纠错机制还在运行呢？研究者追踪了一种叫 Aurora B 的酶。通常，随着姐妹分开，它离开着丝粒，聚集到纺锤体中央。人工切开后，它却留在移动的着丝粒附近。</p><p>荧光报告位置。仅凭位置，还无法认定哪一个底物在转向时发生了磷酸化。</p></div>
+<figure><img src="media/shu28/aurora.webp" loading="lazy" width="1440" height="810" alt="Aurora B 留在了哪里？">
+<figcaption>上下两组对照中，酶的信号相对着丝粒的位置不同。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>一条带电的尾巴</h2><p>这就有可能削弱动粒的抓力。在接触处，有一种叫 Ndc80 的蛋白质复合体，它的头部贴着微管表面的起伏。一条带正电的柔性尾巴帮它抓稳，因为微管表面的负电荷会吸引它。Aurora B 能给这条尾巴加上磷酸基团。磷酸基团的负电荷减弱了这种吸引。尾巴贴住微管表面的时间减少，整个复合体也就更容易脱开。</p></div>
+<figure><img src="media/shu28/tail.webp" loading="lazy" width="1440" height="810" alt="一条带电的尾巴">
+<figcaption>原丝与结合头部来自拟合结构，柔性尾巴为示意。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>一次结合能持续多久？</h2><p>几个电荷的差别，影响能有多大？在另一项实验中，研究者追踪单个复合体，看它们落到固定在玻璃上的微管上。每个亮点持续的时间代表一次结合的时长。原来的尾巴让复合体停留约四百毫秒。用九处替换模拟磷酸化后，停留时间降到了二十二毫秒。相差将近二十倍。</p><p>Zaytsev 团队在体外把 Hec1 尾部九个位点换成天冬氨酸，模拟负电荷增加。两组拟合驻留时间为 417 ± 23 和 22 ± 1 毫秒。这个读数描述单个复合体的结合，不能据此推算胚胎里多久发生掉头。</p></div>
+<figure><img src="media/shu28/residence.webp" loading="lazy" width="1440" height="810" alt="一次结合能持续多久？">
+<figcaption>驻留时间取自论文表 1，两次闪光是示意。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>停下之后，谁来接手？</h2><p>回到胚胎里，许多接触点共同承受拉力。如果足够多的接触松开，左边就可能拉不住了。这能解释停下。可要往右走，还得有来自右边的牵引。一种可能的过程是这样。另一极的微管捕获了空出来的动粒。新的连接开始承力，染色体就折返了。影像拍到了掉头，接手过程是模型推演。</p><p>多条微管之间承受的拉力也可能重新分配。胚胎实验无法逐一辨认分子接触，更不能确定每次都完全脱开再捕获。</p></div>
+<figure><img src="media/shu28/switch.webp" loading="lazy" width="1440" height="810" alt="停下之后，谁来接手？">
+<figcaption>一种可能的牵引换向过程。</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>松开姐妹，保持牵引</h2><p>正常情况下，什么让这两件事协调起来？让分离酶得以切开黏连蛋白的那套系统，也会把周期蛋白送去降解。随着周期蛋白消失，它的搭档Cdk1 的活性随之降低。人工切开时，这种活性依然很高。于是研究者重复注射，这次还加入了抑制剂 p27，把活性降下来。染色体还会掉头吗？</p><p>APC/C 标记分离酶抑制蛋白和分裂期周期蛋白。前者降解使分离酶得到释放，后者降解使 Cdk1 活性下降。</p></div>
+<figure><img src="media/shu28/cdk.webp" loading="lazy" width="1440" height="810" alt="松开姐妹，保持牵引">
+<figcaption>新的实验组加入 CDK 抑制剂。</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>这次没有折返</h2><p>这一次，两组染色体稳步分开。Aurora B 转移到了中央。这一干预同时影响多个靶点，我们还不知道哪处接触最先松开。再看那个金色标记，它一路向前。姐妹已经彼此松开，却各自抓牢了纺锤体。</p></div>
+<figure><img src="media/shu28/rescue.webp" loading="lazy" width="1440" height="810" alt="这次没有折返">
+<figcaption>同时加入 TEV 与 p27 后的代表性分离过程。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3284228/">Oliveira et al. (2010) · Figures 1–5, Movie S4</a></li><li><a href="https://www.rcsb.org/structure/1LVB">TEV substrate · PDB 1LVB</a></li><li><a href="https://www.rcsb.org/structure/3IZ0">Ndc80 and tubulin · PDB 3IZ0</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4436829/">Zaytsev et al. (2015) · Table 1, Figures 3 and 8</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3479545/">Umbreit et al. (2012) · Ndc80 and microtubule dynamics</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵如何工作？</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="chromosome-reversal.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

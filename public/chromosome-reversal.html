@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Do Chromosomes Turn Back? · PhaseAxis</title>
+<meta name="description" content="In a fruit fly embryo, a chromosome slows, stops and heads back across the spindle. What changed the direction of the pull?">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/chromosome-reversal.html">
+<meta property="og:title" content="Why Do Chromosomes Turn Back? · PhaseAxis">
+<meta property="og:description" content="In a fruit fly embryo, a chromosome slows, stops and heads back across the spindle. What changed the direction of the pull?">
+<meta property="og:image" content="https://phaseaxis.org/media/shu28/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/chromosome-reversal.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/chromosome-reversal.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/chromosome-reversal-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/chromosome-reversal.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="chromosome-reversal-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Why Do Chromosomes Turn Back?</h1>
+<p>In a fruit fly embryo, a chromosome slows, stops and heads back across the spindle. What changed the direction of the pull?</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 28 · 4:54</strong></div>
+<div class="screen">
+<video controls data-film="shu28" playsinline preload="none" poster="media/shu28/cover-16x9.en.webp" aria-label="Why Do Chromosomes Turn Back?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu28/401fee41c234cd9e3c4d52c6b067c812d74a2582252bd9ffaf61a7cbd4c823f9/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu28/en.vtt?v=42608eb6c1035f68">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu28/zh-Hans.vtt?v=42608eb6c1035f68">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu28/zh-en.vtt?v=42608eb6c1035f68">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A reversal in a fly embryo</button><button type="button" data-time="24"><time datetime="PT24S">0:24</time>Opposite pulls</button><button type="button" data-time="43"><time datetime="PT43S">0:43</time>An artificial cut</button><button type="button" data-time="72"><time datetime="PT72S">1:12</time>The cost of a loose grip</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>Where is Aurora B?</button><button type="button" data-time="133"><time datetime="PT133S">2:13</time>A charged tail</button><button type="button" data-time="164"><time datetime="PT164S">2:44</time>How long does a contact last?</button><button type="button" data-time="193"><time datetime="PT193S">3:13</time>Stopping and reversing</button><button type="button" data-time="221"><time datetime="PT221S">3:41</time>Two changes at once</button><button type="button" data-time="254"><time datetime="PT254S">4:14</time>A different ending</button><button type="button" data-time="278"><time datetime="PT278S">4:38</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu28/401fee41c234cd9e3c4d52c6b067c812d74a2582252bd9ffaf61a7cbd4c823f9/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=8" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>A reversal in a fly embryo</a><a href="#part-2"><span>02</span>Opposite pulls</a><a href="#part-3"><span>03</span>An artificial cut</a><a href="#part-4"><span>04</span>The cost of a loose grip</a><a href="#part-5"><span>05</span>Where is Aurora B?</a><a href="#part-6"><span>06</span>A charged tail</a><a href="#part-7"><span>07</span>How long does a contact last?</a><a href="#part-8"><span>08</span>Stopping and reversing</a><a href="#part-9"><span>09</span>Two changes at once</a><a href="#part-10"><span>10</span>A different ending</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>A reversal in a fly embryo</h2><p>Follow the gold mark. The two copies separate. One heads left. It slows down. And now it's heading right. What changed its direction? This happened inside a fruit fly embryo. Scientists filmed fluorescent marks at the centromeres, one on each copy of a chromosome. Some crossed the spindle and turned back again.</p><p>The marks in the original movies came from fluorescent Cid, a centromeric histone. The gold highlight follows one of them. The animation reconstructs the movement without copying individual tracks.</p></div>
+<figure><img src="media/shu28/turn.webp" loading="lazy" width="1440" height="810" alt="A reversal in a fly embryo">
+<figcaption>Track the gold mark through the reversal.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>Opposite pulls</h2><p>Rewind to the moment before separation. A pair of sister chromatids is already under tension. Microtubules from opposite poles pull on the sisters through protein assemblies called kinetochores. Cohesin holds the sisters together.</p></div>
+<figure><img src="media/shu28/tension.webp" loading="lazy" width="1440" height="810" alt="Opposite pulls">
+<figcaption>Each sister faces a different pole.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>An artificial cut</h2><p>To find out what happens if you cut that link, the team first blocked the normal start of anaphase. They had engineered a short sequence into one part of cohesin. Then they injected an enzyme called TEV protease. That sequence fits into a groove on the enzyme. Here, between these two amino acids, the enzyme cuts the protein backbone. Now the sisters can move apart.</p><p>Oliveira and colleagues arrested the embryos with Mad2 L13Q. Their altered Rad21 could be cut on demand, even with APC/C blocked.</p></div>
+<figure><img src="media/shu28/cleave.webp" loading="lazy" width="1440" height="810" alt="An artificial cut">
+<figcaption>The engineered TEV site is shown using a substrate peptide.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>The cost of a loose grip</h2><p>At first, each copy moves toward its own pole. The reversals begin, on average, about two and a half minutes after separation. Why would a good attachment come loose? Before separation, a loose attachment can save a chromosome. Imagine both sisters caught by the same pole. There is little tension between them. Releasing one gives the opposite pole a chance to catch it.</p></div>
+<figure><img src="media/shu28/correction.webp" loading="lazy" width="1440" height="810" alt="The cost of a loose grip">
+<figcaption>A same-pole attachment illustrates the benefit of releasing a grip.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Where is Aurora B?</h2><p>Now look at the stretch between the two centromeres. When cohesin is cut, that stretch disappears, even when both attachments were correct. What if the machinery that corrects mistakes is still running? The team tracked an enzyme called Aurora B. Normally, as the sisters separate, it leaves the centromeres and collects in the middle of the spindle. After the artificial cut, it stayed near the moving centromeres.</p><p>The fluorescent signal reports location. It cannot identify which substrates the enzyme modified during a turn.</p></div>
+<figure><img src="media/shu28/aurora.webp" loading="lazy" width="1440" height="810" alt="Where is Aurora B?">
+<figcaption>Compare the position of the signal relative to the sisters.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>A charged tail</h2><p>Here's how that could weaken a grip. At the contact, a protein complex called Ndc80 rests against the ridges of a microtubule. A flexible, positively charged tail helps it hold on by attracting negative charges on the microtubule. Aurora B can add phosphate groups to that tail. Their negative charges reduce the attraction. The tail spends less time against the surface, and the entire complex can let go more easily.</p></div>
+<figure><img src="media/shu28/tail.webp" loading="lazy" width="1440" height="810" alt="A charged tail">
+<figcaption>One protofilament and the microtubule-binding head. The tail is modeled.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>How long does a contact last?</h2><p>How much difference can a few charges make? In a separate experiment, researchers watched single complexes land on microtubules attached to glass. Each flash lasts as long as one molecule stays bound. The original tail gave a residence time of about 400 milliseconds. With nine changes that mimic phosphorylation, that fell to 22 milliseconds. That's nearly twenty times shorter.</p><p>In a purified system, Zaytsev and colleagues substituted aspartate at nine positions in the Hec1 tail. The fitted residence times were 417 ± 23 ms and 22 ± 1 ms. These are molecular binding times, distinct from the minutes before reversal.</p></div>
+<figure><img src="media/shu28/residence.webp" loading="lazy" width="1440" height="810" alt="How long does a contact last?">
+<figcaption>Residence times from Table 1. The two flashes are illustrative.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>Stopping and reversing</h2><p>Back in the embryo, many contacts share the load. If enough let go, the pull from the left can fail. That explains a stop. But to go right, something has to pull from the right. Here's one possible route. A microtubule from the other pole catches the exposed kinetochore. As the new connection takes the load, the chromosome heads back. The movies show the turn. The handover is a model.</p><p>A switch in the dominant pulling direction could also involve several microtubules sharing the load. The embryo experiment did not resolve each bond.</p></div>
+<figure><img src="media/shu28/switch.webp" loading="lazy" width="1440" height="810" alt="Stopping and reversing">
+<figcaption>One possible change of attachment.</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>Two changes at once</h2><p>So what normally keeps the two events in step? The same system that frees the enzyme separase to cut cohesin also targets a protein called cyclin for destruction. As cyclin disappears, the activity of its partner, Cdk1, falls. The artificial cut left that activity high. So the team repeated the injection, this time adding an inhibitor called p27 to bring it down. Would the chromosomes still turn around?</p><p>APC/C targets securin and mitotic cyclins. Loss of securin frees separase. Loss of cyclin lowers Cdk1 activity.</p></div>
+<figure><img src="media/shu28/cdk.webp" loading="lazy" width="1440" height="810" alt="Two changes at once">
+<figcaption>The second injection includes a CDK inhibitor.</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>A different ending</h2><p>This time the two groups moved steadily apart. Aurora B moved to the middle. The experiment changes several targets at once, so we still don't know which contact gave way first. But watch the gold mark. It keeps going. The sisters have let go of each other, and each has kept its grip on the spindle.</p></div>
+<figure><img src="media/shu28/rescue.webp" loading="lazy" width="1440" height="810" alt="A different ending">
+<figcaption>A representative separation with TEV and p27.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3284228/">Oliveira et al. (2010) · Figures 1–5, Movie S4</a></li><li><a href="https://www.rcsb.org/structure/1LVB">TEV substrate · PDB 1LVB</a></li><li><a href="https://www.rcsb.org/structure/3IZ0">Ndc80 and tubulin · PDB 3IZ0</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4436829/">Zaytsev et al. (2015) · Table 1, Figures 3 and 8</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3479545/">Umbreit et al. (2012) · Ndc80 and microtubule dynamics</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How does the sodium–potassium pump work?</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="chromosome-reversal.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
