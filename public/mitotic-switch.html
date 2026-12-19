@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Does Mitosis Start So Suddenly? · PhaseAxis</title>
+<meta name="description" content="Two samples receive the same dose of cyclin B. Only one stays in mitosis. What difference did the first hour make?">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/mitotic-switch.html">
+<meta property="og:title" content="Why Does Mitosis Start So Suddenly? · PhaseAxis">
+<meta property="og:description" content="Two samples receive the same dose of cyclin B. Only one stays in mitosis. What difference did the first hour make?">
+<meta property="og:image" content="https://phaseaxis.org/media/shu32/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/mitotic-switch.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/mitotic-switch.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/mitotic-switch-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/mitotic-switch.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="mitotic-switch-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Why Does Mitosis Start So Suddenly?</h1>
+<p>Two samples receive the same dose of cyclin B. Only one stays in mitosis. What difference did the first hour make?</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 32 · 3:32</strong></div>
+<div class="screen">
+<video controls data-film="shu32" playsinline preload="none" poster="media/shu32/cover-16x9.en.webp" aria-label="Why Does Mitosis Start So Suddenly?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu32/db04e38f48d53d962db6be1e8a8817fc7a04fe6afc3f80fa8e135a13d45f306f/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu32/en.vtt?v=e89e06897e544c6e">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu32/zh-Hans.vtt?v=e89e06897e544c6e">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu32/zh-en.vtt?v=e89e06897e544c6e">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Two different clocks</button><button type="button" data-time="16"><time datetime="PT16S">0:16</time>A kinase in reserve</button><button type="button" data-time="46"><time datetime="PT46S">0:46</time>Where the phosphate fits</button><button type="button" data-time="63"><time datetime="PT63S">1:03</time>An enzyme helps activate its neighbors</button><button type="button" data-time="87"><time datetime="PT87S">1:27</time>A threshold for entry</button><button type="button" data-time="107"><time datetime="PT107S">1:47</time>Reading the nuclei</button><button type="button" data-time="131"><time datetime="PT131S">2:11</time>The same dose at the same time</button><button type="button" data-time="154"><time datetime="PT154S">2:34</time>What 32 nM could do</button><button type="button" data-time="177"><time datetime="PT177S">2:57</time>A memory of the previous state</button><button type="button" data-time="196"><time datetime="PT196S">3:16</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu32/db04e38f48d53d962db6be1e8a8817fc7a04fe6afc3f80fa8e135a13d45f306f/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Two different clocks</a><a href="#part-2"><span>02</span>A kinase in reserve</a><a href="#part-3"><span>03</span>Where the phosphate fits</a><a href="#part-4"><span>04</span>An enzyme helps activate its neighbors</a><a href="#part-5"><span>05</span>A threshold for entry</a><a href="#part-6"><span>06</span>Reading the nuclei</a><a href="#part-7"><span>07</span>The same dose at the same time</a><a href="#part-8"><span>08</span>What 32 nM could do</a><a href="#part-9"><span>09</span>A memory of the previous state</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Two different clocks</h2><p>Gold tracks cyclin B. Green tracks the activity of the kinase that drives mitotic entry. Each trace has its own scale. The revealing part is the short stretch where green climbs steeply while gold barely changes.</p></div>
+<figure><img src="media/shu32/signal.webp" loading="lazy" width="1440" height="810" alt="Two different clocks">
+<figcaption>Gold tracks cyclin B.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>A kinase in reserve</h2><p>Cyclin B binds Cdk1 to form M-Cdk. Even after an activating phosphate is in place on Thr161, Wee1 can suppress the kinase by adding a phosphate to Tyr15 near the ATP site. The diagram follows this one brake. Myt1 can also inhibit Cdk1 at Thr14 and Tyr15.</p></div>
+<figure><img src="media/shu32/brake.webp" loading="lazy" width="1440" height="810" alt="A kinase in reserve">
+<figcaption>Cyclin B binds Cdk1 to form M-Cdk.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Where the phosphate fits</h2><p>The red group sits on Tyr15 of a related kinase, Cdk2. A trapped complex with cyclin A and mutant Cdc25A shows how the phosphate fits into the phosphatase pocket. The approach is modeled. This structure captures a contact, not the chemical reaction.</p></div>
+<figure><img src="media/shu32/pocket.webp" loading="lazy" width="1440" height="810" alt="Where the phosphate fits">
+<figcaption>The red group sits on Tyr15 of a related kinase, Cdk2.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>An enzyme helps activate its neighbors</h2><p>Cdc25 removes the inhibitory phosphate. Active M-Cdk promotes Cdc25 activation and helps suppress Wee1. Removal accelerates while replacement slows. Each newly active complex strengthens both effects. The six pairs illustrate the feedback. They carry no fixed stoichiometric meaning.</p></div>
+<figure><img src="media/shu32/feedback.webp" loading="lazy" width="1440" height="810" alt="An enzyme helps activate its neighbors">
+<figcaption>Cdc25 removes the inhibitory phosphate.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>A threshold for entry</h2><p>As the pool grows, a small rise in kinase activity can recruit a large fraction of the pool. With strong, nonlinear feedback, the system can also sustain high activity at a cyclin concentration too low to start it. How could we test that?</p></div>
+<figure><img src="media/shu32/rise.webp" loading="lazy" width="1440" height="810" alt="A threshold for entry">
+<figcaption>As the pool grows, a small rise in kinase activity can recruit a large fraction of the pool.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Reading the nuclei</h2><p>Wei Sha and colleagues followed sperm nuclei in Xenopus egg extract. A clear nuclear rim and diffuse chromatin indicated interphase. Condensed chromatin and loss of the rim indicated mitosis. The images reconstruct the scoring criteria. They do not measure enzyme activity directly.</p></div>
+<figure><img src="media/shu32/nuclei.webp" loading="lazy" width="1440" height="810" alt="Reading the nuclei">
+<figcaption>Wei Sha and colleagues followed sperm nuclei in Xenopus egg extract.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>The same dose at the same time</h2><p>At time zero, both samples received 32 nM nondegradable cyclin B. Cycloheximide blocked new protein synthesis immediately on the left. On the right the extract could first make its own cyclin and enter mitosis. The researchers added the inhibitor at 60 minutes. The supplement was matched throughout. Total cyclin could differ.</p></div>
+<figure><img src="media/shu32/timing.webp" loading="lazy" width="1440" height="810" alt="The same dose at the same time">
+<figcaption>At time zero, both samples received 32 nM nondegradable cyclin B.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>What 32 nM could do</h2><p>At 32 nM the early block left the extract in interphase. After a late block the mitotic state persisted. The same split appeared at 24 nM. Both groups ended in interphase at 16 nM and in mitosis at 40 nM. These categories come from Figure 2 of Sha et al. The fields are schematic.</p></div>
+<figure><img src="media/shu32/outcome.webp" loading="lazy" width="1440" height="810" alt="What 32 nM could do">
+<figcaption>At 32 nM the early block left the extract in interphase.</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>A memory of the previous state</h2><p>In this preparation, the entry threshold lay between 32 and 40 nM. The maintenance threshold lay between 16 and 24 nM. The gap reveals hysteresis. It cannot isolate the contribution of Wee1 or Cdc25. In mammalian cells, feedback involving the phosphatase PP2A-B55 also helps stabilize the switch.</p></div>
+<figure><img src="media/shu32/memory.webp" loading="lazy" width="1440" height="810" alt="A memory of the previous state">
+<figcaption>In this preparation, the entry threshold lay between 32 and 40 nM.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1073/pnas.0235349100">Sha et al. (2003) · Fig. 2</a></li><li><a href="https://doi.org/10.1016/j.cell.2007.01.039">Kim & Ferrell (2007)</a></li><li><a href="https://doi.org/10.1016/j.molcel.2011.01.012">Trunnell et al. (2011)</a></li><li><a href="https://doi.org/10.1016/j.cub.2018.09.059">Rata et al. (2018)</a></li><li><a href="https://www.rcsb.org/structure/4YC3">PDB 4YC3</a></li><li><a href="https://www.rcsb.org/structure/1X8B">PDB 1X8B</a></li><li><a href="https://www.rcsb.org/structure/8ROZ">PDB 8ROZ</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="meiosis.html"><span>Up next</span>
+<strong>How Can Meiosis Have Two Divisions After One Round of DNA Replication?</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="mitotic-switch.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
