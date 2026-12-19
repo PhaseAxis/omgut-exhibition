@@ -55,6 +55,64 @@
   size.addEventListener('change', applySize);
   applySize();
   root.querySelector('.caption-tools').hidden = false;
+  if (/^shu(27|28|29)$/.test(video.dataset.film) && document.fullscreenEnabled && root.requestFullscreen && video.controlsList) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'film-expand';
+    const zh = document.documentElement.lang.startsWith('zh');
+    const bar = document.createElement('div');
+    bar.className = 'film-transport';
+    const button = () => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'film-expand';
+      bar.append(el);
+      return el;
+    };
+    const transport = button();
+    const seek = document.createElement('input');
+    seek.type = 'range';
+    seek.step = '0.1';
+    seek.setAttribute('aria-label', zh ? '播放位置' : 'Seek');
+    const clock = document.createElement('span');
+    bar.append(seek, clock);
+    const mute = button();
+    captionBox.after(bar);
+    const stamp = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+    function refresh() {
+      if (bar.hidden) return;
+      transport.textContent = video.paused ? (zh ? '播放' : 'Play') : (zh ? '暂停' : 'Pause');
+      mute.textContent = video.muted ? (zh ? '取消静音' : 'Unmute') : (zh ? '静音' : 'Mute');
+      seek.max = video.duration || 0;
+      seek.value = video.currentTime;
+      clock.textContent = stamp(video.currentTime) + ' / ' + stamp(video.duration || 0);
+    }
+    transport.onclick = () => video.paused ? play() : video.pause();
+    video.addEventListener('click', () => { if (!bar.hidden) transport.click(); });
+    mute.onclick = () => { video.muted = !video.muted; };
+    seek.oninput = () => { if (video.duration) video.currentTime = Number(seek.value); };
+    for (const event of ['play','pause','volumechange','loadedmetadata','timeupdate']) video.addEventListener(event, refresh);
+    function updateExpand() {
+      bar.hidden = document.fullscreenElement !== root;
+      video.controls = bar.hidden;
+      refresh();
+      toggle.textContent = document.fullscreenElement === root
+        ? (zh ? '退出全屏' : 'Exit fullscreen') : (zh ? '全屏' : 'Fullscreen');
+    }
+    video.controlsList.add('nofullscreen');
+    toggle.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === root) await document.exitFullscreen();
+        else await root.requestFullscreen();
+      } catch {
+        video.controlsList.remove('nofullscreen');
+        toggle.hidden = true;
+      }
+    });
+    document.addEventListener('fullscreenchange', updateExpand);
+    updateExpand();
+    root.querySelector('.caption-tools').append(toggle);
+  }
   // Keep inline captions outside the picture. Native fullscreen uses WebVTT.
   function nativeMode(enabled) {
     if (enabled === inNativePlayer) return;

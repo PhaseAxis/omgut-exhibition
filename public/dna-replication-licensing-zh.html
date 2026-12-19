@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA 为什么只复制一次？ · PhaseAxis</title>
+<meta name="description" content="复制叉离开起点后，那段 DNA 序列有了两份。原先套在上面的两个环去了哪里？">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/dna-replication-licensing-zh.html">
+<meta property="og:title" content="DNA 为什么只复制一次？ · PhaseAxis">
+<meta property="og:description" content="复制叉离开起点后，那段 DNA 序列有了两份。原先套在上面的两个环去了哪里？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu27/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/dna-replication-licensing-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/dna-replication-licensing.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/dna-replication-licensing-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/dna-replication-licensing.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="dna-replication-licensing.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>DNA <span>为什么</span>只复制一次？</h1>
+<p>复制叉离开起点后，那段 DNA 序列有了两份。原先套在上面的两个环去了哪里？</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 27 期 · 5:30</strong></div>
+<div class="screen">
+<video controls data-film="shu27" playsinline preload="none" poster="media/shu27/cover-16x9.zh-Hans.webp" aria-label="DNA 为什么只复制一次？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu27/1bd8c679fa57ae6a66734aa07c27d47a69def1beb1faee203e07900967871867/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu27/en.vtt?v=668c60559e56d904">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu27/zh-Hans.vtt?v=668c60559e56d904" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu27/zh-en.vtt?v=668c60559e56d904">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>两份相同的起点</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>装上第一个环</button><button type="button" data-time="37"><time datetime="PT37S">0:37</time>许可留下了什么</button><button type="button" data-time="58"><time datetime="PT58S">0:58</time>怎样检验套环模型</button><button type="button" data-time="74"><time datetime="PT74S">1:14</time>相同的序列，不同的末端</button><button type="button" data-time="91"><time datetime="PT91S">1:31</time>测量微珠上留下的 MCM</button><button type="button" data-time="106"><time datetime="PT106S">1:46</time>多久会少一半？</button><button type="button" data-time="127"><time datetime="PT127S">2:07</time>从 MCM 到 CMG</button><button type="button" data-time="149"><time datetime="PT149S">2:29</time>沿相反的模板链交错而过</button><button type="button" data-time="170"><time datetime="PT170S">2:50</time>子代继承了什么</button><button type="button" data-time="184"><time datetime="PT184S">3:04</time>错开装载与启动的时间</button><button type="button" data-time="199"><time datetime="PT199S">3:19</time>酵母的多道调控</button><button type="button" data-time="214"><time datetime="PT214S">3:34</time>Y 形还是复制泡？</button><button type="button" data-time="234"><time datetime="PT234S">3:54</time>在 S 期结束后检验调控</button><button type="button" data-time="252"><time datetime="PT252S">4:12</time>读懂二维凝胶</button><button type="button" data-time="266"><time datetime="PT266S">4:26</time>第三号染色体上的再次启动</button><button type="button" data-time="286"><time datetime="PT286S">4:46</time>获得许可，也可以不启动</button><button type="button" data-time="306"><time datetime="PT306S">5:06</time>参考文献与模型说明</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu27/1bd8c679fa57ae6a66734aa07c27d47a69def1beb1faee203e07900967871867/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=8" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>两份相同的起点</a><a href="#part-2"><span>02</span>装上第一个环</a><a href="#part-3"><span>03</span>许可留下了什么</a><a href="#part-4"><span>04</span>怎样检验套环模型</a><a href="#part-5"><span>05</span>相同的序列，不同的末端</a><a href="#part-6"><span>06</span>测量微珠上留下的 MCM</a><a href="#part-7"><span>07</span>多久会少一半？</a><a href="#part-8"><span>08</span>从 MCM 到 CMG</a><a href="#part-9"><span>09</span>沿相反的模板链交错而过</a><a href="#part-10"><span>10</span>子代继承了什么</a><a href="#part-11"><span>11</span>错开装载与启动的时间</a><a href="#part-12"><span>12</span>酵母的多道调控</a><a href="#part-13"><span>13</span>Y 形还是复制泡？</a><a href="#part-14"><span>14</span>在 S 期结束后检验调控</a><a href="#part-15"><span>15</span>读懂二维凝胶</a><a href="#part-16"><span>16</span>第三号染色体上的再次启动</a><a href="#part-17"><span>17</span>获得许可，也可以不启动</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>两份相同的起点</h2><p>看这小段 DNA。两个复制叉刚刚从这里向两边移开。启动复制的那段序列现在有两份了。细胞还在 S 期。是什么阻止这两份 DNA 再启动一轮复制？</p></div>
+<figure><img src="media/shu27/origin.webp" loading="lazy" width="1440" height="810" alt="两复制叉之间的复制泡向外扩展，两份 DNA 的相同位置各有一段红色标记。">
+<figcaption>两个复制叉向两侧推进。两条子代双链上的红色短段标出同一段序列。这里画的是染色体位置图，每条线代表一整条双螺旋。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>装上第一个环</h2><p>时间倒回 G1 期，这段 DNA 还没有复制。在出芽酵母中，一组蛋白质识别出复制起点。这就是起点识别复合体，简称 ORC。在 Cdc6 和 Cdt1 的帮助下，它把一个分子环装到 DNA 上。</p></div>
+<figure><img src="media/shu27/occm.webp" loading="lazy" width="1440" height="810" alt="青色 MCM 环与外侧的 Cdt1 相接，旁边是结合酵母 DNA 的 ORC 和 Cdc6。">
+<figcaption>在酵母装载中间态 5V8F 中，DNA 穿过 ORC–Cdc6 和 MCM 的中央通道，Cdt1 紧贴 MCM 外侧。通道内尚未解析的部分仅用两条线标出链的走向，两侧双螺旋也为示意。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>许可留下了什么</h2><p>这个环由六种不同的蛋白质组成。它们分别是 Mcm2 到 Mcm7。接着，第二个环朝着第一个环装上去。从侧面看剖面。两条 DNA 链一起穿过了两个环。双螺旋还是闭合的。起点已经获得许可，之后就可以启动复制。</p></div>
+<figure><img src="media/shu27/licensed.webp" loading="lazy" width="1440" height="810" alt="两个相向排列的环被剖开，内部可见双螺旋的两条链。">
+<figcaption>切镜前后用同一青色标记先装上的环。两幅结构之间略去了 ORC 招募第二个环等中间步骤。剖面能看到双链从两套环的内部通过。两个环的 N 端面在中央相接。获得许可的起点有能力启动，也可能先被其他位置来的复制叉经过。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>怎样检验套环模型</h2><p>怎么判断这些环真的套住了 DNA？想象一枚戒指在细绳上滑动。它可以从绳头滑出去。现在把绳子两端接起来。戒指还能滑动，却找不到出口了。</p></div>
+<figure><img src="media/shu27/string.webp" loading="lazy" width="1440" height="810" alt="左侧戒指已滑离绳端，右侧戒指依旧套在闭合绳圈上。">
+<figcaption>一个完整的环可以从绳头滑出去。把绳子闭合，就封住了这条路径。这一类比给出了可检验的预测，后面的实验测量环能保留多久。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>相同的序列，不同的末端</h2><p>Daniel Remus 和同事取了一千碱基对的酵母 DNA。他们用这段 DNA 和同一段序列闭合成的环作比较。两种 DNA 都固定在微珠上。装好环后，他们洗去结合不牢的蛋白质。</p></div>
+<figure><img src="media/shu27/templates.webp" loading="lazy" width="1440" height="810" alt="上方 DNA 留有自由端，下方闭合成环，两者都连在微珠上。">
+<figcaption>Remus 等人选用包含酵母复制起点 ARS305 的一千碱基对片段。线形模板保留一个自由末端，环形模板没有自由末端。图中微珠的连接方式为示意。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>测量微珠上留下的 MCM</h2><p>他们间隔取样，收集微珠，用抗体检测微珠上还留有多少 MCM。把第一份样品的信号记作百分之百。要等多久，信号才会降到一半？</p></div>
+<figure><img src="media/shu27/samples.webp" loading="lazy" width="1440" height="810" alt="两根管子右侧各有一块磁铁，微珠聚集在对应的管壁内侧。">
+<figcaption>微珠组分中保留的 MCM 可以通过抗体信号检测。每组时间序列都以最早的样品为参照，比较 Mcm2、Mcm7 和 Mcm5 的信号。图示演示组分分离，珠子数目没有定量含义。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>多久会少一半？</h2><p>盐浓度较高时，线形 DNA 大约要十分钟。降低盐浓度后，大约要三十五分钟。环形 DNA 在两种条件下都过了一小时还没降到一半。这符合环能从自由末端滑出的预测。那么，为什么一份许可只能用一次？</p></div>
+<figure><img src="media/shu27/half-life.webp" loading="lazy" width="1440" height="810" alt="两种盐浓度下，线形模板达到半数保留约需 10 或 35 分钟。两行环形模板读数均指向 60 分钟以外。">
+<figcaption>在 30 °C 下，NaCl 浓度从 0.5 M 降到 0.1 M，线形模板上的半衰期从约 10 分钟延长到约 35 分钟。环形模板在两种条件下都超过一小时。读数来自群体保留实验，单环离开末端的轨迹是机制示意。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>从 MCM 到 CMG</h2><p>进入 S 期，两种激酶推动复制启动。它们是 DDK 和 S 期 CDK。在其他蛋白协助下，每个环与 Cdc45以及 GINS 复合体组成解旋酶。这三部分合称 CMG。</p></div>
+<figure><img src="media/shu27/assembly.webp" loading="lazy" width="1440" height="810" alt="成对的 CMG 复合体中，左侧一组标出了 Cdc45 与 GINS。">
+<figcaption>结构 7Z13 中，两套 MCM 各自结合了 Cdc45 和 GINS。这一步还需要其他启动因子的配合。图中省略了 DNA 聚合酶 ε，以便看清解旋酶。</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>沿相反的模板链交错而过</h2><p>另一种蛋白 Mcm10 协助激活这对解旋酶。随着 DNA 打开，每个环都放出一条链。两台解旋酶各自沿一条模板链前进。它们彼此交错而过，向两边移动。每台解旋酶都在复制叉前方打开双螺旋。</p></div>
+<figure><img src="media/shu27/bypass.webp" loading="lazy" width="1440" height="810" alt="蓝色解旋酶沿上方红链向右，青色解旋酶沿下方金色链向左。">
+<figcaption>沿红链从左向右看，再沿金色链从右向左看。两台解旋酶都沿各自环内的链从 3′ 向 5′ 前进。含 Mcm10 的结构来自 2026 年预印本中的酵母 ATP 酶突变体。画面从中间态切到排链完成后的模型，略去排链的后续步骤。我们把开链区放大，用两份来自 8P62 的 CMG 核心分别套住两条链，演示它们如何交错。距离与速度均为示意。</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>子代继承了什么</h2><p>又回到了开头那两份 DNA。起点序列已经复制了。原来装在这里的环却跟着复制叉离开了。要在这里再次启动，还得重新装环。</p></div>
+<figure><img src="media/shu27/copies.webp" loading="lazy" width="1440" height="810" alt="两份起点序列留在逐渐远离的复制叉之间。">
+<figcaption>复制保留了起点序列，最初装好的两套环却已随复制叉离开。子代若想在这里再启动，就得经过新的装载过程。</figcaption></figure></section><section class="section" id="part-11"><div class="text"><h2>错开装载与启动的时间</h2><p>关键在于时机。周期蛋白依赖性激酶活性较低时，装载得以进行。活性升高后，它帮助启动复制。与此同时，新环的装载也变得困难。</p></div>
+<figure><img src="media/shu27/timing.webp" loading="lazy" width="1440" height="810" alt="CDK 活性示意曲线下方，蓝色装载时段先于红色启动时段。">
+<figcaption>CDK 活性较低时可以装载。S 期 CDK 活性帮助已经获得许可的起点启动，同时抑制新的装载。曲线只表达时间顺序，不对应一条实测酶活曲线。</figcaption></figure></section><section class="section" id="part-12"><div class="text"><h2>酵母的多道调控</h2><p>在出芽酵母中，这些调控作用于 ORC、装载因子 Cdc6，以及核内可供装载的游离 MCM。如果其中一部分调控失效，会怎样？</p></div>
+<figure><img src="media/shu27/control.webp" loading="lazy" width="1440" height="810" alt="CDK 曲线下方分列 ORC、Cdc6 与游离 MCM 的调控方式。">
+<figcaption>B 型周期蛋白相关 CDK 调控 ORC 磷酸化、Cdc6 活性以及核内可用的游离 MCM。削弱某些调控后能否检测到再复制，取决于起点及检测方法。</figcaption></figure></section><section class="section" id="part-13"><div class="text"><h2>Y 形还是复制泡？</h2><p>首先，怎样判断新一轮复制从哪里开始？从邻近起点过来的复制叉也能复制这一段。看看 DNA 片段的形状。复制叉从一端进入，片段就呈 Y 形。如果复制从内部开始，两个复制叉之间就会出现复制泡。</p></div>
+<figure><img src="media/shu27/shapes.webp" loading="lazy" width="1440" height="810" alt="相同量的 DNA 在左侧呈 Y 形，在右侧形成中央复制泡。">
+<figcaption>单个复制叉从外面进入，片段呈 Y 形。若复制从内部开始，两个叉都在片段内时可见复制泡。一个叉离开后，复制泡也可能变成 Y 形，因此单凭 Y 形不能排除内部启动。</figcaption></figure></section><section class="section" id="part-14"><div class="text"><h2>在 S 期结束后检验调控</h2><p>Brian Green 和同事让酵母细胞停留在 S 期之后。两组细胞都设法将 MCM 留在核内。其中一组还诱导表达了一种改造过的 Cdc6，它能避开一部分正常调控。</p></div>
+<figure><img src="media/shu27/groups.webp" loading="lazy" width="1440" height="810" alt="两组酵母按相同时间表取样，只有实验组诱导表达 Cdc6 变体。">
+<figcaption>Green 等人比较停在 G2/M 的两组酵母。两组都使 MCM 保留在细胞核内，实验组还诱导表达调控受损的 Cdc6 变体。研究人员分别在诱导前和两小时后取样。</figcaption></figure></section><section class="section" id="part-15"><div class="text"><h2>读懂二维凝胶</h2><p>他们让 DNA 片段在凝胶里分离，先沿一个方向，再换一个方向。不同形状的片段会形成不同的弧线。探针标出了第三号染色体上的一个区域。</p></div>
+<figure><img src="media/shu27/gel.webp" loading="lazy" width="1440" height="810" alt="在二维迁移示意图中，复制泡弧位于 Y 形弧上方。">
+<figcaption>质量接近的片段因形状不同，迁移位置也会不同。Southern 印迹所用的探针选出包含 ARS317 的区域。图中示意迁移规律，没有重绘原始印迹或指定信号强度。</figcaption></figure></section><section class="section" id="part-16"><div class="text"><h2>第三号染色体上的再次启动</h2><p>诱导两小时后，表达改造型 Cdc6 的那组出现了复制泡弧，对照组没有这条弧。研究人员删去这个区域内的复制起点后，附近大部分额外复制也随之消失。即使其他调控还在，这个起点仍有机会绕过限制。</p></div>
+<figure><img src="media/shu27/result.webp" loading="lazy" width="1440" height="810" alt="两小时取样时，仅实验组图中出现红色复制泡弧，其他 DNA 信号已省略。">
+<figcaption>复制泡弧支持所检测片段内发生了启动。在三小时取样的另一项拷贝数实验中，用标记序列替换 ARS317 后，该区大部分额外复制消失。两幅图对齐了位点两侧的区域，图中线段不表示真实序列长度。结论针对这一位点及其遗传背景。</figcaption></figure></section><section class="section" id="part-17"><div class="text"><h2>获得许可，也可以不启动</h2><p>正常周期中，一个已获许可的起点可能还没启动，邻近的复制叉就到了。这段 DNA 仍会被复制。关键是每段 DNA 都复制一次。等细胞退出有丝分裂，相关激酶活性下降，新一轮许可才得以开始。</p></div>
+<figure><img src="media/shu27/passive.webp" loading="lazy" width="1440" height="810" alt="单个复制叉经过标出的起点，两份 DNA 上各留有一段红色标记。">
+<figcaption>复制叉可以在一个获许可的起点启动前先经过它，这叫作被动复制。细胞退出有丝分裂时，CDK 活性下降，下一周期的装载条件重新具备。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/nsmb.3372">MCM loading · Yuan et al. (2017)</a></li><li><a href="https://doi.org/10.1038/s41586-019-1768-0">Recruiting a second MCM · Miller et al. (2019)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2804858/#F6">Retention · Remus et al. (2009), Fig. 6</a></li><li><a href="https://doi.org/10.1038/s41586-022-04829-4">Origin melting · Lewis et al. (2022)</a></li><li><a href="https://doi.org/10.64898/2026.05.15.725099">Mcm10 · Mutant intermediates, preprint (2026)</a></li><li><a href="https://doi.org/10.1038/s41594-024-01280-z">Single-strand CMG · Origin unwinding (2024)</a></li><li><a href="https://doi.org/10.1038/nature25787">Helicase bypass · Douglas et al. (2018)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7000775/">Fork structure · Yuan et al. (2020)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/11429609/">CDK control · Nguyen et al. (2001)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1446083/">Reinitiation · Green et al. (2006), Fig. 7</a></li><li><a href="https://bx.psu.edu/~ross/workmg/WorkingWithMolecularGeneticsRCHwCover.pdf#page=286">2-D gel diagrams · Hardison, chapter 6</a></li><li><a href="https://www.rcsb.org/structure/5V8F">PDB 5V8F</a></li><li><a href="https://www.rcsb.org/structure/5BK4">PDB 5BK4</a></li><li><a href="https://www.rcsb.org/structure/7Z13">PDB 7Z13</a></li><li><a href="https://www.rcsb.org/structure/29ER">PDB 29ER</a></li><li><a href="https://www.rcsb.org/structure/29EV">PDB 29EV</a></li><li><a href="https://www.rcsb.org/structure/8P62">PDB 8P62</a></li><li><a href="https://www.rcsb.org/structure/6U0M">PDB 6U0M</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵如何工作？</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="dna-replication-licensing.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

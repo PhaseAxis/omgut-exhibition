@@ -175,3 +175,14 @@ aside a{text-decoration:underline;text-underline-offset:4px;text-decoration-colo
 .figure-viewer button{float:none;display:block;margin-left:auto;height:36px}
 .figure-viewer p{max-width:78ch;margin:8px auto;font-size:15px}
 html:has(.figure-viewer[open]){overflow:hidden}
+
+#watch .film-expand{font:inherit;color:var(--ink);background:var(--paper);border:1px solid currentColor;border-radius:8px;padding:5px 10px;cursor:pointer}
+#watch:fullscreen{display:flex;flex-direction:column;align-items:stretch;background:var(--paper);color:var(--ink);padding:0 1vw;overflow:auto}
+#watch:fullscreen .film-tools,#watch:fullscreen .chapters,#watch:fullscreen .film-info>span{display:none}
+#watch:fullscreen .screen{flex:1 1 0;min-height:30vh;aspect-ratio:auto;margin:0}
+#watch:fullscreen .screen video{position:absolute;inset:0}
+#watch:fullscreen .film-info{flex:none;margin:0 auto;padding:4px}
+#watch:fullscreen .captions{flex:none;box-sizing:border-box;min-height:4.9em;margin:0;font-size:clamp(14px,2.3vmin,32px)}
+#watch:fullscreen[data-size="medium"] .captions{font-size:clamp(15px,2.7vmin,36px)}
+#watch:fullscreen[data-size="large"] .captions{font-size:clamp(17px,3vmin,40px)}
+#watch:fullscreen .film-transport{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}#watch:fullscreen .film-transport input{min-width:0;flex:1}
