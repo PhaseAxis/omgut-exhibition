@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a Cleavage Furrow Change Course? · PhaseAxis</title>
+<meta name="description" content="A blunt needle moves the spindle inside a dividing sea urchin cell. Watch the signal and the groove respond at different times.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/cleavage-furrow-position.html">
+<meta property="og:title" content="Can a Cleavage Furrow Change Course? · PhaseAxis">
+<meta property="og:description" content="A blunt needle moves the spindle inside a dividing sea urchin cell. Watch the signal and the groove respond at different times.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu30/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/cleavage-furrow-position.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/cleavage-furrow-position.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/cleavage-furrow-position-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/cleavage-furrow-position.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=7"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="cleavage-furrow-position-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Can a Cleavage Furrow Change Course?</h1>
+<p>A blunt needle moves the spindle inside a dividing sea urchin cell. Watch the signal and the groove respond at different times.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 30 · 5:09</strong></div>
+<div class="screen">
+<video controls data-film="shu30" playsinline preload="none" poster="media/shu30/cover-16x9.en.webp" aria-label="Can a Cleavage Furrow Change Course?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu30/47d828c3c48056532e498aa1f6e1025f88948d8f56c4b66914b17c49e492de90/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu30/en.vtt?v=aa3ad18ed068eaa0">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu30/zh-Hans.vtt?v=aa3ad18ed068eaa0">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu30/zh-en.vtt?v=aa3ad18ed068eaa0">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A groove takes shape</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>Where is halfway?</button><button type="button" data-time="34"><time datetime="PT34S">0:34</time>A thin layer under the membrane</button><button type="button" data-time="49"><time datetime="PT49S">0:49</time>Two cuts through one ring</button><button type="button" data-time="64"><time datetime="PT64S">1:04</time>Two effects of active RhoA</button><button type="button" data-time="81"><time datetime="PT81S">1:21</time>What makes the signal bright?</button><button type="button" data-time="96"><time datetime="PT96S">1:36</time>Watch the contour</button><button type="button" data-time="109"><time datetime="PT109S">1:49</time>A measurable lead</button><button type="button" data-time="124"><time datetime="PT124S">2:04</time>A band without a normal furrow</button><button type="button" data-time="141"><time datetime="PT141S">2:21</time>After ingression starts</button><button type="button" data-time="154"><time datetime="PT154S">2:34</time>Three positions</button><button type="button" data-time="169"><time datetime="PT169S">2:49</time>The first indentation</button><button type="button" data-time="185"><time datetime="PT185S">3:05</time>What moved fifteen micrometers?</button><button type="button" data-time="197"><time datetime="PT197S">3:17</time>A temporary mismatch</button><button type="button" data-time="212"><time datetime="PT212S">3:32</time>A surface landmark</button><button type="button" data-time="229"><time datetime="PT229S">3:49</time>Signal before shape</button><button type="button" data-time="244"><time datetime="PT244S">4:04</time>What can the probe track?</button><button type="button" data-time="261"><time datetime="PT261S">4:21</time>A second manipulation</button><button type="button" data-time="277"><time datetime="PT277S">4:37</time>Where the cell will divide</button><button type="button" data-time="293"><time datetime="PT293S">4:53</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu30/47d828c3c48056532e498aa1f6e1025f88948d8f56c4b66914b17c49e492de90/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=9" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>A groove takes shape</a><a href="#part-2"><span>02</span>Where is halfway?</a><a href="#part-3"><span>03</span>A thin layer under the membrane</a><a href="#part-4"><span>04</span>Two cuts through one ring</a><a href="#part-5"><span>05</span>Two effects of active RhoA</a><a href="#part-6"><span>06</span>What makes the signal bright?</a><a href="#part-7"><span>07</span>Watch the contour</a><a href="#part-8"><span>08</span>A measurable lead</a><a href="#part-9"><span>09</span>A band without a normal furrow</a><a href="#part-10"><span>10</span>After ingression starts</a><a href="#part-11"><span>11</span>Three positions</a><a href="#part-12"><span>12</span>The first indentation</a><a href="#part-13"><span>13</span>What moved fifteen micrometers?</a><a href="#part-14"><span>14</span>A temporary mismatch</a><a href="#part-15"><span>15</span>A surface landmark</a><a href="#part-16"><span>16</span>Signal before shape</a><a href="#part-17"><span>17</span>What can the probe track?</a><a href="#part-18"><span>18</span>A second manipulation</a><a href="#part-19"><span>19</span>Where the cell will divide</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>A groove takes shape</h2><p>A cell in a sea urchin embryo has already started to divide. You can see a groove forming around its waist. Now imagine shifting the spindle inside the cell. Will the groove keep closing where it started, or can the cell change its mind halfway through?</p></div>
+<figure><img src="media/shu30/groove.webp" loading="lazy" width="1440" height="810" alt="A sea urchin cell narrows at its equator.">
+<figcaption>A section cuts through the groove twice. Follow the upper edge first.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>Where is halfway?</h2><p>Let's mark two places before anything moves. The first is halfway between the two poles of the spindle. The second is the groove at the surface, called the cleavage furrow. Right now they line up.</p></div>
+<figure><img src="media/shu30/axis.webp" loading="lazy" width="1440" height="810" alt="A guide through the spindle midpoint meets the furrow position in projection.">
+<figcaption>The dashed guides mark positions. One connects the poles and the other bisects that line.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>A thin layer under the membrane</h2><p>That's a long way for information to travel. The spindle lies deep in the cell. The machinery that pulls the surface inward works in a thin layer just beneath the membrane. That's the cell cortex.</p></div>
+<figure><img src="media/shu30/cortex.webp" loading="lazy" width="1440" height="810" alt="A blue-green ribbon follows the inner face of the membrane.">
+<figcaption>The force that narrows the waist is generated near the surface.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Two cuts through one ring</h2><p>In many animal cells, actin filaments and myosin motors form a contractile ring in the cortex. As the ring tightens, the furrow deepens. In this slice through the cell, we see the same ring twice, once on each side.</p></div>
+<figure><img src="media/shu30/ring.webp" loading="lazy" width="1440" height="810" alt="Two gold segments face each other across a deep groove.">
+<figcaption>The two gold marks move toward each other as the ring circumference decreases.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Two effects of active RhoA</h2><p>One protein helps organize both parts of this machinery. It's called RhoA. In its active state, it can promote the growth of actin filaments and help switch on myosin motors. Where does that activity become concentrated?</p></div>
+<figure><img src="media/shu30/branches.webp" loading="lazy" width="1440" height="810" alt="Two arrows lead through formins and Rho kinase to different effects.">
+<figcaption>Follow each branch to its effect. The intervening reactions are condensed.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>What makes the signal bright?</h2><p>William Bement and his colleagues used a fluorescent probe to watch dividing sea urchin embryos. The probe binds to active RhoA. Where more probe gathers in the cortex, the signal gets brighter.</p></div>
+<figure><img src="media/shu30/probe.webp" loading="lazy" width="1440" height="810" alt="The probe signal marks a belt around the cell.">
+<figcaption>Probe enrichment indicates local activity. The illustration uses a color scale for visibility.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Watch the contour</h2><p>Watch the outline of the cell and the signal separately. A narrow band lights up near the equator. The surface there still looks smooth. Then the furrow appears right where the band formed.</p></div>
+<figure><img src="media/shu30/early.webp" loading="lazy" width="1440" height="810" alt="An activity band marks the equator before a visible indentation.">
+<figcaption>At this stage the signal already marks a region of smooth cortex.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>A measurable lead</h2><p>The researchers compared the appearance of the band with the first visible indentation. The band led the furrow by one to four minutes in their measurements. Could the band form even if the cell never managed to pinch in?</p></div>
+<figure><img src="media/shu30/lead.webp" loading="lazy" width="1440" height="810" alt="The band precedes the furrow by one to four minutes.">
+<figcaption>The reported range includes sea urchin and frog observations (Fig. 2I–J). The interval starts when the band appears and ends at the first visible indentation.</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>A band without a normal furrow</h2><p>In purple sea urchin embryos, the team disrupted the assembly of actin filaments. The surface became deeply ruffled. A normal cleavage furrow failed to form. Yet a band of RhoA activity still appeared near the equator.</p></div>
+<figure><img src="media/shu30/ruffles.webp" loading="lazy" width="1440" height="810" alt="A ruffled purple sea urchin cell shows an equatorial activity band.">
+<figcaption>Disrupting actin assembly separates the appearance of the band from normal ingression.</figcaption></figure></section><section class="section" id="part-10"><div class="text"><h2>After ingression starts</h2><p>So the band can form without the furrow. But once the furrow starts, does it lock the band in place? To find out, let's go back to the cell at the start. This time, watch three positions.</p></div>
+<figure><img src="media/shu30/reset.webp" loading="lazy" width="1440" height="810" alt="The activity band and an existing groove coincide.">
+<figcaption>Switch to a green sea urchin cell with an established furrow.</figcaption></figure></section><section class="section" id="part-11"><div class="text"><h2>Three positions</h2><p>Here's the middle of the spindle. Here's the band of activity in the cortex. And here's the furrow itself. If the cortex keeps taking its cue from the spindle, moving the spindle should change where the band forms.</p></div>
+<figure><img src="media/shu30/register.webp" loading="lazy" width="1440" height="810" alt="The three positions initially line up.">
+<figcaption>Read the pole midpoint, the activity maximum and the narrowest section independently.</figcaption></figure></section><section class="section" id="part-12"><div class="text"><h2>The first indentation</h2><p>The team did this experiment in a green sea urchin embryo. They pressed a blunt needle against one end of a dividing cell. The surface bent inward around the tip. The needle stayed outside. A wound could itself activate RhoA.</p></div>
+<figure><img src="media/shu30/contact.webp" loading="lazy" width="1440" height="810" alt="The rounded tip touches the outer boundary and stays away from the spindle.">
+<figcaption>The needle has already bent the surface before the timed advance begins.</figcaption></figure></section><section class="section" id="part-13"><div class="text"><h2>What moved fifteen micrometers?</h2><p>With the furrow already forming, they advanced the needle by about fifteen micrometers. That's how far the needle moved. Watch what happens to the spindle.</p></div>
+<figure><img src="media/shu30/advance.webp" loading="lazy" width="1440" height="810" alt="The needle advances and the spindle midpoint shifts away.">
+<figcaption>The reported distance describes the second advance of the needle. The spindle displacement is drawn schematically.</figcaption></figure></section><section class="section" id="part-14"><div class="text"><h2>A temporary mismatch</h2><p>The spindle shifted away from the needle almost immediately. Its midpoint was now off to one side of the furrow. For a moment, the inside and the surface disagreed. Which one would move next?</p></div>
+<figure><img src="media/shu30/offset.webp" loading="lazy" width="1440" height="810" alt="The new midpoint lies to the right of the old groove.">
+<figcaption>Compare the groove to the vertical guide after the push.</figcaption></figure></section><section class="section" id="part-15"><div class="text"><h2>A surface landmark</h2><p>Look at a small irregularity on the cell surface. The researchers could use features like this as landmarks. If the bright patch simply rode along with that piece of surface, it should stay beside the same landmark.</p></div>
+<figure><img src="media/shu30/landmark.webp" loading="lazy" width="1440" height="810" alt="A pointer identifies an irregularity beside the old groove.">
+<figcaption>A local irregularity lets us compare the signal with nearby surface material.</figcaption></figure></section><section class="section" id="part-16"><div class="text"><h2>Signal before shape</h2><p>Instead, the signal faded in one place and grew stronger in another. Over three to five minutes, the zone of activity came to lie roughly in line with the new spindle midpoint. The furrow followed a little later.</p></div>
+<figure><img src="media/shu30/relocation.webp" loading="lazy" width="1440" height="810" alt="The activity zone lies near the new midpoint while the groove lags behind.">
+<figcaption>The three to five minutes refer to relocation of the activity zone after displacement.</figcaption></figure></section><section class="section" id="part-17"><div class="text"><h2>What can the probe track?</h2><p>What moved across the surface was a pattern of activity. The probe lets us see where RhoA is active. It can't tell us whether an individual molecule made that journey. What about the needle itself? Could stretching the surface explain the signal?</p></div>
+<figure><img src="media/shu30/pattern.webp" loading="lazy" width="1440" height="810" alt="A new activity maximum is farther from the original landmark.">
+<figcaption>The signal shows where RhoA is active across the cortex. Individual molecules were not tracked.</figcaption></figure></section><section class="section" id="part-18"><div class="text"><h2>A second manipulation</h2><p>In another test, the team brought a patch of surface far from the equator close to the middle of the spindle. A strong local signal appeared there. In similar attempts that left the surface farther away, the team often saw no such signal near the tip.</p></div>
+<figure><img src="media/shu30/proximity.webp" loading="lazy" width="1440" height="810" alt="Two local sections compare activity near and farther from the spindle midplane.">
+<figcaption>In Fig. 6C the needle may also have damaged part of the spindle. Stretch was not matched across trials. The partial contours show only the tip region.</figcaption></figure></section><section class="section" id="part-19"><div class="text"><h2>Where the cell will divide</h2><p>Go back to the original groove. The spindle moved first. The activity band shifted next. Only then did the groove follow. Even after this cell began to pinch in, it could still update where it would divide.</p></div>
+<figure><img src="media/shu30/aligned.webp" loading="lazy" width="1440" height="810" alt="The activity band and groove approach the new spindle midplane.">
+<figcaption>The spindle shifted first, the activity zone redistributed, and the groove followed.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2171391/">Bement, Benink & von Dassow (2005) · Figs. 1, 2, 4 and 6</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4382743/">Cytokinesis in Animal Cells</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>Why do the two gates of the sodium–potassium pump open in turn?</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="cleavage-furrow-position.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

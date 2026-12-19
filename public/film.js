@@ -55,7 +55,7 @@
   size.addEventListener('change', applySize);
   applySize();
   root.querySelector('.caption-tools').hidden = false;
-  if (/^shu(27|28|29)$/.test(video.dataset.film) && document.fullscreenEnabled && root.requestFullscreen && video.controlsList) {
+  if (/^shu(27|28|29|30)$/.test(video.dataset.film) && document.fullscreenEnabled && root.requestFullscreen && video.controlsList) {
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'film-expand';
