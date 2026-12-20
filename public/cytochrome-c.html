@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cytochrome c Escapes. What Stops Apoptosis? · PhaseAxis</title>
+<meta name="description" content="Two samples receive the same signal. Only one shows a cut. Follow cytochrome c into the apoptosome and find the missing enzyme.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/cytochrome-c.html">
+<meta property="og:title" content="Cytochrome c Escapes. What Stops Apoptosis? · PhaseAxis">
+<meta property="og:description" content="Two samples receive the same signal. Only one shows a cut. Follow cytochrome c into the apoptosome and find the missing enzyme.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu37/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/cytochrome-c.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/cytochrome-c.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/cytochrome-c-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/cytochrome-c.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="cytochrome-c-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Cytochrome c Escapes. What Stops Apoptosis?</h1>
+<p>Two samples receive the same signal. Only one shows a cut. Follow cytochrome c into the apoptosome and find the missing enzyme.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 37 · 2:23</strong></div>
+<div class="screen">
+<video controls data-film="shu37" playsinline preload="none" poster="media/shu37/cover-16x9.en.webp" aria-label="Cytochrome c Escapes. What Stops Apoptosis?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu37/63c8de5d383a376a333365029cc4b2eee4bc970fbe8ff39bf7654557c34d9621/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu37/en.vtt?v=a750583fed933699">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu37/zh-Hans.vtt?v=a750583fed933699">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu37/zh-en.vtt?v=a750583fed933699">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>The same release</button><button type="button" data-time="13"><time datetime="PT13S">0:13</time>Seven molecules form a wheel</button><button type="button" data-time="27"><time datetime="PT27S">0:27</time>What the hub recruits</button><button type="button" data-time="40"><time datetime="PT40S">0:40</time>Remove just one enzyme</button><button type="button" data-time="53"><time datetime="PT53S">0:53</time>Look for the cut</button><button type="button" data-time="68"><time datetime="PT68S">1:08</time>Where the pathway stalls</button><button type="button" data-time="84"><time datetime="PT84S">1:24</time>Before release</button><button type="button" data-time="103"><time datetime="PT103S">1:43</time>What toe shape cannot tell us</button><button type="button" data-time="127"><time datetime="PT127S">2:07</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu37/63c8de5d383a376a333365029cc4b2eee4bc970fbe8ff39bf7654557c34d9621/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>The same release</a><a href="#part-2"><span>02</span>Seven molecules form a wheel</a><a href="#part-3"><span>03</span>What the hub recruits</a><a href="#part-4"><span>04</span>Remove just one enzyme</a><a href="#part-5"><span>05</span>Look for the cut</a><a href="#part-6"><span>06</span>Where the pathway stalls</a><a href="#part-7"><span>07</span>Before release</a><a href="#part-8"><span>08</span>What toe shape cannot tell us</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>The same release</h2><p>Cytochrome c moves from the intermembrane space (IMS) into the cytosol. Only the outer membrane has a pore here. To predict apoptosis, we also need to know what happens outside the mitochondrion.</p></div>
+<figure><img src="media/shu37/release.webp" loading="lazy" width="1440" height="810" alt="The same release">
+<figcaption>Gold marks cytochrome c in two mitochondrial sections.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>Seven molecules form a wheel</h2><p>Cytochrome c binds Apaf1. Nucleotide binding supports assembly of seven Apaf1 molecules into the apoptosome. The radial motion is an exploded view of the bound structure, not a measured assembly sequence.</p></div>
+<figure><img src="media/shu37/wheel.webp" loading="lazy" width="1440" height="810" alt="Seven molecules form a wheel">
+<figcaption>Apaf1 in teal, cytochrome c in gold.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>What the hub recruits</h2><p>The apoptosome recruits procaspase-9 and promotes its activation. Active caspase-9 processes executioner precursors such as procaspase-3. The model shows CARDs at the hub. The catalytic domains are omitted. A break on the sequence map denotes cleavage, without specifying fragment sizes or dissociation.</p></div>
+<figure><img src="media/shu37/hub.webp" loading="lazy" width="1440" height="810" alt="What the hub recruits">
+<figcaption>Blue marks recruitment domains. The diagram shows cleavage.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Remove just one enzyme</h2><p>In Figure 7B, Slee and colleagues compared Jurkat cell extracts exposed to a control antibody or an antibody against caspase-9. The control accounts for the handling and antibody treatment. Removing the enzyme tests whether the response depends on it.</p></div>
+<figure><img src="media/shu37/depletion.webp" loading="lazy" width="1440" height="810" alt="Remove just one enzyme">
+<figcaption>The blue 9 is an assay symbol.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Look for the cut</h2><p>Both samples received cytochrome c and dATP. If the downstream response could proceed without caspase-9, both samples should show processing. Only the control did. This identifies a dependence in this extract system. The diagram reports the outcome without assigning intensities or reaction rates.</p></div>
+<figure><img src="media/shu37/cleavage.webp" loading="lazy" width="1440" height="810" alt="Look for the cut">
+<figcaption>Qualitative reconstruction of Figure 7B.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Where the pathway stalls</h2><p>Consider a related prediction. Bax is active and cytochrome c has escaped, but caspase-9 has lost catalytic activity. Increasing Bax cannot supply the missing catalytic step. The conventional cascade stalls. Other routes to cell death remain possible.</p></div>
+<figure><img src="media/shu37/block.webp" loading="lazy" width="1440" height="810" alt="Where the pathway stalls">
+<figcaption>The same release can produce different cleavage outcomes.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Before release</h2><p>Excess Bcl-2 protects against mitochondrial permeabilization. A Bax variant that assembles poorly may also reduce pore formation, depending on other effectors such as Bak. Either change can favor apoptosis resistance. Active Bad can bind anti-apoptotic proteins including Bcl-2, reducing their protective effect.</p></div>
+<figure><img src="media/shu37/earlier.webp" loading="lazy" width="1440" height="810" alt="Before release">
+<figcaption>Two ways to reduce outer membrane permeabilization.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>What toe shape cannot tell us</h2><p>Suppose webbing persists in the absence of Apaf1 but disappears without caspase-9. A route requiring Apaf1 while bypassing caspase-9 would fit. This is one hypothesis. Tissue removal may be delayed or occur by another mode of death. Chautan and colleagues reported caspase-independent interdigital cell death.</p></div>
+<figure><img src="media/shu37/webbing.webp" loading="lazy" width="1440" height="810" alt="What toe shape cannot tell us">
+<figcaption>A hypothetical comparison of two neighboring digits.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2132895/">Slee et al. · Figure 7B (1999)</a></li><li><a href="https://doi.org/10.7554/eLife.17755">Cheng et al. · Active apoptosome</a></li><li><a href="https://www.rcsb.org/structure/5JUY">PDB 5JUY · Apaf1, cytochrome c and recruitment domains</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3890954/">The BCL-2 family</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9306285/">BH3 interactions</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11115767/">Caspase-independent death</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/10508592/">Chautan et al. · Interdigital cell death</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="cytochrome-c.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
