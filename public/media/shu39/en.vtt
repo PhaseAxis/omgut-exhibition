@@ -1,137 +1,145 @@
 WEBVTT
 
 1
-00:00:00.510 --> 00:00:04.505
-A red blood cell. A neutrophil. A lymphocyte.
+00:00:00.510 --> 00:00:02.025
+Watch the red glow.
 
 2
-00:00:04.520 --> 00:00:08.705
-Trace all three back, and you can reach one blood stem cell.
+00:00:02.040 --> 00:00:04.965
+It forms a ring before it fills the center.
 
 3
-00:00:08.720 --> 00:00:12.420
-With so many options, why isn't it pluripotent?
+00:00:04.980 --> 00:00:08.315
+Inside a cell recycling its own material,
 
 4
-00:00:13.320 --> 00:00:15.735
-A stem cell does two things.
+00:00:08.330 --> 00:00:10.730
+what keeps the center separate?
 
 5
-00:00:15.750 --> 00:00:19.745
-It can renew itself, keeping the stem cell population going.
+00:00:11.630 --> 00:00:15.205
+Follow this patch of cytoplasm, marked in gold.
 
 6
-00:00:19.760 --> 00:00:23.155
-It can also produce specialized descendants.
+00:00:15.220 --> 00:00:17.745
+In a process called macroautophagy,
 
 7
-00:00:23.170 --> 00:00:27.330
-Potency describes how far those branches reach.
+00:00:17.760 --> 00:00:20.995
+a flat membrane sac grows around it.
 
 8
-00:00:27.900 --> 00:00:31.195
-How far can one blood stem cell go?
+00:00:21.010 --> 00:00:22.625
+Trace the rim of the cup.
 
 9
-00:00:31.210 --> 00:00:36.565
-Researchers transplanted a single green labelled stem cell into a mouse.
+00:00:22.640 --> 00:00:25.565
+The inner and outer surfaces meet here.
 
 10
-00:00:36.580 --> 00:00:41.960
-If it routinely made other tissues, those cells should carry the label too.
+00:00:25.580 --> 00:00:27.605
+Until that opening closes,
 
 11
-00:00:42.860 --> 00:00:46.655
-The team found plenty of labelled white blood cells.
+00:00:27.620 --> 00:00:31.640
+the cargo still shares a space with the rest of the cytoplasm.
 
 12
-00:00:46.670 --> 00:00:50.775
-They found little contribution to neurons or muscle fibers.
+00:00:32.210 --> 00:00:36.335
+As the rim pinches shut, two separate membranes form.
 
 13
-00:00:50.790 --> 00:00:54.575
-A white blood cell inside a muscle still counts as blood.
+00:00:36.350 --> 00:00:39.055
+We now have an autophagosome.
 
 14
-00:00:54.590 --> 00:00:58.510
-That range within one system is called multipotency.
+00:00:39.070 --> 00:00:42.605
+Here comes a lysosome, carrying digestive enzymes.
 
 15
-00:00:59.080 --> 00:01:02.665
-Now widen the view. A zygote is totipotent.
+00:00:42.620 --> 00:00:44.785
+Watch which membrane it fuses with.
 
 16
-00:01:02.680 --> 00:01:07.295
-It can give rise to the body and supporting tissues like trophoblast.
+00:00:44.800 --> 00:00:45.975
+The outer one.
 
 17
-00:01:07.310 --> 00:01:11.165
-Pluripotent cells can produce derivatives of all three germ layers.
+00:00:45.990 --> 00:00:48.415
+Its contents can now spread between the two membranes.
 
 18
-00:01:11.180 --> 00:01:14.680
-Think neurons, blood cells, and liver cells.
+00:00:48.430 --> 00:00:51.310
+The inner membrane still shields the cargo.
 
 19
-00:01:15.580 --> 00:01:20.495
-At the narrower end, a common lymphoid progenitor has fewer options.
+00:00:52.210 --> 00:00:56.005
+How could we detect that barrier in a living cell?
 
 20
-00:01:20.510 --> 00:01:25.995
-It can make B cells, T cells, and natural killer cells. That's oligopotency.
+00:00:56.020 --> 00:01:00.065
+Researchers tracked a marker called syntaxin 17
 
 21
-00:01:26.010 --> 00:01:30.995
-A muscle satellite cell normally stays in one lineage, skeletal muscle.
+00:01:00.080 --> 00:01:03.225
+to locate autophagosomes in mouse cells.
 
 22
-00:01:31.010 --> 00:01:32.840
-That's unipotency.
+00:01:03.240 --> 00:01:05.295
+They also labeled lysosomes
 
 23
-00:01:33.410 --> 00:01:36.305
-There are different routes to pluripotent cells.
+00:01:05.310 --> 00:01:09.135
+and used a red dye that collects in acidic spaces.
 
 24
-00:01:36.320 --> 00:01:40.905
-Embryonic stem cells come from the inner cell mass of a blastocyst.
+00:01:09.150 --> 00:01:11.705
+If acid reached the center right away,
 
 25
-00:01:40.920 --> 00:01:45.905
-Nuclear transfer uses a body cell nucleus and an egg with its chromosomes removed.
+00:01:11.720 --> 00:01:15.220
+the whole cross section should light up together.
 
 26
-00:01:45.920 --> 00:01:50.530
-The resulting blastocyst can yield another embryonic stem cell line.
+00:01:15.790 --> 00:01:18.265
+Instead, they saw that red ring.
 
 27
-00:01:51.430 --> 00:01:56.715
-Or reprogram a body cell directly to make an induced pluripotent stem cell.
+00:01:18.280 --> 00:01:21.685
+Only about seven minutes later did the center light up too.
 
 28
-00:01:56.730 --> 00:02:01.115
-All three sources could supply specialized cells for repair.
+00:01:21.700 --> 00:01:25.385
+In cells missing a gene called ATG3,
 
 29
-00:02:01.130 --> 00:02:03.915
-Safety and immune compatibility matter.
+00:01:25.400 --> 00:01:28.085
+some rings lasted over half an hour.
 
 30
-00:02:03.930 --> 00:02:07.300
-An organoid is different. It's a tissue model.
+00:01:28.100 --> 00:01:30.485
+The dye tells us where it's acidic.
 
 31
-00:02:07.870 --> 00:02:11.725
-Watch these intestinal organoids after the same stimulus.
+00:01:30.500 --> 00:01:33.480
+It can't show us the membrane breaking.
 
 32
-00:02:11.740 --> 00:02:17.425
-With working CFTR, fluid collects inside and the organoid swells.
+00:01:34.380 --> 00:01:37.205
+But that delay makes sense if the inner membrane
 
 33
-00:02:17.440 --> 00:02:20.855
-Without that channel, the swelling response disappears.
+00:01:37.220 --> 00:01:39.855
+holds the acid back for a while.
 
 34
-00:02:20.870 --> 00:02:25.140
-That gives researchers a way to compare drug responses in the lab.
+00:01:39.870 --> 00:01:41.825
+As that barrier breaks down,
+
+35
+00:01:41.840 --> 00:01:45.015
+enzymes can reach the cargo and digest it.
+
+36
+00:01:45.030 --> 00:01:48.260
+The cell can reuse the building blocks.
