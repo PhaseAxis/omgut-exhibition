@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微粒体加晚了，信号肽为什么还在？ · PhaseAxis</title>
+<meta name="description" content="同一种抗体轻链，只有一组跑得更远。追踪三条泳道，再让膜外的蛋白酶帮我们判断，整条轻链有没有进入微粒体。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/microsome-timing-zh.html">
+<meta property="og:title" content="微粒体加晚了，信号肽为什么还在？ · PhaseAxis">
+<meta property="og:description" content="同一种抗体轻链，只有一组跑得更远。追踪三条泳道，再让膜外的蛋白酶帮我们判断，整条轻链有没有进入微粒体。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu35/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/microsome-timing-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/microsome-timing.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/microsome-timing-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/microsome-timing.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="microsome-timing.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>微粒体加晚了，信号肽<span>为什么</span>还在？</h1>
+<p>同一种抗体轻链，只有一组跑得更远。追踪三条泳道，再让膜外的蛋白酶帮我们判断，整条轻链有没有进入微粒体。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 35 期 · 2:44</strong></div>
+<div class="screen">
+<video controls data-film="shu35" playsinline preload="none" poster="media/shu35/cover-16x9.zh-Hans.webp" aria-label="微粒体加晚了，信号肽为什么还在？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu35/f3d156078e45a83e8ee598c5f319a4a4af090fc7a39384847dbf94c7a22f6e11/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu35/en.vtt?v=8046754d17f171a5">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu35/zh-Hans.vtt?v=8046754d17f171a5" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu35/zh-en.vtt?v=8046754d17f171a5">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>为什么中间那条带跑得更远？</button><button type="button" data-time="13"><time datetime="PT13S">0:13</time>微粒体何时加入</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>前体多出哪一段</button><button type="button" data-time="49"><time datetime="PT49S">0:49</time>边合成，边进腔</button><button type="button" data-time="89"><time datetime="PT89S">1:29</time>只进去一头，也能切吗？</button><button type="button" data-time="114"><time datetime="PT114S">1:54</time>蛋白酶真的起作用了吗？</button><button type="button" data-time="130"><time datetime="PT130S">2:10</time>晚加微粒体，错过了什么？</button><button type="button" data-time="148"><time datetime="PT148S">2:28</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu35/f3d156078e45a83e8ee598c5f319a4a4af090fc7a39384847dbf94c7a22f6e11/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>为什么中间那条带跑得更远？</a><a href="#part-2"><span>02</span>微粒体何时加入</a><a href="#part-3"><span>03</span>前体多出哪一段</a><a href="#part-4"><span>04</span>边合成，边进腔</a><a href="#part-5"><span>05</span>只进去一头，也能切吗？</a><a href="#part-6"><span>06</span>蛋白酶真的起作用了吗？</a><a href="#part-7"><span>07</span>晚加微粒体，错过了什么？</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>为什么中间那条带跑得更远？</h2><p>三组都用同一种小鼠抗体轻链的信使 RNA。在变性凝胶中，较小的产物通常跑得更远。中间的主要条带与分泌型轻链位置相同，两侧的前体都更大。示意图把论文图 6 和图 8 的主要结果排在一起，方便比较。</p></div>
+<figure><img src="media/shu35/gel.webp" loading="lazy" width="1440" height="810" alt="为什么中间那条带跑得更远？">
+<figcaption>同一种轻链的主要产物，按条件重绘。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>微粒体何时加入</h2><p>左边不加微粒体，中间在翻译时就有去掉了原有核糖体的胰腺微粒体，右边等翻译完成后再加。哪一组能让正在合成轻链的核糖体接触到膜？</p></div>
+<figure><img src="media/shu35/timing.webp" loading="lazy" width="1440" height="810" alt="微粒体何时加入">
+<figcaption>内质网膜碎片重新封闭，形成微粒体。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>前体多出哪一段</h2><p>前体的 N 端带有信号肽。切去这段，轻链变短，就能解释迁移位置的差别。上方借用另一种小鼠抗体 1IGT 的轻链轮廓标出这段的位置，凝胶中的蛋白质已变性。</p></div>
+<figure><img src="media/shu35/signal.webp" loading="lazy" width="1440" height="810" alt="前体多出哪一段">
+<figcaption>金色表示轻链前体的信号肽。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>边合成，边进腔</h2><p>信号识别颗粒 SRP 识别刚露出的信号肽，借助受体把核糖体带到内质网膜上。肽链边合成边穿过 Sec61，信号肽酶在腔侧切下信号肽。这段用牛前催乳素演示共翻译转位的现代模型。其他一些底物也能在翻译结束后转位。</p></div>
+<figure><img src="media/shu35/channel.webp" loading="lazy" width="1440" height="810" alt="边合成，边进腔">
+<figcaption>以牛前催乳素示意 Sec61 转位。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>只进去一头，也能切吗？</h2><p>切掉信号肽只能说明切点到达了酶能够接触的位置。假如还有尾巴留在膜外，外加的蛋白酶就有可能切掉那段，让完整条带消失。封闭膜囊内的轻链则能受到保护。</p></div>
+<figure><img src="media/shu35/access.webp" loading="lazy" width="1440" height="810" alt="只进去一头，也能切吗？">
+<figcaption>下方展示尾部仍在膜外时的预测。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>蛋白酶真的起作用了吗？</h2><p>珠蛋白超过 95% 被降解，说明外面的蛋白酶确实能工作。加工后轻链的信号却保留了约六至七成，支持这部分轻链受到微粒体的保护。这个比例的分母是消化前的加工产物。</p></div>
+<figure><img src="media/shu35/control.webp" loading="lazy" width="1440" height="810" alt="蛋白酶真的起作用了吗？">
+<figcaption>以各组消化前信号为基准，比较保留量。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>晚加微粒体，错过了什么？</h2><p>对于这条轻链，等翻译结束再加微粒体，前体仍带着信号肽，也能被蛋白酶消化。后一个结果记在图 8 附近的正文中。片末的胶图是教学示意，左侧无膜组显示的是缺少膜保护时的预期。复习时分别回答两问，条带变化说明什么，保护实验还补了哪条证据。</p></div>
+<figure><img src="media/shu35/late.webp" loading="lazy" width="1440" height="810" alt="晚加微粒体，错过了什么？">
+<figcaption>先比大小，再问外面的酶能否够到。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1083/jcb.67.3.852">Blobel & Dobberstein · J Cell Biol (1975), Figs. 6, 8 and Table II</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9808579/">Mechanism of Protein Translocation by the Sec61 Translocon Complex</a></li><li><a href="https://www.rcsb.org/structure/1IGT">PDB 1IGT · Mouse antibody</a></li><li><a href="https://www.rcsb.org/structure/2PTN">PDB 2PTN · Trypsin</a></li><li><a href="https://www.rcsb.org/structure/7OBR">PDB 7OBR · SRP</a></li><li><a href="https://www.rcsb.org/structure/6FRK">PDB 6FRK · Targeting</a></li><li><a href="https://www.rcsb.org/structure/3JC2">PDB 3JC2 · Sec61</a></li><li><a href="https://www.rcsb.org/structure/7P2P">PDB 7P2P · Signal peptidase</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="microsome-timing.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
