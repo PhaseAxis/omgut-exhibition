@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Ways Past the G1 Checkpoint · PhaseAxis</title>
+<meta name="description" content="Both cultures make more p21 after DNA damage. Why does one keep copying DNA? Follow the gold E2F peptide and see what changes when Rb returns.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/g1-control.html">
+<meta property="og:title" content="Four Ways Past the G1 Checkpoint · PhaseAxis">
+<meta property="og:description" content="Both cultures make more p21 after DNA damage. Why does one keep copying DNA? Follow the gold E2F peptide and see what changes when Rb returns.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu38/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/g1-control.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/g1-control.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/g1-control-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/g1-control.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="g1-control-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Four Ways Past the G1 Checkpoint</h1>
+<p>Both cultures make more p21 after DNA damage. Why does one keep copying DNA? Follow the gold E2F peptide and see what changes when Rb returns.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 38 · 2:37</strong></div>
+<div class="screen">
+<video controls data-film="shu38" playsinline preload="none" poster="media/shu38/cover-16x9.en.webp" aria-label="Four Ways Past the G1 Checkpoint" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu38/0bcd1ae4b422584dddbae6750dfdbbe82900049e6936f3e54b2d3e77e869bac4/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu38/en.vtt?v=2e750a936127e13b">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu38/zh-Hans.vtt?v=2e750a936127e13b">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu38/zh-en.vtt?v=2e750a936127e13b">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>The same signal, different outcomes</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>What Rb holds</button><button type="button" data-time="33"><time datetime="PT33S">0:33</time>How growth signals act</button><button type="button" data-time="50"><time datetime="PT50S">0:50</time>Two changes upstream</button><button type="button" data-time="64"><time datetime="PT64S">1:04</time>Two changes downstream</button><button type="button" data-time="80"><time datetime="PT80S">1:20</time>The damage response</button><button type="button" data-time="97"><time datetime="PT97S">1:37</time>Two assays in parallel</button><button type="button" data-time="117"><time datetime="PT117S">1:57</time>What changes when Rb returns?</button><button type="button" data-time="141"><time datetime="PT141S">2:21</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu38/0bcd1ae4b422584dddbae6750dfdbbe82900049e6936f3e54b2d3e77e869bac4/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>The same signal, different outcomes</a><a href="#part-2"><span>02</span>What Rb holds</a><a href="#part-3"><span>03</span>How growth signals act</a><a href="#part-4"><span>04</span>Two changes upstream</a><a href="#part-5"><span>05</span>Two changes downstream</a><a href="#part-6"><span>06</span>The damage response</a><a href="#part-7"><span>07</span>Two assays in parallel</a><a href="#part-8"><span>08</span>What changes when Rb returns?</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>The same signal, different outcomes</h2><p>After irradiation, two groups of mouse fibroblasts both accumulate p21. Does that tell us which cells will stop before S phase? We need a second readout, one that tracks new DNA.</p></div>
+<figure><img src="media/shu38/question.webp" loading="lazy" width="1440" height="810" alt="The same signal, different outcomes">
+<figcaption>Both cultures induce p21, but DNA synthesis falls more in A.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>What Rb holds</h2><p>The gold peptide is part of the activation region of E2F2. Rb binding restrains transcription of genes that prepare cells for replication. The structure shows a small part of E2F2. Its DNA-binding region lies elsewhere.</p></div>
+<figure><img src="media/shu38/pocket.webp" loading="lazy" width="1440" height="810" alt="What Rb holds">
+<figcaption>The gold E2F2 peptide fits into the Rb pocket.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>How growth signals act</h2><p>Mitogens increase cyclin D. Cyclin D works with CDK4 or CDK6. Phosphorylation involving these kinases and cyclin E–CDK2 can weaken Rb repression. E2F then promotes expression of genes needed for S phase. The P marks a regulatory state rather than a specific site.</p></div>
+<figure><img src="media/shu38/kinase.webp" loading="lazy" width="1440" height="810" alt="How growth signals act">
+<figcaption>Cyclin D1 and CDK4 on the left, Rb and E2F in the middle.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Two changes upstream</h2><p>Excess cyclin D can increase kinase activity. Loss of p16 removes an inhibitor of CDK4 and CDK6. Both changes can favor Rb phosphorylation. The two structures show different complexes. They do not track one kinase changing identity.</p></div>
+<figure><img src="media/shu38/inhibitor.webp" loading="lazy" width="1440" height="810" alt="Two changes upstream">
+<figcaption>p16 binds CDK6 in the structure on the left.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Two changes downstream</h2><p>Loss of Rb removes its restraint on activating E2F. Excessive E2F activity acts closer to the target genes. All four alterations can lower the threshold for S-phase entry. Other safeguards may still intervene.</p></div>
+<figure><img src="media/shu38/output.webp" loading="lazy" width="1440" height="810" alt="Two changes downstream">
+<figcaption>Active E2F can drive transcription even with a bound pool.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>The damage response</h2><p>DNA damage can stabilize p53. It promotes transcription of CDKN1A, the gene encoding p21. In the irradiation response studied here, inhibition of CDK2 helps preserve the ability of Rb to restrain E2F.</p></div>
+<figure><img src="media/shu38/damage.webp" loading="lazy" width="1440" height="810" alt="The damage response">
+<figcaption>p53 induces p21, which inhibits CDK2.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Two assays in parallel</h2><p>Harrington and colleagues compared wild-type and Rb-null mouse embryonic fibroblasts. Both showed increased p21 after irradiation. In parallel cultures, they added BrdU after 24 hours and scored labelled cells over an eight-hour pulse. Each irradiated group was compared with its own untreated control.</p></div>
+<figure><img src="media/shu38/blot.webp" loading="lazy" width="1440" height="810" alt="Two assays in parallel">
+<figcaption>Schematic p21 immunoblots at four times after irradiation.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>What changes when Rb returns?</h2><p>In Figure 1A the wild-type cultures retained about 22% of their baseline labelling. Rb-null cultures retained roughly 67–72%. In the separate rescue experiment in Figure 1B, the ratio fell from about 89% with vector alone to 52% with Rb restored. The plot uses approximate readings without error bars. Loss of p53 can weaken p21 induction. Loss of Rb can impair arrest even when p21 rises.</p></div>
+<figure><img src="media/shu38/rescue.webp" loading="lazy" width="1440" height="810" alt="What changes when Rb returns?">
+<figcaption>BrdU labelling as a percentage of the untreated value at 15 Gy.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC21745/">Harrington et al. (1998) · Figs. 1, 3, 6</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC15340/">Brugarolas et al. (1999) · p21, CDK2 and Rb</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7582788/">Integrating old and new paradigms for G1/S control</a></li><li><a href="https://www.rcsb.org/structure/1N4M">Rb and E2F2 · 1N4M</a></li><li><a href="https://www.rcsb.org/structure/2W96">Cyclin D1 and CDK4 · 2W96</a></li><li><a href="https://www.rcsb.org/structure/1BI7">CDK6 and p16 · 1BI7</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="g1-control.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
