@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>导入失败的酵母为什么反而能长？ · PhaseAxis</title>
+<meta name="description" content="同一种酶，送对了地方，酵母却长不起来。跟着金色的前导序列穿过两层膜，再从一条浅带和一组生长对照里找原因。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/ura3-import-zh.html">
+<meta property="og:title" content="导入失败的酵母为什么反而能长？ · PhaseAxis">
+<meta property="og:description" content="同一种酶，送对了地方，酵母却长不起来。跟着金色的前导序列穿过两层膜，再从一条浅带和一组生长对照里找原因。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu36/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/ura3-import-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/ura3-import.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/ura3-import-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/ura3-import.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="ura3-import.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>导入失败的酵母<span>为什么</span>反而能长？</h1>
+<p>同一种酶，送对了地方，酵母却长不起来。跟着金色的前导序列穿过两层膜，再从一条浅带和一组生长对照里找原因。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 36 期 · 2:50</strong></div>
+<div class="screen">
+<video controls data-film="shu36" playsinline preload="none" poster="media/shu36/cover-16x9.zh-Hans.webp" aria-label="导入失败的酵母为什么反而能长？" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu36/9ffcbac023e54c15054e62ef7e9e8fba70f67778c74fb827b9800fc1fec1ecf0/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu36/en.vtt?v=2f88b676d31128b2">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu36/zh-Hans.vtt?v=2f88b676d31128b2" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu36/zh-en.vtt?v=2f88b676d31128b2">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>为什么右边的酵母能长？</button><button type="button" data-time="16"><time datetime="PT16S">0:16</time>胞质里缺了哪一步？</button><button type="button" data-time="31"><time datetime="PT31S">0:31</time>新蛋白前端多了什么？</button><button type="button" data-time="47"><time datetime="PT47S">0:47</time>怎样越过两层膜？</button><button type="button" data-time="79"><time datetime="PT79S">1:19</time>关键在于留下的那一小部分</button><button type="button" data-time="92"><time datetime="PT92S">1:32</time>浅带能告诉我们什么？</button><button type="button" data-time="119"><time datetime="PT119S">1:59</time>补回尿嘧啶会怎样？</button><button type="button" data-time="134"><time datetime="PT134S">2:14</time>一个菌落能锁定 Tim23 吗？</button><button type="button" data-time="154"><time datetime="PT154S">2:34</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu36/9ffcbac023e54c15054e62ef7e9e8fba70f67778c74fb827b9800fc1fec1ecf0/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>为什么右边的酵母能长？</a><a href="#part-2"><span>02</span>胞质里缺了哪一步？</a><a href="#part-3"><span>03</span>新蛋白前端多了什么？</a><a href="#part-4"><span>04</span>怎样越过两层膜？</a><a href="#part-5"><span>05</span>关键在于留下的那一小部分</a><a href="#part-6"><span>06</span>浅带能告诉我们什么？</a><a href="#part-7"><span>07</span>补回尿嘧啶会怎样？</a><a href="#part-8"><span>08</span>一个菌落能锁定 Tim23 吗？</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>为什么右边的酵母能长？</h2><p>两组酵母依赖同一种报告蛋白。培养基里不加尿嘧啶，对照组无法持续生长，线粒体导入部分受损的那组却能长。动画用出芽表示生长结果，原研究比较的是群体生长，画面中的细胞数和出芽时刻都不代表实测值。</p></div>
+<figure><img src="media/shu36/yeast.webp" loading="lazy" width="1440" height="810" alt="为什么右边的酵母能长？">
+<figcaption>以出芽示意两组酵母的生长差异。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>胞质里缺了哪一步？</h2><p>通常，胞质中的 Ura3 可以把乳清苷酸 OMP 转化为尿苷酸 UMP，释放一分子二氧化碳。UMP 可以进一步生成 UDP、UTP。这里两株酵母都缺少原有的 Ura3，能不能生长取决于替代品能否在合适的地方发挥作用。</p></div>
+<figure><img src="media/shu36/enzyme.webp" loading="lazy" width="1440" height="810" alt="胞质里缺了哪一步？">
+<figcaption>Ura3 使 OMP 脱羧，生成 UMP。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>新蛋白前端多了什么？</h2><p>替代品 Su9–Ura3 的 N 端有一段靶向序列。它把原本在胞质工作的酶引向线粒体基质。前一个画面用二聚体表示有活性的酶，进入通道时则要跟着一条伸展的前体链看。</p></div>
+<figure><img src="media/shu36/address.webp" loading="lazy" width="1440" height="810" alt="新蛋白前端多了什么？">
+<figcaption>金色部分是线粒体靶向序列。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>怎样越过两层膜？</h2><p>前导序列先经过外膜的 TOM，再进入内膜的 TIM23 转位装置。内膜的基质侧相对带负电，有利于带正电的前导序列进入。基质侧的 mtHsp70 利用 ATP 循环促进导入。TIM23 指整个复合物，其中 Tim17 也参与形成转位通路。</p></div>
+<figure><img src="media/shu36/importing.webp" loading="lazy" width="1440" height="810" alt="怎样越过两层膜？">
+<figcaption>外膜为 TOM，内膜为 TIM23，中间是膜间隙 IMS。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>关键在于留下的那一小部分</h2><p>信号进入基质后可以被切除。导入顺利时，胞质里剩余的酶活性不足。导入受损时，即使仍有很多前体能进去，少量留在胞质里的活性酶也可能让细胞持续生长。两条链只用来说明去向，不能据此比较实际导入速度。</p></div>
+<figure><img src="media/shu36/residual.webp" loading="lazy" width="1440" height="810" alt="关键在于留下的那一小部分">
+<figcaption>两组都能导入蛋白，右侧还有一部分酶能在胞质中工作。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>浅带能告诉我们什么？</h2><p>Miyata 等人比较了全细胞样品。两株都出现加工后的条带，tim23-2 还有少量未加工的前体。片中重绘图 1A 中带报告蛋白的两条泳道。全细胞印迹能比较大小，单凭浅带无法判定这个前体究竟在胞质、膜上还是其他位置。</p></div>
+<figure><img src="media/shu36/blot.webp" loading="lazy" width="1440" height="810" alt="浅带能告诉我们什么？">
+<figcaption>上面的浅带代表未加工前体。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>补回尿嘧啶会怎样？</h2><p>图 1B、C 给出了关键对照。不加尿嘧啶时，导入部分受损的酵母能生长。补回后，两株的生长速度相近。这使“突变株在任何情况下都长得更快”的解释很难成立。</p></div>
+<figure><img src="media/shu36/rescue.webp" loading="lazy" width="1440" height="810" alt="补回尿嘧啶会怎样？">
+<figcaption>不补时有差别，补回后两株生长速度相近。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>一个菌落能锁定 Tim23 吗？</h2><p>原实验事先知道右侧是 tim23-2 突变株。面对一个未知菌落，靶向识别或外膜导入等更早环节出问题，也可能使活性报告蛋白留在胞质。生长是功能线索。确定哪一个组分受损，还需要独立证据。</p></div>
+<figure><img src="media/shu36/inference.webp" loading="lazy" width="1440" height="810" alt="一个菌落能锁定 Tim23 吗？">
+<figcaption>上游环节受损也可能出现同样的生长结果。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1074/jbc.M116.770131">Miyata et al. · J Biol Chem (2017), Fig. 1 A–C</a></li><li><a href="https://pathway.yeastgenome.org/YEAST/NEW-IMAGE?object=EC-4.1.1.23&type=EC-NUMBER">Saccharomyces Genome Database · OMP decarboxylase</a></li><li><a href="https://doi.org/10.1038/s41594-023-01103-7">Presequence pathway · TOM and TIM23</a></li><li><a href="https://doi.org/10.1038/s41586-023-06477-8">The role of Tim17</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4099469/">Chacinska et al. · Import motor</a></li><li><a href="https://www.rcsb.org/structure/1DQX">PDB 1DQX · Ura3</a></li><li><a href="https://www.rcsb.org/structure/9J99">PDB 9J99 · TOM</a></li><li><a href="https://www.rcsb.org/structure/9J9B">PDB 9J9B · TIM23</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="ura3-import.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

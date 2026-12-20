@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:02.765
+Watch the yeast on the right.
+
+2
+00:00:02.780 --> 00:00:07.205
+It's having trouble getting proteins into its mitochondria.
+
+3
+00:00:07.220 --> 00:00:11.565
+Yet when there's no uracil in the medium, it's the one that grows.
+
+4
+00:00:11.580 --> 00:00:14.770
+How can a delivery problem help?
+
+5
+00:00:16.130 --> 00:00:22.145
+Both strains lack their usual copy of an enzyme called Ura3.
+
+6
+00:00:22.160 --> 00:00:27.405
+In the cytosol, this enzyme turns OMP into UMP.
+
+7
+00:00:27.420 --> 00:00:30.950
+That's a building block the cell needs to keep growing.
+
+8
+00:00:31.760 --> 00:00:36.065
+The yeast have a replacement, with one extra piece.
+
+9
+00:00:36.080 --> 00:00:40.965
+The gold segment is a targeting signal called Su9.
+
+10
+00:00:40.980 --> 00:00:45.840
+It directs the new protein toward the mitochondrial matrix.
+
+11
+00:00:47.200 --> 00:00:50.145
+Follow the leading end on the left.
+
+12
+00:00:50.160 --> 00:00:53.825
+It passes through TOM in the outer membrane,
+
+13
+00:00:53.840 --> 00:00:59.565
+then through the TIM23 complex in the inner membrane.
+
+14
+00:00:59.580 --> 00:01:04.840
+The voltage across that membrane helps draw the signal inward.
+
+15
+00:01:05.650 --> 00:01:11.295
+On the matrix side, a molecular motor uses ATP to help pull the chain in.
+
+16
+00:01:11.310 --> 00:01:13.365
+The targeting signal gets clipped off.
+
+17
+00:01:13.380 --> 00:01:16.195
+Now the enzyme is on the wrong side for its job.
+
+18
+00:01:16.210 --> 00:01:18.560
+Too little is left in the cytosol.
+
+19
+00:01:19.370 --> 00:01:22.515
+On the right, import still works for many copies.
+
+20
+00:01:22.530 --> 00:01:25.165
+But some stay behind in the cytosol.
+
+21
+00:01:25.180 --> 00:01:30.500
+Even that small pool can make enough UMP to support growth.
+
+22
+00:01:31.860 --> 00:01:34.395
+What did the researchers actually see?
+
+23
+00:01:34.410 --> 00:01:38.475
+They compared the reporter proteins from both strains on a blot.
+
+24
+00:01:38.490 --> 00:01:41.355
+The shorter, processed form showed up in both.
+
+25
+00:01:41.370 --> 00:01:43.820
+Look just above it on the right.
+
+26
+00:01:45.180 --> 00:01:50.445
+That faint band is the longer precursor, still carrying its signal.
+
+27
+00:01:50.460 --> 00:01:53.085
+It points to incomplete import.
+
+28
+00:01:53.100 --> 00:01:58.290
+The blot alone can't tell us exactly where that precursor is.
+
+29
+00:01:59.100 --> 00:02:00.755
+Now compare growth.
+
+30
+00:02:00.770 --> 00:02:05.025
+Without added uracil, only the strain with impaired import grew.
+
+31
+00:02:05.040 --> 00:02:08.815
+With uracil supplied, both strains grew at similar rates.
+
+32
+00:02:08.830 --> 00:02:12.780
+So that advantage depended on what was missing from the medium.
+
+33
+00:02:14.140 --> 00:02:17.415
+Could a growing colony tell you which part failed?
+
+34
+00:02:17.430 --> 00:02:22.295
+Here, the researchers already knew the mutant had a change in Tim23.
+
+35
+00:02:22.310 --> 00:02:26.705
+A problem earlier in the journey could also leave the enzyme outside.
+
+36
+00:02:26.720 --> 00:02:29.765
+Growth tells us what the cytosol regained.
+
+37
+00:02:29.780 --> 00:02:33.100
+Finding the faulty part takes another test.

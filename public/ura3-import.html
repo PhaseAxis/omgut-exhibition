@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Can an Import Defect Help Yeast Grow? · PhaseAxis</title>
+<meta name="description" content="Two strains depend on the same enzyme. Follow a gold targeting signal through two membranes, then look for the faint band that helps explain why only one strain grows without added uracil.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/ura3-import.html">
+<meta property="og:title" content="Why Can an Import Defect Help Yeast Grow? · PhaseAxis">
+<meta property="og:description" content="Two strains depend on the same enzyme. Follow a gold targeting signal through two membranes, then look for the faint band that helps explain why only one strain grows without added uracil.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu36/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/ura3-import.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/ura3-import.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/ura3-import-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/ura3-import.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="ura3-import-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Why Can an Import Defect Help Yeast Grow?</h1>
+<p>Two strains depend on the same enzyme. Follow a gold targeting signal through two membranes, then look for the faint band that helps explain why only one strain grows without added uracil.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 36 · 2:50</strong></div>
+<div class="screen">
+<video controls data-film="shu36" playsinline preload="none" poster="media/shu36/cover-16x9.en.webp" aria-label="Why Can an Import Defect Help Yeast Grow?" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu36/9ffcbac023e54c15054e62ef7e9e8fba70f67778c74fb827b9800fc1fec1ecf0/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu36/en.vtt?v=2f88b676d31128b2">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu36/zh-Hans.vtt?v=2f88b676d31128b2">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu36/zh-en.vtt?v=2f88b676d31128b2">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>The yeast that keeps growing</button><button type="button" data-time="16"><time datetime="PT16S">0:16</time>What the cytosol needs</button><button type="button" data-time="31"><time datetime="PT31S">0:31</time>An address on the leading end</button><button type="button" data-time="47"><time datetime="PT47S">0:47</time>Across two membranes</button><button type="button" data-time="79"><time datetime="PT79S">1:19</time>The fraction left behind</button><button type="button" data-time="92"><time datetime="PT92S">1:32</time>A faint second band</button><button type="button" data-time="119"><time datetime="PT119S">1:59</time>What changes when uracil is supplied?</button><button type="button" data-time="134"><time datetime="PT134S">2:14</time>Can growth identify the defect?</button><button type="button" data-time="154"><time datetime="PT154S">2:34</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu36/9ffcbac023e54c15054e62ef7e9e8fba70f67778c74fb827b9800fc1fec1ecf0/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>The yeast that keeps growing</a><a href="#part-2"><span>02</span>What the cytosol needs</a><a href="#part-3"><span>03</span>An address on the leading end</a><a href="#part-4"><span>04</span>Across two membranes</a><a href="#part-5"><span>05</span>The fraction left behind</a><a href="#part-6"><span>06</span>A faint second band</a><a href="#part-7"><span>07</span>What changes when uracil is supplied?</a><a href="#part-8"><span>08</span>Can growth identify the defect?</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>The yeast that keeps growing</h2><p>Both yeast strains depend on the same reporter. Without added uracil the control fails to grow, while cells with a partial mitochondrial import defect grow. The circles show the qualitative outcome of a growth assay. They are not a count or a time series of observed buds.</p></div>
+<figure><img src="media/shu36/yeast.webp" loading="lazy" width="1440" height="810" alt="The yeast that keeps growing">
+<figcaption>Budding illustrates the growth comparison.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>What the cytosol needs</h2><p>Yeast normally uses Ura3 in the cytosol to convert orotidine monophosphate to uridine monophosphate, or UMP. This reaction releases carbon dioxide. UMP feeds the pyrimidine nucleotide pool. Both strains lack their normal source of Ura3.</p></div>
+<figure><img src="media/shu36/enzyme.webp" loading="lazy" width="1440" height="810" alt="What the cytosol needs">
+<figcaption>Ura3 converts OMP to UMP and releases carbon dioxide.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>An address on the leading end</h2><p>A targeting sequence called Su9 directs the replacement enzyme toward the mitochondrial matrix. A typical matrix precursor travels in an extended state. The folded Ura3 dimer in the previous view illustrates the enzyme at work.</p></div>
+<figure><img src="media/shu36/address.webp" loading="lazy" width="1440" height="810" alt="An address on the leading end">
+<figcaption>Gold marks the mitochondrial targeting sequence.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Across two membranes</h2><p>The presequence travels through TOM and the TIM23 machinery. The electrical potential across the inner membrane favors entry of the positively charged signal. ATP-dependent mtHsp70 helps move the chain into the matrix. The name TIM23 refers here to a complex. Tim17 contributes to the passage.</p></div>
+<figure><img src="media/shu36/importing.webp" loading="lazy" width="1440" height="810" alt="Across two membranes">
+<figcaption>TOM spans the outer membrane and TIM23 spans the inner membrane.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>The fraction left behind</h2><p>The targeting sequence is removed during matrix import. When import is efficient, too little reporter activity remains available to the cytosolic pathway. A small active fraction outside mitochondria can change the growth outcome. The two moving chains are examples, not measurements of relative transport speed.</p></div>
+<figure><img src="media/shu36/residual.webp" loading="lazy" width="1440" height="810" alt="The fraction left behind">
+<figcaption>A reporter can still be imported in both strains. The right side also retains cytosolic activity.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>A faint second band</h2><p>Miyata and colleagues compared whole-cell extracts. Both reporter strains had a processed band. A small unprocessed fraction appeared in the tim23-2 strain. The simplified blot compares the reporter lanes in Figure 1A. A whole-cell sample preserves information about size but loses spatial information.</p></div>
+<figure><img src="media/shu36/blot.webp" loading="lazy" width="1440" height="810" alt="A faint second band">
+<figcaption>The upper band represents unprocessed precursor.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>What changes when uracil is supplied?</h2><p>Figures 1B and 1C provide the critical comparison. Only the import-impaired strain grew without added uracil. The growth rates became similar when uracil was supplied. This limits the explanation that the mutant is simply a faster grower.</p></div>
+<figure><img src="media/shu36/rescue.webp" loading="lazy" width="1440" height="810" alt="What changes when uracil is supplied?">
+<figcaption>Without supplementation, growth differs. With uracil, both grow at similar rates.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>Can growth identify the defect?</h2><p>The genotype in this experiment was known. In an unknown strain, a change in an earlier targeting or import step could also leave active reporter in the cytosol. Growth is a functional clue. Identifying a specific component requires independent evidence.</p></div>
+<figure><img src="media/shu36/inference.webp" loading="lazy" width="1440" height="810" alt="Can growth identify the defect?">
+<figcaption>An earlier failure could give the same readout.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1074/jbc.M116.770131">Miyata et al. · J Biol Chem (2017), Fig. 1 A–C</a></li><li><a href="https://pathway.yeastgenome.org/YEAST/NEW-IMAGE?object=EC-4.1.1.23&type=EC-NUMBER">Saccharomyces Genome Database · OMP decarboxylase</a></li><li><a href="https://doi.org/10.1038/s41594-023-01103-7">Presequence pathway · TOM and TIM23</a></li><li><a href="https://doi.org/10.1038/s41586-023-06477-8">The role of Tim17</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4099469/">Chacinska et al. · Import motor</a></li><li><a href="https://www.rcsb.org/structure/1DQX">PDB 1DQX · Ura3</a></li><li><a href="https://www.rcsb.org/structure/9J99">PDB 9J99 · TOM</a></li><li><a href="https://www.rcsb.org/structure/9J9B">PDB 9J9B · TIM23</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="ura3-import.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
