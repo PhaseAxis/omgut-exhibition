@@ -1,171 +1,146 @@
 WEBVTT
 
 1
-00:00:00.510 --> 00:00:05.545
-两组细胞的 DNA 都受到了损伤。
-Both groups of cells have damaged DNA.
+00:00:00.510 --> 00:00:04.395
+DNA 受损后，哪组细胞还在复制？
+Which cells kept copying DNA after damage?
 
 2
-00:00:05.560 --> 00:00:10.225
-两组细胞里的 p21 蛋白都增加了。
-Both make more of a protein called p21.
+00:00:04.410 --> 00:00:07.945
+研究者照射了两组小鼠细胞。
+Researchers irradiated two groups of mouse cells.
 
 3
-00:00:10.240 --> 00:00:13.965
-可其中一组仍在复制 DNA。
-Yet one group keeps copying DNA.
+00:00:07.960 --> 00:00:12.595
+右侧这组缺少 Rb 蛋白。
+The cells on the right lack a protein called Rb.
 
 4
-00:00:13.980 --> 00:00:17.110
-阻止复制的信号在哪一步失效了？
-Where did the stop signal get lost?
+00:00:12.610 --> 00:00:16.220
+先看两组里负责叫停的 p21 有什么变化。
+Watch what happens to p21, a signal to stop.
 
 5
-00:00:18.010 --> 00:00:19.975
-看这段金色的肽链。
-Look at the gold strand.
+00:00:17.120 --> 00:00:22.215
+两边的条带都变深了，说明 p21 都增加了。
+The darker bands show that p21 rose on both sides.
 
 6
-00:00:19.990 --> 00:00:24.255
-它是 E2F 上帮助启动基因表达的部分。
-It's the part of E2F that helps switch genes on.
+00:00:22.230 --> 00:00:25.505
+再看合成了新 DNA 的细胞。
+Now look at the cells that made new DNA.
 
 7
-00:00:24.270 --> 00:00:28.335
-Rb 蛋白的口袋结合了这段肽链。
-A protein called Rb holds it in a pocket.
+00:00:25.520 --> 00:00:29.615
+各组都把自己未照射时的标记率记作 100%。
+Each group starts at a hundred percent of its untreated level.
 
 8
-00:00:28.350 --> 00:00:33.080
-这有助于抑制 DNA 复制相关基因的表达。
-That helps keep genes for DNA replication quiet.
+00:00:29.630 --> 00:00:34.915
+左边只剩大约五分之一，右边还保留了约三分之二。
+The left fell to about a fifth. The right kept about two thirds.
 
 9
-00:00:33.650 --> 00:00:36.445
-促分裂信号使 Cyclin D 增多。
-Growth signals raise cyclin D levels.
+00:00:34.930 --> 00:00:39.060
+为什么同样有信号，左边的阻滞效果却好得多？
+Why did the same signal work so much better on the left?
 
 10
-00:00:36.460 --> 00:00:40.765
-Cyclin D 与 CDK4 或 CDK6 协同作用。
-Cyclin D works with CDK4 or CDK6.
+00:00:39.630 --> 00:00:44.545
+看 Rb 的作用。金色是 E2F 的一部分。
+Here's what Rb does. Look at the gold piece of E2F.
 
 11
-00:00:40.780 --> 00:00:44.695
-这些复合物和其他激酶一起使 Rb 磷酸化。
-Together with other kinases, they phosphorylate Rb.
+00:00:44.560 --> 00:00:49.585
+E2F 能启动复制 DNA 所需的基因。
+E2F switches on genes a cell needs to copy its DNA.
 
 12
-00:00:44.710 --> 00:00:49.850
-抑制减弱后，E2F 就能推动 S 期相关基因表达。
-As inhibition weakens, E2F can drive genes for S phase.
+00:00:49.600 --> 00:00:53.245
+Rb 的口袋结合的正是这个激活区。
+Rb fits around the part that switches those genes on.
 
 13
-00:00:50.750 --> 00:00:52.825
-现在比较上游的两种改变。
-Now compare two changes upstream.
+00:00:53.260 --> 00:00:57.820
+这些基因的表达受到抑制，细胞便更容易停在 G1 期。
+That keeps the genes quiet, holding the cell in G1.
 
 14
-00:00:52.840 --> 00:00:56.375
-Cyclin D 过量可增强激酶活性。
-Extra cyclin D can increase kinase activity.
+00:00:58.720 --> 00:01:03.495
+损伤后，p53 促进细胞产生更多 p21。
+After damage, p53 tells the cell to make more p21.
 
 15
-00:00:56.390 --> 00:00:59.725
-p16 通常抑制 CDK4 和 CDK6。
-p16 normally inhibits these kinases.
+00:01:03.510 --> 00:01:07.895
+p21 抑制一种叫 CDK2 的激酶。
+p21 slows down a kinase called CDK2.
 
 16
-00:00:59.740 --> 00:01:03.560
-失去这个抑制因子，激酶活性也可能升高。
-Lose that inhibitor, and activity can rise again.
+00:01:07.910 --> 00:01:11.795
+这有助于 Rb 继续结合 E2F。
+That helps Rb stay bound to E2F.
 
 17
-00:01:04.130 --> 00:01:07.525
-另外两种改变发生在更下游。
-Two other changes act farther downstream.
+00:01:11.810 --> 00:01:15.140
+右侧缺少 Rb，E2F 就少了这层约束。
+On the right, there's no Rb to hold it.
 
 18
-00:01:07.540 --> 00:01:11.655
-失去 Rb，E2F 就少了一重约束。
-Lose Rb, and you lose its grip on E2F.
+00:01:15.710 --> 00:01:20.745
+癌细胞怎样绕过这道控制？先看上游。
+So how can a cancer cell get past this control? Start upstream.
 
 19
-00:01:11.670 --> 00:01:15.405
-E2F 自身也可能过度活跃。
-Or E2F itself can become overactive.
+00:01:20.760 --> 00:01:26.645
+Cyclin D 过量，可提高 CDK4 和 CDK6 的活性。
+Extra cyclin D can boost the activity of CDK4 and CDK6.
 
 20
-00:01:15.420 --> 00:01:19.770
-这四种改变都可能让细胞更容易进入 S 期。
-All four changes can make it easier to enter S phase.
+00:01:26.660 --> 00:01:31.845
+失去 p16，则让 CDK4 和 CDK6 少了一种抑制因子。
+Losing p16 removes an inhibitor of CDK4 and CDK6.
 
 21
-00:01:20.670 --> 00:01:24.665
-DNA 损伤可使 p53 稳定积累。
-DNA damage can stabilize p53.
+00:01:31.860 --> 00:01:37.260
+两种改变都能促进 Rb 磷酸化，削弱它对 E2F 的约束。
+Both changes favor phosphorylation of Rb, weakening its grip.
 
 22
-00:01:24.680 --> 00:01:27.875
-p53 促进编码 p21 的基因表达。
-It turns on the gene for p21.
+00:01:38.160 --> 00:01:41.555
+另两种改变直接发生在这里。
+The other two changes act right here.
 
 23
-00:01:27.890 --> 00:01:32.875
-p21 抑制 CDK2，有助于 Rb 继续约束 E2F。
-p21 inhibits CDK2, helping Rb hold on.
+00:01:41.570 --> 00:01:46.155
+失去 Rb，E2F 就不再受它约束。
+Lose Rb, and E2F escapes its control.
 
 24
-00:01:32.890 --> 00:01:37.050
-如果没有 Rb，p21 增多还管用吗？
-Would more p21 still work without Rb?
+00:01:46.170 --> 00:01:51.255
+或者 E2F 活性过强，受到部分抑制后仍有足够的活性。
+Or make E2F so active that enough escapes repression.
 
 25
-00:01:37.620 --> 00:01:42.585
-研究者照射了有 Rb 和缺少 Rb 的小鼠成纤维细胞。
-Researchers irradiated mouse fibroblasts with or without Rb.
+00:01:51.270 --> 00:01:55.840
+两者都能让细胞更容易启动 S 期基因。
+Either way, the cell can turn on genes for S phase.
 
 26
-00:01:42.600 --> 00:01:46.985
-蛋白质印迹显示，两组的 p21 都升高了。
-Protein blots showed that p21 rose in both groups.
+00:01:56.410 --> 00:01:59.805
+研究者把 Rb 补回去，结果怎样？
+What happened when researchers put Rb back?
 
 27
-00:01:47.000 --> 00:01:51.285
-研究者还追踪了掺入新合成 DNA 的标记物。
-They also tracked a label that goes into newly made DNA.
+00:01:59.820 --> 00:02:04.505
+在独立的回补实验里，恢复 Rb 让 DNA 复制再度受到抑制。
+In a separate experiment, restoring Rb made the cells slow down again.
 
 28
-00:01:51.300 --> 00:01:56.400
-若只靠 p21 升高就足够，两组的复制都应明显减少。
-If p21 alone were enough, both groups should slow down.
+00:02:04.520 --> 00:02:10.375
+记住两种缺失的区别。缺 p53，叫停的信号可能很弱。
+So remember the difference. Without p53, the stop signal can be weak.
 
 29
-00:01:57.300 --> 00:02:01.795
-缺少 Rb 的那组，DNA 合成受到的抑制弱得多。
-DNA synthesis fell much less in cells without Rb.
-
-30
-00:02:01.810 --> 00:02:05.115
-恢复 Rb 后，细胞周期阻滞的反应也恢复了。
-Restoring Rb brought back the arrest response.
-
-31
-00:02:05.130 --> 00:02:09.125
-所以要分两步问，p21 升高了吗？
-So ask two questions. Did p21 rise?
-
-32
-00:02:09.140 --> 00:02:12.365
-缺少 p53 时，p21 的升幅可能很小。
-Without p53, that rise can be weak.
-
-33
-00:02:12.380 --> 00:02:15.545
-再问，Rb 还能约束 E2F 吗？
-And could Rb still restrain E2F?
-
-34
-00:02:15.560 --> 00:02:20.260
-缺少 Rb 时，即使信号很强，也可能拦不住复制。
-Without Rb, even a strong signal can fail to stop replication.
+00:02:10.390 --> 00:02:15.980
+缺 Rb，信号可以传到，细胞却仍可能继续复制 DNA。
+Without Rb, the signal can arrive and the cell can still copy its DNA.
