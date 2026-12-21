@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微管缩短牵引染色体的机制 · PhaseAxis</title>
+<meta name="description" content="微管正在从连接染色体的那一端拆解。跟着出芽酵母的动粒环，再看光阱怎样检验这处连接能否顶着阻力做功。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/microtubule-pulling-zh.html">
+<meta property="og:title" content="微管缩短牵引染色体的机制 · PhaseAxis">
+<meta property="og:description" content="微管正在从连接染色体的那一端拆解。跟着出芽酵母的动粒环，再看光阱怎样检验这处连接能否顶着阻力做功。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu40/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/microtubule-pulling-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/microtubule-pulling.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/microtubule-pulling-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/microtubule-pulling.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="microtubule-pulling.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>微管<span>缩短</span>牵引染色体的机制</h1>
+<p>微管正在从连接染色体的那一端拆解。跟着出芽酵母的动粒环，再看光阱怎样检验这处连接能否顶着阻力做功。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 40 期 · 2:09</strong></div>
+<div class="screen">
+<video controls data-film="shu40" playsinline preload="none" poster="media/shu40/cover-16x9.zh-Hans.webp" aria-label="微管缩短牵引染色体的机制" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu40/9e855a6f9626058c4e22dad332622062d7549f9cea21d1bc94f64cd935905cb5/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu40/en.vtt?v=24e2253d9cc4992e">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu40/zh-Hans.vtt?v=24e2253d9cc4992e" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu40/zh-en.vtt?v=24e2253d9cc4992e">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>从连接处拆解的微管</button><button type="button" data-time="14"><time datetime="PT14S">0:14</time>动粒怎样握住微管</button><button type="button" data-time="32"><time datetime="PT32S">0:32</time>卷曲的原丝怎样推环</button><button type="button" data-time="56"><time datetime="PT56S">0:56</time>用光阱反向拉微珠</button><button type="button" data-time="73"><time datetime="PT73S">1:13</time>为什么要盯着种子</button><button type="button" data-time="94"><time datetime="PT94S">1:34</time>拉力怎样改变缩短速度</button><button type="button" data-time="121"><time datetime="PT121S">2:01</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu40/9e855a6f9626058c4e22dad332622062d7549f9cea21d1bc94f64cd935905cb5/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>从连接处拆解的微管</a><a href="#part-2"><span>02</span>动粒怎样握住微管</a><a href="#part-3"><span>03</span>卷曲的原丝怎样推环</a><a href="#part-4"><span>04</span>用光阱反向拉微珠</a><a href="#part-5"><span>05</span>为什么要盯着种子</a><a href="#part-6"><span>06</span>拉力怎样改变缩短速度</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>从连接处拆解的微管</h2><p>分裂后期，一条染色体向纺锤体的一极移动。盯住它和微管相连的地方。微管恰恰从这里一段段拆解，这个连接怎么还能传力？</p></div>
+<figure><img src="media/shu40/pole.webp" loading="lazy" width="1440" height="810" alt="从连接处拆解的微管">
+<figcaption>出芽酵母一侧动粒与微管的连接示意。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>动粒怎样握住微管</h2><p>出芽酵母的一个动粒连接一根纺锤体微管。动粒里的 Dam1 复合物可以在微管外组装成环。微管的直段能穿过环口，环可以沿着管身滑动。片中依据结构模型重建这个环，省略了 Ndc80 等其他组分。</p></div>
+<figure><img src="media/shu40/grip.webp" loading="lazy" width="1440" height="810" alt="动粒怎样握住微管">
+<figcaption>金色是 Dam1 复合物形成的环，省略了动粒的其他组分。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>卷曲的原丝怎样推环</h2><p>原丝之间的侧向连接松开后，原丝向外弯曲。张开的末端比环口宽。旧的末端脱落，下一段又向外卷，弯曲的位置就沿管身向后移，可能推着环靠近纺锤极。小群 Dam1 也能跟随缩短端，偏置扩散是另一种可能的机制。</p></div>
+<figure><img src="media/shu40/curl.webp" loading="lazy" width="1440" height="810" alt="卷曲的原丝怎样推环">
+<figcaption>原丝外翻推环是一种传力模型。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>用光阱反向拉微珠</h2><p>Franck 等人用 Dam1 包被微珠，让珠子连上微管末端。另一端是一段固定在玻片上的稳定微管种子。光阱把微珠往远离种子的方向拉。若连接断开，微珠就会退回光阱中心。</p></div>
+<figure><img src="media/shu40/trap.webp" loading="lazy" width="1440" height="810" alt="用光阱反向拉微珠">
+<figcaption>光阱把偏离中心的微珠向右拉，示意图放大了偏移。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>为什么要盯着种子</h2><p>在光阱的工作范围内，微珠离中心越远，受到的回复力越大。实验用反馈移动载物台，保持偏移量不变。看实验室里的固定坐标，微管缩短时，种子向微珠靠近。换到玻片的坐标看，就是微珠顶着拉力向种子靠近。这一步需要做功。</p></div>
+<figure><img src="media/shu40/clamp.webp" loading="lazy" width="1440" height="810" alt="为什么要盯着种子">
+<figcaption>反馈系统移动玻片，使微珠与光阱中心的偏移恒定。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>拉力怎样改变缩短速度</h2><p>在约 0.5 皮牛下，44 次缩短事件的平均速度为每秒 158 纳米。在约 2 皮牛下，28 次事件的平均速度为每秒 56 纳米。研究者还在同一次缩短中切换拉力，速度也随之改变。连接有时会断开。实验支持 Dam1 介导的连接能承力，至于具体是哪种分子动作传递了力，还需要其他证据。</p></div>
+<figure><img src="media/shu40/speed.webp" loading="lazy" width="1440" height="810" alt="拉力怎样改变缩短速度">
+<figcaption>等时运动按两组均速示意，数字取自原论文表 1。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5372008/">Asbury (2017) · Anaphase A</a></li><li><a href="https://www.rcsb.org/structure/8Q84">Yeast Dam1 · 8Q84</a></li><li><a href="https://www.rcsb.org/structure/7SJ8">Tubulin · 7SJ8</a></li><li><a href="https://doi.org/10.1038/ncb1702">Gestaut et al. (2008) · Ring-independent tracking</a></li><li><a href="https://doi.org/10.1038/ncb1609">Franck et al. (2007) · Force clamp, Table 1 and Fig. 4</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="microtubule-pulling.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
