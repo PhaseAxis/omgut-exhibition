@@ -125,25 +125,137 @@ But this time, the bundle stayed connected.
 A narrow waist can still have a solid core.
 
 32
-00:01:39.620 --> 00:01:42.535
-Back to a cell dividing on its own.
+00:01:39.620 --> 00:01:42.275
+What does spastin actually grab?
 
 33
-00:01:42.550 --> 00:01:46.675
-As the pull eases, ESCRT-III helps narrow the bridge.
+00:01:42.290 --> 00:01:45.295
+Follow one microtubule into the neck.
 
 34
-00:01:46.690 --> 00:01:50.105
-The microtubules are cut and cleared from the gap.
+00:01:45.310 --> 00:01:48.635
+Its wall is built from pairs of tubulin proteins.
 
 35
-00:01:50.120 --> 00:01:53.745
-The membrane pinches apart, sealing both ends.
+00:01:48.650 --> 00:01:51.145
+Flexible tails stick out from the surface.
 
 36
-00:01:53.760 --> 00:01:56.275
-One cut beside the midbody is enough.
+00:01:51.160 --> 00:01:54.165
+Six spastin subunits form a ring.
 
 37
-00:01:56.290 --> 00:01:59.590
+00:01:54.180 --> 00:01:56.345
+The central pore grips a tail.
+
+38
+00:01:56.360 --> 00:01:57.895
+Here's the working model.
+
+39
+00:01:57.910 --> 00:02:01.555
+Spastin uses energy from ATP to pull on that tail.
+
+40
+00:02:01.570 --> 00:02:04.925
+That tug can loosen tubulin and pull it out of the wall.
+
+41
+00:02:04.940 --> 00:02:08.685
+In lab experiments, researchers saw tiny gaps appear.
+
+42
+00:02:08.700 --> 00:02:10.895
+Some gaps get repaired.
+
+43
+00:02:10.910 --> 00:02:14.210
+Where damage builds up, the tube can break.
+
+44
+00:02:14.780 --> 00:02:18.615
+That clears a path. What happens to the membrane around it?
+
+45
+00:02:18.630 --> 00:02:20.615
+Think back to the red bands.
+
+46
+00:02:20.630 --> 00:02:25.445
+On the inside of the membrane, ESCRT-III proteins assemble into filaments.
+
+47
+00:02:25.460 --> 00:02:30.015
+Another molecular motor, Vps4, works on these filaments.
+
+48
+00:02:30.030 --> 00:02:34.415
+It uses ATP to draw a protein chain through its pore.
+
+49
+00:02:34.430 --> 00:02:37.615
+Removing subunits lets the filaments reorganize.
+
+50
+00:02:37.630 --> 00:02:41.880
+As the assembly changes shape, the membrane can bend with it.
+
+51
+00:02:42.780 --> 00:02:45.705
+Could this machinery split a membrane on its own?
+
+52
+00:02:45.720 --> 00:02:49.765
+Researchers put yeast proteins inside a membrane bubble.
+
+53
+00:02:49.780 --> 00:02:52.805
+They pulled out a thin tube with a bead.
+
+54
+00:02:52.820 --> 00:02:56.455
+A flash of light released ATP inside.
+
+55
+00:02:56.470 --> 00:03:00.605
+With an inactive motor, they saw no rise in pulling force.
+
+56
+00:03:00.620 --> 00:03:03.845
+With an active motor, the force rose.
+
+57
+00:03:03.860 --> 00:03:06.685
+They saw the tube narrow and snap.
+
+58
+00:03:06.700 --> 00:03:10.335
+That shows what these proteins can do in a model membrane.
+
+59
+00:03:10.350 --> 00:03:15.180
+The exact movements in a dividing cell are still an open question.
+
+60
+00:03:15.750 --> 00:03:18.665
+Back to a cell dividing on its own.
+
+61
+00:03:18.680 --> 00:03:22.805
+As the pull eases, ESCRT-III helps narrow the bridge.
+
+62
+00:03:22.820 --> 00:03:26.235
+The microtubules are cut and cleared from the gap.
+
+63
+00:03:26.250 --> 00:03:29.875
+The membrane pinches apart, sealing both ends.
+
+64
+00:03:29.890 --> 00:03:32.405
+One cut beside the midbody is enough.
+
+65
+00:03:32.420 --> 00:03:35.720
 The two cells no longer share their cytoplasm.
