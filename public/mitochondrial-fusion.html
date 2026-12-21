@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Mitochondria Fuse · PhaseAxis</title>
+<meta name="description" content="Green spreads across the outer membrane while red stays on one side. Follow MFN1 and OPA1 to see what it takes to connect two mitochondria all the way through.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/mitochondrial-fusion.html">
+<meta property="og:title" content="How Mitochondria Fuse · PhaseAxis">
+<meta property="og:description" content="Green spreads across the outer membrane while red stays on one side. Follow MFN1 and OPA1 to see what it takes to connect two mitochondria all the way through.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu45/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/mitochondrial-fusion.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/mitochondrial-fusion.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/mitochondrial-fusion-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/mitochondrial-fusion.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="mitochondrial-fusion-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>How Mitochondria Fuse</h1>
+<p>Green spreads across the outer membrane while red stays on one side. Follow MFN1 and OPA1 to see what it takes to connect two mitochondria all the way through.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 45 · 3:07</strong></div>
+<div class="screen">
+<video controls data-film="shu45" playsinline preload="none" poster="media/shu45/cover-16x9.en.webp" aria-label="How Mitochondria Fuse" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu45/b10e5ab43f070adb4d1f5eabe588ef992664f112b2454fb4a42da328318d4821/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu45/en.vtt?v=788fcc0652e15846">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu45/zh-Hans.vtt?v=788fcc0652e15846">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu45/zh-en.vtt?v=788fcc0652e15846">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>One outline, two interiors</button><button type="button" data-time="42"><time datetime="PT42S">0:42</time>Outer membrane exchange without OPA1</button><button type="button" data-time="64"><time datetime="PT64S">1:04</time>How mitofusins bridge the gap</button><button type="button" data-time="111"><time datetime="PT111S">1:51</time>How OPA1 binds the membrane</button><button type="button" data-time="133"><time datetime="PT133S">2:13</time>Opening a fusion pore</button><button type="button" data-time="152"><time datetime="PT152S">2:32</time>A shared matrix</button><button type="button" data-time="171"><time datetime="PT171S">2:51</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu45/b10e5ab43f070adb4d1f5eabe588ef992664f112b2454fb4a42da328318d4821/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>One outline, two interiors</a><a href="#part-2"><span>02</span>Two fluorescent markers</a><a href="#part-3"><span>03</span>Outer membrane exchange without OPA1</a><a href="#part-4"><span>04</span>How mitofusins bridge the gap</a><a href="#part-5"><span>05</span>Two arm orientations</a><a href="#part-6"><span>06</span>How OPA1 binds the membrane</a><a href="#part-7"><span>07</span>Opening a fusion pore</a><a href="#part-8"><span>08</span>A shared matrix</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>One outline, two interiors</h2><p>Trace the outer contour of the two mitochondria. Even when it forms one continuous loop, each folded inner membrane can still enclose a separate matrix. A protein in one matrix needs a second connection to reach the other.</p></div>
+<figure><img src="media/shu45/matrices.webp" loading="lazy" width="1440" height="810" alt="One outline, two interiors">
+<figcaption>Two inner membranes still separate the matrices.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>Two fluorescent markers</h2><p>In living mouse fibroblasts, Song and colleagues followed a photoactivatable green protein anchored in the outer membrane and a red protein in the matrix. The same pulse that activated green also bleached the red signal in that mitochondrion. This gave each color a distinct starting side.</p></div>
+<figure><img src="media/shu45/labels.webp" loading="lazy" width="1440" height="810" alt="Two fluorescent markers">
+<figcaption>Green marks the outer membrane on the left. Red remains in the matrix on the right.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Outer membrane exchange without OPA1</h2><p>In cells lacking OPA1, a sudden drop in green coincided with a rise in a neighbor. Simple fading cannot explain that gain. Red stayed on its original side. The films were sampled at intervals, so the smooth transfer shown here illustrates the observation without measuring its speed.</p></div>
+<figure><img src="media/shu45/transfer.webp" loading="lazy" width="1440" height="810" alt="Outer membrane exchange without OPA1">
+<figcaption>Green spreads to the neighbor while red remains confined.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>How mitofusins bridge the gap</h2><p>In cells missing both MFN1 and MFN2 the investigators saw no such outer marker transfer. In the model, each MFN1 is anchored in one outer membrane. Its GTPase head meets a partner across the cytosolic gap. The anchor and arm are simplified.</p></div>
+<figure><img src="media/shu45/tether.webp" loading="lazy" width="1440" height="810" alt="How mitofusins bridge the gap">
+<figcaption>MFN1 heads can meet on the cytosolic side.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Two arm orientations</h2><p>Hydrolysis converts GTP to GDP and inorganic phosphate. The arm orientations in 5GOM and 5YEW suggest a way to bring two anchors closer. The labels AlF and BeF refer to the crystallization conditions with GDP and aluminium fluoride or beryllium fluoride. Only protein is drawn. The structures do not establish a sequence of movements.</p></div>
+<figure><img src="media/shu45/arms.webp" loading="lazy" width="1440" height="810" alt="Two arm orientations">
+<figcaption>Two truncated human MFN1 dimers, with arm regions picked out in gold.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>How OPA1 binds the membrane</h2><p>After outer fusion, two inner membranes face one another across a common intermembrane space. Reconstitution studies support binding between anchored long OPA1 and cardiolipin on the opposing surface. In the short form, loops in a paddle-shaped domain insert among lipids. The short dimer shown here comes from a membrane-bound assembly.</p></div>
+<figure><img src="media/shu45/paddle.webp" loading="lazy" width="1440" height="810" alt="How OPA1 binds the membrane">
+<figcaption>Long OPA1 contacts cardiolipin across the intermembrane space.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Opening a fusion pore</h2><p>Ge and colleagues followed dye release from vesicles facing a supported membrane. Long OPA1 was present on both surfaces. About 10% of tethered particles showed pore opening with long OPA1 alone, rising to about 80% with an equal molar amount of short OPA1 in Figure 6B. These numbers describe this assay. The detailed molecular path to the pore remains open.</p></div>
+<figure><img src="media/shu45/pore.webp" loading="lazy" width="1440" height="810" alt="Opening a fusion pore">
+<figcaption>A fluorescent dye escapes from a vesicle as a pore opens.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>A shared matrix</h2><p>The last cutaway returns to the starting pair in a model of complete fusion. Follow the red marker through the opening. The two steps can be tightly coupled in cells. The pause between them is expanded here to make the separate routes visible.</p></div>
+<figure><img src="media/shu45/mixing.webp" loading="lazy" width="1440" height="810" alt="A shared matrix">
+<figcaption>The matrix marker can cross only after the inner membranes fuse.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2719570/">Song et al. (2009) · Molecular Biology of the Cell · Figs. 4–5</a></li><li><a href="https://doi.org/10.1038/nature21077">Cao et al. (2017) · Nature · PDB 5GOM</a></li><li><a href="https://doi.org/10.1038/s41594-018-0034-8">Yan et al. (2018) · Nature Structural & Molecular Biology · PDB 5YEW</a></li><li><a href="https://doi.org/10.1038/ncb3560">Ban et al. (2017) · Nature Cell Biology</a></li><li><a href="https://doi.org/10.1038/s41586-023-06462-1">Nyenhuis et al. (2023) · Nature · PDB 8EF7</a></li><li><a href="https://doi.org/10.1038/s41467-025-63813-4">Cardiolipin dynamics (2025) · Nature Communications</a></li><li><a href="https://doi.org/10.7554/eLife.50973">Ge et al. (2020) · eLife · Fig. 6B</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="mitochondrial-fusion.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
