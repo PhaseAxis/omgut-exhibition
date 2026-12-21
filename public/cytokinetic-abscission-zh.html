@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胞质分裂中的胞间桥切断机制 · PhaseAxis</title>
+<meta name="description" content="两个子细胞之间还连着一座细桥。拉得越紧，它就越快断开吗？跟着一次激光实验，看胞间桥何时收窄，里面的微管又怎样断开。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/cytokinetic-abscission-zh.html">
+<meta property="og:title" content="胞质分裂中的胞间桥切断机制 · PhaseAxis">
+<meta property="og:description" content="两个子细胞之间还连着一座细桥。拉得越紧，它就越快断开吗？跟着一次激光实验，看胞间桥何时收窄，里面的微管又怎样断开。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu43/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/cytokinetic-abscission-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/cytokinetic-abscission.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/cytokinetic-abscission-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/cytokinetic-abscission.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="cytokinetic-abscission.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>胞质分裂中的胞间桥切断机制</h1>
+<p>两个子细胞之间还连着一座细桥。拉得越紧，它就越快断开吗？跟着一次激光实验，看胞间桥何时收窄，里面的微管又怎样断开。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 43 期 · 2:09</strong></div>
+<div class="screen">
+<video controls data-film="shu43" playsinline preload="none" poster="media/shu43/cover-16x9.zh-Hans.webp" aria-label="胞质分裂中的胞间桥切断机制" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu43/3397ab7a82f724a67cca85d9de79174bccd8636f789c3fdac9336197a1e9d92b/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu43/en.vtt?v=1916c63c586c555e">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu43/zh-Hans.vtt?v=1916c63c586c555e" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu43/zh-en.vtt?v=1916c63c586c555e">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>两个细胞还连着</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>切断发生在中体旁边</button><button type="button" data-time="32"><time datetime="PT32S">0:32</time>激光解除一侧的拉力</button><button type="button" data-time="53"><time datetime="PT53S">0:53</time>什么时候松开才有效</button><button type="button" data-time="81"><time datetime="PT81S">1:21</time>桥变细了，微管还连着</button><button type="button" data-time="99"><time datetime="PT99S">1:39</time>切开一处就够了</button><button type="button" data-time="121"><time datetime="PT121S">2:01</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu43/3397ab7a82f724a67cca85d9de79174bccd8636f789c3fdac9336197a1e9d92b/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>两个细胞还连着</a><a href="#part-2"><span>02</span>切断发生在中体旁边</a><a href="#part-3"><span>03</span>激光解除一侧的拉力</a><a href="#part-4"><span>04</span>什么时候松开才有效</a><a href="#part-5"><span>05</span>桥变细了，微管还连着</a><a href="#part-6"><span>06</span>切开一处就够了</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>两个细胞还连着</h2><p>分裂沟已经很深了。沿着两个细胞的边缘往中间看，还能找到一座细桥。两个细胞核分居两侧，细胞质却仍然相通。子细胞开始向外移动，把桥拉紧。拉得越紧，桥就越快断开吗？</p></div>
+<figure><img src="media/shu43/bridge.webp" loading="lazy" width="1440" height="810" alt="两个细胞还连着">
+<figcaption>两个细胞核已经分开，细胞质仍由细桥连通。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>切断发生在中体旁边</h2><p>两侧的微管在桥内交叠，交叠处有一团致密结构，叫中体。动画里，桥在中体旁边逐渐收窄。只要这里的膜完成切断，两个子细胞就可以分开。</p></div>
+<figure><img src="media/shu43/midbody.webp" loading="lazy" width="1440" height="810" alt="切断发生在中体旁边">
+<figcaption>金色的微管从两侧伸入中体，在中央交叠。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>激光解除一侧的拉力</h2><p>研究者观察到，分裂中的人细胞对基底施加的牵引力越大，往往等得越久才分开。如果拉力减小有助于切断，解除一侧的拉力后，另一侧应该出现变化。研究者用激光切断一侧，随后观察没有被激光照射的另一侧。</p></div>
+<figure><img src="media/shu43/release.webp" loading="lazy" width="1440" height="810" alt="激光解除一侧的拉力">
+<figcaption>激光切断左侧后，中体仍与右侧的细胞相连。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>什么时候松开才有效</h2><p>研究者跟踪带荧光标记的 CHMP4B，它是 ESCRT-III 的一种组分。如果切断之前中体两旁已出现两条带，约十分钟后，另一侧就能看到锥形分布。更早切断时，标记只短暂聚集，没有形成同样的锥形。十分钟指前一组从解除拉力到锥形出现的时间。</p></div>
+<figure><img src="media/shu43/timing.webp" loading="lazy" width="1440" height="810" alt="什么时候松开才有效">
+<figcaption>红色标记从中体旁向收窄处延伸。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>桥变细了，微管还连着</h2><p>spastin 能切断微管。研究者减少细胞中的 spastin 后，同样用激光解除一侧的拉力。在画面对应的观察阶段，另一侧照样收窄，微管束却还横跨在里面。对比上下两排，可以把桥身收窄和内部支架断开分辨出来。</p></div>
+<figure><img src="media/shu43/spastin.webp" loading="lazy" width="1440" height="810" alt="桥变细了，微管还连着">
+<figcaption>上方对照组的微管束断开，下方的微管束仍横跨收窄处。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>切开一处就够了</h2><p>回到没有激光干预的情形。拉力减弱后，ESCRT-III 向收窄处延伸，微管被切断并从局部撤去。细胞膜分开，形成两个封闭的末端。动画压缩了时间，只跟踪一种分离过程，停在细胞质不再相通的时刻。中体暂时留在一侧。</p></div>
+<figure><img src="media/shu43/separation.webp" loading="lazy" width="1440" height="810" alt="切开一处就够了">
+<figcaption>完成一次切断后，两端封闭，中体留在一侧。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1126/science.1233866">Lafaurie-Janvore et al. (2013) · Science · Figs. 2–4</a></li><li><a href="https://doi.org/10.3389/fcell.2022.1046617">Andrade & Echard (2022) · Mechanics and regulation of cytokinetic abscission</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="cytokinetic-abscission.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
