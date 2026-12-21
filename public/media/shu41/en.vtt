@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:04.045
+Hold a nerve fiber at a more positive voltage.
+
+2
+00:00:04.060 --> 00:00:06.425
+Sodium ions rush in.
+
+3
+00:00:06.440 --> 00:00:10.855
+Then the flow dwindles, even as the voltage stays high.
+
+4
+00:00:10.870 --> 00:00:13.045
+Now bring the voltage back down.
+
+5
+00:00:13.060 --> 00:00:15.820
+How soon can those channels open again?
+
+6
+00:00:16.720 --> 00:00:19.745
+Watch the opening on the inside of the cell.
+
+7
+00:00:19.760 --> 00:00:23.545
+These are two views of a rat heart sodium channel.
+
+8
+00:00:23.560 --> 00:00:28.045
+On the left, a mutation helped researchers capture a wide gate.
+
+9
+00:00:28.060 --> 00:00:30.245
+On the right, the gate is narrow.
+
+10
+00:00:30.260 --> 00:00:33.845
+A short stretch of protein called the IFM motif
+
+11
+00:00:33.860 --> 00:00:38.045
+sits off to one side and helps stabilize the inactivated state.
+
+12
+00:00:38.060 --> 00:00:41.730
+How could we detect that state just by measuring current?
+
+13
+00:00:42.300 --> 00:00:46.595
+Hodgkin and Huxley used a giant axon from a squid.
+
+14
+00:00:46.610 --> 00:00:50.665
+A voltage clamp let them set the voltage across its membrane.
+
+15
+00:00:50.680 --> 00:00:53.825
+First, they gave a single test pulse.
+
+16
+00:00:53.840 --> 00:00:56.855
+It lasted just under two milliseconds.
+
+17
+00:00:56.870 --> 00:01:00.680
+The sodium current it produced gave them a reference.
+
+18
+00:01:01.580 --> 00:01:05.745
+Now put an identical pulse just before the test.
+
+19
+00:01:05.760 --> 00:01:09.905
+Between the two, the voltage returns to its resting level.
+
+20
+00:01:09.920 --> 00:01:13.245
+Leave a gap of about one millisecond.
+
+21
+00:01:13.260 --> 00:01:18.195
+The test pulse now draws less than half the usual sodium current.
+
+22
+00:01:18.210 --> 00:01:21.190
+Many channels are still inactivated.
+
+23
+00:01:21.760 --> 00:01:25.185
+Keep both pulses the same and widen the gap.
+
+24
+00:01:25.200 --> 00:01:29.585
+At about nine milliseconds, the response reaches two thirds.
+
+25
+00:01:29.600 --> 00:01:32.985
+By twenty-four milliseconds, it's close to nine tenths.
+
+26
+00:01:33.000 --> 00:01:35.385
+Each dot comes from a separate measurement.
+
+27
+00:01:35.400 --> 00:01:39.980
+The curve describes recovery in this particular axon, in the cold.
+
+28
+00:01:40.880 --> 00:01:45.065
+So two channels can both be silent and behave very differently.
+
+29
+00:01:45.080 --> 00:01:47.465
+One is closed and ready to open.
+
+30
+00:01:47.480 --> 00:01:50.665
+The other needs time to recover from inactivation.
+
+31
+00:01:50.680 --> 00:01:52.765
+As more channels become ready,
+
+32
+00:01:52.780 --> 00:01:57.680
+the very same voltage step brings back a stronger inward current.
