@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自噬体与溶酶体融合机制 · PhaseAxis</title>
+<meta name="description" content="四条螺旋怎样拉近两张膜？跟随一条被包裹的线粒体，从融合孔看到荧光读数，了解为什么自噬标记增多时，送达的货物反而可能减少。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/autophagosome-lysosome-fusion-zh.html">
+<meta property="og:title" content="自噬体与溶酶体融合机制 · PhaseAxis">
+<meta property="og:description" content="四条螺旋怎样拉近两张膜？跟随一条被包裹的线粒体，从融合孔看到荧光读数，了解为什么自噬标记增多时，送达的货物反而可能减少。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu47/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/autophagosome-lysosome-fusion-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/autophagosome-lysosome-fusion.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/autophagosome-lysosome-fusion-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/autophagosome-lysosome-fusion.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="autophagosome-lysosome-fusion.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1>自噬体与<span>溶酶体</span>融合机制</h1>
+<p>四条螺旋怎样拉近两张膜？跟随一条被包裹的线粒体，从融合孔看到荧光读数，了解为什么自噬标记增多时，送达的货物反而可能减少。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 47 期 · 2:58</strong></div>
+<div class="screen">
+<video controls data-film="shu47" playsinline preload="none" poster="media/shu47/cover-16x9.zh-Hans.webp" aria-label="自噬体与溶酶体融合机制" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu47/e6c177467d867a52dbbf14e9af56e6855ed95b15fb8c6a98f383a674c8e42adc/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu47/en.vtt?v=865353935ab0f54b">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu47/zh-Hans.vtt?v=865353935ab0f54b" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu47/zh-en.vtt?v=865353935ab0f54b">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>包好了，为什么还消化不了</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>三种蛋白提供四条螺旋</button><button type="button" data-time="78"><time datetime="PT78S">1:18</time>染料混到一起能说明什么</button><button type="button" data-time="100"><time datetime="PT100S">1:40</time>融合孔通向哪里</button><button type="button" data-time="122"><time datetime="PT122S">2:02</time>两束光如何读出酸碱度</button><button type="button" data-time="139"><time datetime="PT139S">2:19</time>亮点更多，送达却更少</button><button type="button" data-time="162"><time datetime="PT162S">2:42</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu47/e6c177467d867a52dbbf14e9af56e6855ed95b15fb8c6a98f383a674c8e42adc/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>包好了，为什么还消化不了</a><a href="#part-2"><span>02</span>相遇的是哪两张膜</a><a href="#part-3"><span>03</span>三种蛋白提供四条螺旋</a><a href="#part-4"><span>04</span>四条螺旋怎样带动膜</a><a href="#part-5"><span>05</span>染料混到一起能说明什么</a><a href="#part-6"><span>06</span>融合孔通向哪里</a><a href="#part-7"><span>07</span>两束光如何读出酸碱度</a><a href="#part-8"><span>08</span>亮点更多，送达却更少</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>包好了，为什么还消化不了</h2><p>上一期的受损线粒体已经被自噬体包住。沿着它外面的两圈膜看，即使溶酶体紧贴上来，消化酶和货物之间仍然隔着膜。</p></div>
+<figure><img src="media/shu47/sealed.webp" loading="lazy" width="1440" height="810" alt="包好了，为什么还消化不了">
+<figcaption>自噬体的两层膜包住线粒体，下方是溶酶体。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>相遇的是哪两张膜</h2><p>两张膜之间的间隙属于细胞质。自噬体内膜仍然包住货物。促成外膜与溶酶体融合的蛋白质组合有多种，这里跟随其中一条涉及 SNAP47 的路径。</p></div>
+<figure><img src="media/shu47/sides.webp" loading="lazy" width="1440" height="810" alt="相遇的是哪两张膜">
+<figcaption>自噬体外膜与溶酶体膜相对。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>三种蛋白提供四条螺旋</h2><p>STX17 和 VAMP8 各提供一条参与成束的螺旋。SNAP47 同时提供两条。画面保留了关键作用片段和两个膜锚，省略了两段金色螺旋之间的柔性连接。</p></div>
+<figure><img src="media/shu47/motifs.webp" loading="lazy" width="1440" height="810" alt="三种蛋白提供四条螺旋">
+<figcaption>上方蓝色的 STX17 和下方青色的 VAMP8 分别锚定在两张膜上。两条金色螺旋都来自 SNAP47。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>四条螺旋怎样带动膜</h2><p>拉链模型中，四条螺旋先在远离膜锚的一端接触，再沿着螺旋逐步结合。成束释放的自由能帮助缩短膜间距。这段运动是机制示意。01:10 的晶体结构来自另一种复合物，其中两条螺旋由 SNAP29 提供。</p></div>
+<figure><img src="media/shu47/zipper.webp" loading="lazy" width="1440" height="810" alt="四条螺旋怎样带动膜">
+<figcaption>螺旋从远离膜锚的一侧开始靠拢，结合逐渐向锚点推进。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>染料混到一起能说明什么</h2><p>Jian 等人用两种人工囊泡做对照。一种带 STX17 和染料 DiD，另一种带 VAMP8 和染料 DiI。与不加 SNAP47 和 SNAP29 的对照相比，加入 SNAP47 后脂质混合信号增强。仅相对的脂质层连通也可能给出这种信号，画面演示了这种可能性。</p></div>
+<figure><img src="media/shu47/dyes.webp" loading="lazy" width="1440" height="810" alt="染料混到一起能说明什么">
+<figcaption>两种染料分别标记两张人工膜。即使表层脂质混合，两边的内部空间仍可能隔开。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>融合孔通向哪里</h2><p>融合孔打开后，溶酶体的内容物先进入自噬体内外膜之间。整个区室的外边界仍与细胞质隔开，内膜和货物的降解还有后续步骤。下一幕追踪的是预先放在线粒体基质里的标记。</p></div>
+<figure><img src="media/shu47/pore.webp" loading="lazy" width="1440" height="810" alt="融合孔通向哪里">
+<figcaption>溶酶体腔先与自噬体的膜间隙连通。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>两束光如何读出酸碱度</h2><p>Keima 在两种光照下都发红光。研究人员用 552 纳米光激发的红光强度除以 448 纳米光激发的红光强度。比值较高表示环境较酸。这个读数不能告诉我们融合孔在哪一刻打开。</p></div>
+<figure><img src="media/shu47/keima.webp" loading="lazy" width="1440" height="810" alt="两束光如何读出酸碱度">
+<figcaption>蓝光和绿光激发的都是红色荧光。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>亮点更多，送达却更少</h2><p>研究人员在表达 Parkin 的 HeLa 细胞中诱导线粒体损伤，18 小时后比较两组。减少 SNAP47 后，Keima 向酸性环境的信号转变较弱。另一项观察发现 LC3 阳性亮点增多。递送不畅也会让载体积压。SNAP47 还能参与招募系留复合物 HOPS，细胞里的变化不能全部归因于一种拉链动作。</p></div>
+<figure><img src="media/shu47/delivery.webp" loading="lazy" width="1440" height="810" alt="亮点更多，送达却更少">
+<figcaption>示意对照组和 SNAP47 减少组的 Keima 双激发读数。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/s41422-023-00916-x">Jian et al. (2024) · Cell Research · Figs. 2, 4 and S4</a></li><li><a href="https://doi.org/10.1073/pnas.2006997117">Li et al. (2020) · PNAS · PDB 7BV6</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4724646/">SNARE assembly and optical tweezers · related four-helix bundle</a></li><li><a href="https://doi.org/10.1021/JA903695N">Violot et al. (2009) · JACS · PDB 2WHT</a></li><li><a href="https://doi.org/10.1038/s41467-025-55906-x">SNAP47 and HOPS (2025) · Nature Communications</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="autophagosome-lysosome-fusion.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Autophagosomes Fuse with Lysosomes · PhaseAxis</title>
+<meta name="description" content="Four helices draw two membranes together. Follow a damaged mitochondrion from a sealed autophagosome to an acidity test that reveals a delivery problem.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/autophagosome-lysosome-fusion.html">
+<meta property="og:title" content="How Autophagosomes Fuse with Lysosomes · PhaseAxis">
+<meta property="og:description" content="Four helices draw two membranes together. Follow a damaged mitochondrion from a sealed autophagosome to an acidity test that reveals a delivery problem.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu47/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/autophagosome-lysosome-fusion.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/autophagosome-lysosome-fusion.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/autophagosome-lysosome-fusion-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/autophagosome-lysosome-fusion.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="autophagosome-lysosome-fusion-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>How Autophagosomes Fuse with Lysosomes</h1>
+<p>Four helices draw two membranes together. Follow a damaged mitochondrion from a sealed autophagosome to an acidity test that reveals a delivery problem.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 47 · 2:58</strong></div>
+<div class="screen">
+<video controls data-film="shu47" playsinline preload="none" poster="media/shu47/cover-16x9.en.webp" aria-label="How Autophagosomes Fuse with Lysosomes" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu47/e6c177467d867a52dbbf14e9af56e6855ed95b15fb8c6a98f383a674c8e42adc/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu47/en.vtt?v=865353935ab0f54b">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu47/zh-Hans.vtt?v=865353935ab0f54b">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu47/zh-en.vtt?v=865353935ab0f54b">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Wrapped but still separate</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>Three proteins contribute four helices</button><button type="button" data-time="78"><time datetime="PT78S">1:18</time>What lipid mixing shows</button><button type="button" data-time="100"><time datetime="PT100S">1:40</time>Where the passage opens</button><button type="button" data-time="122"><time datetime="PT122S">2:02</time>Two ways to excite Keima</button><button type="button" data-time="139"><time datetime="PT139S">2:19</time>More spots, less delivery</button><button type="button" data-time="162"><time datetime="PT162S">2:42</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu47/e6c177467d867a52dbbf14e9af56e6855ed95b15fb8c6a98f383a674c8e42adc/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Wrapped but still separate</a><a href="#part-2"><span>02</span>The two surfaces that meet</a><a href="#part-3"><span>03</span>Three proteins contribute four helices</a><a href="#part-4"><span>04</span>How the bundle draws membranes together</a><a href="#part-5"><span>05</span>What lipid mixing shows</a><a href="#part-6"><span>06</span>Where the passage opens</a><a href="#part-7"><span>07</span>Two ways to excite Keima</a><a href="#part-8"><span>08</span>More spots, less delivery</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Wrapped but still separate</h2><p>The damaged mitochondrion has already been wrapped. Trace the two membranes around it. Even when the lysosome touches the outside, its digestive enzymes still have no route to the cargo.</p></div>
+<figure><img src="media/shu47/sealed.webp" loading="lazy" width="1440" height="810" alt="Wrapped but still separate">
+<figcaption>Two membranes enclose the mitochondrial cargo above a lysosome.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>The two surfaces that meet</h2><p>The interface lies in the cytosol. The inner autophagosomal membrane stays with the cargo. Several protein assemblies can help the outer membrane fuse with a lysosome. Here we follow one involving SNAP47.</p></div>
+<figure><img src="media/shu47/sides.webp" loading="lazy" width="1440" height="810" alt="The two surfaces that meet">
+<figcaption>The outer autophagosomal membrane faces the lysosomal membrane.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Three proteins contribute four helices</h2><p>STX17 contributes one SNARE motif. VAMP8 contributes another. SNAP47 supplies two motifs to complete the set. Only the working segments and membrane anchors are drawn. The flexible connection between the two gold segments is omitted.</p></div>
+<figure><img src="media/shu47/motifs.webp" loading="lazy" width="1440" height="810" alt="Three proteins contribute four helices">
+<figcaption>STX17 is anchored above, VAMP8 below. Both gold helices belong to SNAP47.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>How the bundle draws membranes together</h2><p>In the zipper model, association starts at the ends farthest from the membrane anchors and advances along the helices. Forming the bundle releases free energy that helps bring the membranes close. The path is a mechanistic illustration. The crystal structure at 01:10 contains the related protein SNAP29.</p></div>
+<figure><img src="media/shu47/zipper.webp" loading="lazy" width="1440" height="810" alt="How the bundle draws membranes together">
+<figcaption>Packing advances from the free ends toward the two anchors.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>What lipid mixing shows</h2><p>Jian and colleagues compared artificial vesicles bearing STX17 or VAMP8. The dyes DiD and DiI were embedded in different membranes. Adding SNAP47 enhanced the signal for lipid mixing relative to a control lacking both SNAP47 and SNAP29. A state with only the facing layers connected could give such a signal. This illustration shows that possibility.</p></div>
+<figure><img src="media/shu47/dyes.webp" loading="lazy" width="1440" height="810" alt="What lipid mixing shows">
+<figcaption>Separate dyes label artificial membranes. The two interior spaces can still be separate.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Where the passage opens</h2><p>A fusion pore joins the lysosomal lumen to the space between the outer and inner autophagosomal membranes. The outer boundary remains closed to the cytosol. Further breakdown is needed to expose the cargo. The next scene follows a reporter already inside the mitochondrial matrix.</p></div>
+<figure><img src="media/shu47/pore.webp" loading="lazy" width="1440" height="810" alt="Where the passage opens">
+<figcaption>Lysosomal contents can reach the space between the two membranes.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Two ways to excite Keima</h2><p>The reporter Keima emits red light under either excitation wavelength. In this experiment, the intensity under 552 nm excitation was divided by the intensity under 448 nm excitation. A higher ratio indicates a more acidic environment. This readout cannot time the opening of a fusion pore.</p></div>
+<figure><img src="media/shu47/keima.webp" loading="lazy" width="1440" height="810" alt="Two ways to excite Keima">
+<figcaption>Both excitation wavelengths produce red emission.</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>More spots, less delivery</h2><p>In HeLa cells expressing Parkin, the researchers compared the two groups after 18 hours of mitochondrial stress. The Keima shift was smaller with less SNAP47. In a separate observation, LC3 puncta accumulated. A backlog can increase the number of visible carriers. SNAP47 can also help recruit the tethering complex HOPS, so the cellular effect cannot be attributed solely to one zipper.</p></div>
+<figure><img src="media/shu47/delivery.webp" loading="lazy" width="1440" height="810" alt="More spots, less delivery">
+<figcaption>Keima excitation ratios in control cells and cells with reduced SNAP47 are shown schematically.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1038/s41422-023-00916-x">Jian et al. (2024) · Cell Research · Figs. 2, 4 and S4</a></li><li><a href="https://doi.org/10.1073/pnas.2006997117">Li et al. (2020) · PNAS · PDB 7BV6</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4724646/">SNARE assembly and optical tweezers · related four-helix bundle</a></li><li><a href="https://doi.org/10.1021/JA903695N">Violot et al. (2009) · JACS · PDB 2WHT</a></li><li><a href="https://doi.org/10.1038/s41467-025-55906-x">SNAP47 and HOPS (2025) · Nature Communications</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="autophagosome-lysosome-fusion.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
