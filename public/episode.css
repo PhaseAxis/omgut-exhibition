@@ -175,3 +175,21 @@ aside a{text-decoration:underline;text-underline-offset:4px;text-decoration-colo
 .figure-viewer button{float:none;display:block;margin-left:auto;height:36px}
 .figure-viewer p{max-width:78ch;margin:8px auto;font-size:15px}
 html:has(.figure-viewer[open]){overflow:hidden}
+
+/* Window mode uses the existing luxe-lookbook palette and native video cues. */
+.film-tools .formats{margin-left:auto}
+.expand-window,.exit-window{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:24px;cursor:pointer}
+.expand-window{box-shadow:inset 0 0 0 1px var(--sand);color:var(--ink)}
+.expand-window::before,.exit-window::before{content:"";width:14px;height:10px;border:1.5px solid currentColor;border-top-width:3px;border-radius:2px}
+.expand-window:hover,.exit-window{background:var(--ink);color:var(--paper)}
+.exit-window{display:none}
+html.film-expanded,html.film-expanded body{overflow:hidden}
+.film-expanded #watch .screen video{position:fixed;inset:0;z-index:1000;border-radius:0;background:var(--ink);object-fit:contain}
+.film-expanded #watch .screen .start-film{position:fixed;z-index:1001;left:0;width:60px;height:60px}
+.film-expanded .exit-window{display:flex;position:fixed;z-index:1002;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));border:1px solid var(--sand)}
+.film-expanded .idle .exit-window:not(:focus-visible):not(:hover){opacity:0;pointer-events:none}
+@media(max-width:520px){
+  .film-tools .formats button,.expand-window{padding:6px 8px}
+  .film-tools:has(.formats:not([hidden])) strong{flex-basis:100%}
+  .film-tools .formats{margin-left:0}
+}

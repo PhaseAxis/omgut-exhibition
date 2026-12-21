@@ -55,18 +55,73 @@
   size.addEventListener('change', applySize);
   applySize();
   root.querySelector('.caption-tools').hidden = false;
-  // Keep inline captions outside the picture. Native fullscreen uses WebVTT.
-  function nativeMode(enabled) {
+  // Keep the same video mounted across window, OS fullscreen and PiP.
+  const zh = document.documentElement.lang.startsWith('zh');
+  const enter = document.createElement('button');
+  const leave = document.createElement('button');
+  enter.type = leave.type = 'button';
+  enter.className = 'expand-window';
+  leave.className = 'exit-window';
+  enter.textContent = zh ? '网页全屏' : 'Fill window';
+  leave.textContent = zh ? '退出网页全屏' : 'Exit window mode';
+  leave.title = leave.textContent + ' (Esc)';
+  root.querySelector('.film-tools').append(enter);
+  screen.append(leave);
+  let expanded = false;
+  let systemFull = false;
+  let pip = false;
+  let scrollYBefore;
+  const disabled = [];
+  function nativeMode() {
+    const enabled = expanded || systemFull || pip;
     if (enabled === inNativePlayer) return;
     if (!enabled) chosen = tracks.find(t => t.mode === 'showing')?.language || 'off';
     inNativePlayer = enabled;
     syncTracks();
   }
-  document.addEventListener('fullscreenchange', () => nativeMode(document.fullscreenElement === video));
-  video.addEventListener('webkitbeginfullscreen', () => nativeMode(true));
-  video.addEventListener('webkitendfullscreen', () => nativeMode(false));
-  video.addEventListener('enterpictureinpicture', () => nativeMode(true));
-  video.addEventListener('leavepictureinpicture', () => nativeMode(false));
+  function fillWindow(on) {
+    expanded = on;
+    if (on) {
+      scrollYBefore = window.scrollY;
+      for (let node = screen; node !== document.body; node = node.parentElement) {
+        for (const sibling of node.parentElement.children) {
+          if (sibling !== node && !sibling.inert) {
+            sibling.inert = true;
+            disabled.push(sibling);
+          }
+        }
+      }
+    } else {
+      for (const sibling of disabled.splice(0)) sibling.inert = false;
+    }
+    document.documentElement.classList.toggle('film-expanded', on);
+    nativeMode();
+    (on ? video : enter).focus({preventScroll:true});
+    if (!on) window.scrollTo({top:scrollYBefore, behavior:'instant'});
+    showExit();
+  }
+  let idle;
+  function showExit() {
+    clearTimeout(idle);
+    screen.classList.remove('idle');
+    if (expanded && !video.paused) idle = setTimeout(() => screen.classList.add('idle'), 2600);
+  }
+  for (const event of ['pointermove','pointerdown','keydown','playing','pause']) {
+    screen.addEventListener(event, showExit, true);
+  }
+  enter.addEventListener('click', () => fillWindow(true));
+  leave.addEventListener('click', () => fillWindow(false));
+  document.addEventListener('keydown', event => {
+    if (expanded && !systemFull && event.key === 'Escape' && !event.repeat) fillWindow(false);
+  });
+  document.addEventListener('fullscreenchange', () => {
+    systemFull = document.fullscreenElement === video;
+    nativeMode();
+  });
+  video.addEventListener('webkitbeginfullscreen', () => { systemFull = true; nativeMode(); });
+  video.addEventListener('webkitendfullscreen', () => { systemFull = false; nativeMode(); });
+  video.addEventListener('enterpictureinpicture', () => { pip = true; nativeMode(); });
+  video.addEventListener('leavepictureinpicture', () => { pip = false; nativeMode(); });
   video.textTracks.addEventListener('change', () => {
     const showing = tracks.find(t => t.mode === 'showing');
     if (inNativePlayer || !showing) return;
