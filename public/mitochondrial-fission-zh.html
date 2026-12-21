@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线粒体分裂机制 · PhaseAxis</title>
+<meta name="description" content="两条线粒体都收出了细腰，也都聚集了 Drp1，为什么只有一条分开？从 GTP 结合口袋看到 Drp1 弯成环，再回到活细胞追踪分裂和恢复。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/mitochondrial-fission-zh.html">
+<meta property="og:title" content="线粒体分裂机制 · PhaseAxis">
+<meta property="og:description" content="两条线粒体都收出了细腰，也都聚集了 Drp1，为什么只有一条分开？从 GTP 结合口袋看到 Drp1 弯成环，再回到活细胞追踪分裂和恢复。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu44/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/mitochondrial-fission-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/mitochondrial-fission.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/mitochondrial-fission-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/mitochondrial-fission.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=6"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="mitochondrial-fission.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1><span>线粒体</span>分裂机制</h1>
+<p>两条线粒体都收出了细腰，也都聚集了 Drp1，为什么只有一条分开？从 GTP 结合口袋看到 Drp1 弯成环，再回到活细胞追踪分裂和恢复。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 44 期 · 3:12</strong></div>
+<div class="screen">
+<video controls data-film="shu44" playsinline preload="none" poster="media/shu44/cover-16x9.zh-Hans.webp" aria-label="线粒体分裂机制" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu44/3c854d004df29665932caba8c5c6d06dcb3360fd13509feb8e5ce33b6da190fe/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu44/en.vtt?v=401d37855f038749">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu44/zh-Hans.vtt?v=401d37855f038749" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu44/zh-en.vtt?v=401d37855f038749">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>细腰的两种结局</button><button type="button" data-time="15"><time datetime="PT15S">0:15</time>内质网小管与最初的收窄</button><button type="button" data-time="62"><time datetime="PT62S">1:02</time>Drp1 分子怎样组装</button><button type="button" data-time="84"><time datetime="PT84S">1:24</time>从直丝到环</button><button type="button" data-time="111"><time datetime="PT111S">1:51</time>单层膜管上的切断实验</button><button type="button" data-time="131"><time datetime="PT131S">2:11</time>在活细胞中追踪两种信号</button><button type="button" data-time="176"><time datetime="PT176S">2:56</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu44/3c854d004df29665932caba8c5c6d06dcb3360fd13509feb8e5ce33b6da190fe/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=7" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>细腰的两种结局</a><a href="#part-2"><span>02</span>内质网小管与最初的收窄</a><a href="#part-3"><span>03</span>减少 Drp1 之后</a><a href="#part-4"><span>04</span>Drp1 分子怎样组装</a><a href="#part-5"><span>05</span>GTP 结合口袋</a><a href="#part-6"><span>06</span>从直丝到环</a><a href="#part-7"><span>07</span>单层膜管上的切断实验</a><a href="#part-8"><span>08</span>在活细胞中追踪两种信号</a><a href="#part-9"><span>09</span>169 处收窄的去向</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>细腰的两种结局</h2><p>一条管状线粒体的中段越收越细，最后出现两个分开的末端。另一条线粒体也收出了细腰，没多久又恢复了原来的宽度。单看收得很细的那一帧，还很难分辨它将走向哪种结局。</p></div>
+<figure><img src="media/shu44/outcomes.webp" loading="lazy" width="1440" height="810" alt="细腰的两种结局">
+<figcaption>上方的线粒体分开了，下方的细腰却重新变宽。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>内质网小管与最初的收窄</h2><p>内质网由相互连通的膜管和膜片组成。画面中，一条小管从线粒体背后经过，贴近它的外膜。接触处出现了收窄，外膜上的 Drp1 也聚集起来。最初的凹陷是 Drp1 造成的吗？</p></div>
+<figure><img src="media/shu44/contact.webp" loading="lazy" width="1440" height="810" alt="内质网小管与最初的收窄">
+<figcaption>青绿色的内质网小管贴近线粒体外膜。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>减少 Drp1 之后</h2><p>Friedman 等人在培养的 COS-7 细胞中减少 Drp1，用外膜蛋白 Mff 作标记。研究者辨认出 25 处收窄，其中 16 处恰好在内质网小管交叉点，另有 4 处就在附近。这支持线粒体可以在大量 Drp1 募集前开始收窄。仅凭位置，还无法确定最初的力由谁提供。</p></div>
+<figure><img src="media/shu44/depletion.webp" loading="lazy" width="1440" height="810" alt="减少 Drp1 之后">
+<figcaption>25 处由 Mff 标记的收窄中，16 处正好在内质网小管交叉点。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Drp1 分子怎样组装</h2><p>细长的柄部把 Drp1 分子连成支架。在膜管上的结构里，相邻两排的 GTPase 头部相互接触。这份模型拟合的冷冻电镜图分辨率为 14.73 Å，适合观察结构域的排列。要分辨具体化学键，还需要更精细的信息。</p></div>
+<figure><img src="media/shu44/drp1.webp" loading="lazy" width="1440" height="810" alt="Drp1 分子怎样组装">
+<figcaption>PDB 8V8T 中的四条 Drp1 链，金色标出 GTPase 头部。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>GTP 结合口袋</h2><p>左侧的完整分子与右侧放大的头部来自同一份结构。红色标出结合的 GTP 类似物，青绿色标出模型表面距离类似物原子 5 Å 以内的区域。这个距离用来定位口袋，不能用来衡量结合强度。真正的 GTP 水解时，末端磷酸基团以无机磷酸的形式释放，留下 GDP。</p></div>
+<figure><img src="media/shu44/pocket.webp" loading="lazy" width="1440" height="810" alt="GTP 结合口袋">
+<figcaption>5WP9 的 Drp1 链 A 头部，红色为 GTP 类似物。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>从直丝到环</h2><p>在体外重组体系中，Drp1 与受体 MiD49 的片段在 GTP 类似物存在时形成直丝。换入 GTP 后，头部可以把 GTP 水解为 GDP 和无机磷酸。伴随核苷酸交换与水解，受体脱离，丝缩短、卷曲成环。这个现象提示了环绕膜管的支架可能怎样收紧。</p></div>
+<figure><img src="media/shu44/filament.webp" loading="lazy" width="1440" height="810" alt="从直丝到环">
+<figcaption>5WP9 中的 Drp1 和 MiD49 受体片段。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>单层膜管上的切断实验</h2><p>另一组研究者发现，在有 GTP 的条件下，Drp1 可以切断较细的脂质膜管。一些较粗的膜管只发生收缩和放松。实验展示了 Drp1 对单层膜管的作用。线粒体有外膜和内膜，两层膜怎样协调完成最后的分离，仍需其他证据。</p></div>
+<figure><img src="media/shu44/tubes.webp" loading="lazy" width="1440" height="810" alt="单层膜管上的切断实验">
+<figcaption>两条膜管在 Drp1 和 GTP 作用下出现不同结果。</figcaption></figure></section><section class="section" id="part-8"><div class="text"><h2>在活细胞中追踪两种信号</h2><p>Mahečić 等人同时追踪线粒体形态和带荧光标记的 Drp1。在两例逐渐收细的地方，Drp1 亮点都增强了。只有一处继续分裂。另一处的亮点变暗，细腰重新变宽。</p></div>
+<figure><img src="media/shu44/imaging.webp" loading="lazy" width="1440" height="810" alt="在活细胞中追踪两种信号">
+<figcaption>用金色标出两例活细胞成像中的 Drp1 信号，画面为示意。</figcaption></figure></section><section class="section" id="part-9"><div class="text"><h2>169 处收窄的去向</h2><p>这组研究记录的 169 处收窄中，112 处分裂，57 处恢复。计入恢复组的部位曾富集 Drp1，直径曾小于 200 纳米，随后又变宽。200 纳米是研究者筛选这组事件的标准，收得这么细仍可能恢复。</p></div>
+<figure><img src="media/shu44/counts.webp" loading="lazy" width="1440" height="810" alt="169 处收窄的去向">
+<figcaption>研究样本中有 112 处分裂、57 处恢复。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1126/science.1207385">Friedman et al. (2011) · Science · Fig. 4</a></li><li><a href="https://doi.org/10.1016/j.jmb.2025.169125">Drp1 lattice on membrane (2025) · J. Mol. Biol.</a></li><li><a href="https://www.rcsb.org/structure/8V8T">PDB 8V8T · Drp1 lattice</a></li><li><a href="https://doi.org/10.1038/s41586-018-0211-2">Kalia et al. (2018) · Nature · Fig. 4</a></li><li><a href="https://www.rcsb.org/structure/5WP9">PDB 5WP9 · Drp1 and MiD49</a></li><li><a href="https://doi.org/10.1038/s41467-018-07543-w">Kamerkar et al. (2018) · Nat. Commun. · Figs. 6–7</a></li><li><a href="https://doi.org/10.1016/j.celrep.2021.108947">Mahečić et al. (2021) · Cell Reports · Figs. 1 and S1</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="mitochondrial-fission.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
