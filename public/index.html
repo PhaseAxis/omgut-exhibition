@@ -5,15 +5,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhaseAxis · Illustrated science stories</title>
-<meta name="description" content="Explore the inner workings of living cells through illustrated stories and short films.">
+<title>PhaseAxis · Open source & science films</title>
+<meta name="description" content="Discover open-source tools for reading and learning, and explore cell biology through animated films.">
 <meta name="theme-color" content="#F7F5F1">
 <meta name="author" content="shukaiCAO">
 <meta property="og:site_name" content="PhaseAxis">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://phaseaxis.org/">
-<meta property="og:title" content="PhaseAxis · Illustrated science stories">
-<meta property="og:description" content="Explore the inner workings of living cells through illustrated stories and short films.">
+<meta property="og:title" content="PhaseAxis · Open source & science films">
+<meta property="og:description" content="Discover open-source tools for reading and learning, and explore cell biology through animated films.">
 <meta property="og:image" content="https://phaseaxis.org/media/shu49/cover-16x9.en.webp">
 <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
@@ -23,7 +23,7 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/index-zh.html">
 <link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/">
 <link rel="stylesheet" href="journal.css?v=6">
-
+<link rel="stylesheet" href="sections.css?v=1">
 <script>// Emitted in the head of every page by build.py.
 (() => {
   const url = new URL(location.href);
@@ -151,12 +151,22 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="#top"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
 <nav aria-label="Main">
-<a class="home" href="#top">Home</a><a href="#focus">In focus</a>
-<a href="#stories">Archive</a>
+<a class="home" href="#top">Home</a><a href="#projects">Open source</a><a href="#films">Films</a>
+<a href="#stories" class="archive-nav">Archive</a>
 <a href="#about">About</a>
 <a class="language" href="index-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
 </nav></div></header>
-<main id="main"><section class="wrap latest" id="latest"><div class="entry lead">
+<main id="main">
+<section class="wrap hub" id="projects" aria-labelledby="projects-title">
+<h2 id="projects-title">Open source</h2>
+<div class="project-showcase">
+<div class="project-details"><div class="project-name"><img width="60" height="60" src="shiyi.png" alt=""><h3>Shiyi</h3></div>
+<p>Select a word in Windows to see what it means in the sentence. Listen to it and save the example for review.</p>
+<div class="project-links"><a href="https://github.com/PhaseAxis/Shiyi">View on GitHub ↗</a><small>Windows · MIT</small></div></div>
+<div class="word-demo" lang="en"><div>These words are starting to <mark>stick</mark>.</div>
+<div class="meaning"><strong>stick</strong><span>/stɪk/</span><span lang="en">to stay in your memory</span></div></div>
+</div></section>
+<div class="wrap film-title" id="films"><h2>Science films</h2><div><a href="#focus">In focus</a><a href="#stories">Archive ↓</a></div></div><section class="wrap latest" id="latest"><div class="entry lead">
     <div class="copy"><div class="category"><b>Latest film　No. 49</b>Cell biology</div>
     <h1><a class="card" href="lysosomal-acidification.html">How Lysosomes Acidify Their Interior</a></h1>
 <p>Follow a proton around the rotating ring of V-ATPase. Then stop the pump and see what a fluorescent probe reveals about acid loss.</p>
@@ -505,7 +515,7 @@
     </div></div></section>
 <section id="about"><div class="wrap about">
 <div><h2>About PhaseAxis</h2>
-<p>How can a protein carry ions across a membrane without leaving a hole? At PhaseAxis, each story starts with a question like this. Follow the process in a short film, then explore the studies behind it.</p></div>
+<p>PhaseAxis brings together open-source tools and science films. Explore the code on GitHub or follow a film into the research behind it.</p></div>
 <div id="author" class="profile"><img src="shu.svg?v=2" alt="" width="72" height="72">
 <div><span>Author &amp; creator</span><strong>shukaiCAO</strong>
 <a href="mailto:shukaic@outlook.com">shukaic@outlook.com</a></div></div>

@@ -1,0 +1,34 @@
+/* StyleKit luxe-lookbook · https://www.stylekit.top/zh/styles/luxe-lookbook
+   Uses journal.css #141210 #F7F5F1 #9A7B4F #E8E3DB #6B6259 */
+nav .home,nav .archive-nav{display:none}
+#projects,#films{scroll-margin-top:22px}
+.hub{border-top:1px solid var(--sand);padding-top:32px}
+.project-showcase{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border:1px solid var(--sand);border-radius:16px;overflow:hidden}
+.project-details,.word-demo{padding:clamp(26px,3vw,46px)}
+.project-name,.project-links,.meaning,.film-title,.film-title div{display:flex;align-items:center;gap:20px}
+.project-name img{width:54px}
+.project-name h3{font-size:34px}
+.project-details p{margin:20px 0 24px;max-width:32em;color:var(--muted);text-wrap:pretty}
+.project-links a{background:var(--ink);color:var(--paper);padding:12px 21px;border-radius:30px;font-size:15px}
+.project-links small,.meaning span:first-of-type{color:var(--muted)}
+.word-demo{display:flex;flex-direction:column;justify-content:center;background:var(--sand);font:clamp(29px,3.1vw,48px)/1.23 var(--serif);text-wrap:balance}
+.word-demo mark{color:var(--ink);background:none;border-bottom:3px solid var(--bronze);font-style:italic}
+.meaning{font:16px/1.4 var(--sans);margin-top:34px;gap:14px;flex-wrap:wrap}
+.meaning strong{font:italic 26px var(--serif)}
+.film-title{justify-content:space-between;margin:54px auto 26px}
+.film-title h2{margin:0}
+.film-title div{font-size:15px}
+@media(max-width:760px){
+ .project-showcase{grid-template-columns:1fr}
+ .project-details,.word-demo{padding:22px}
+ .hub{padding-top:22px}
+ .meaning{font-size:14px;gap:10px;margin-top:22px}
+ .film-title{margin:38px auto 20px;gap:8px}
+ .film-title div{font-size:13px;gap:12px}
+ .film-title h2,.hub h2{font-size:25px}
+ .project-links{gap:12px}
+ .project-links a{font-size:14px;padding:11px 15px}
+ nav a[href="#about"]{display:none}
+ .brand{width:min(32vw,156px)}
+ nav{gap:clamp(8px,3vw,18px)}
+}
