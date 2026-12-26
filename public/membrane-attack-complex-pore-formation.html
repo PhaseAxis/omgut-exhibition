@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Complement Membrane Attack Complex Forms a Pore · PhaseAxis</title>
+<meta name="description" content="A pore can take longer to start than to finish. Follow two folded regions of C9 into the membrane and compare the two time scales under an atomic force microscope.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/membrane-attack-complex-pore-formation.html">
+<meta property="og:title" content="How the Complement Membrane Attack Complex Forms a Pore · PhaseAxis">
+<meta property="og:description" content="A pore can take longer to start than to finish. Follow two folded regions of C9 into the membrane and compare the two time scales under an atomic force microscope.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu53/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/membrane-attack-complex-pore-formation.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/membrane-attack-complex-pore-formation.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/membrane-attack-complex-pore-formation-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/membrane-attack-complex-pore-formation.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="membrane-attack-complex-pore-formation-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Immunology</div><h1>How the Complement Membrane Attack Complex Forms a Pore</h1>
+<p>A pore can take longer to start than to finish. Follow two folded regions of C9 into the membrane and compare the two time scales under an atomic force microscope.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 53 · 2:41</strong></div>
+<div class="screen">
+<video controls data-film="shu53" playsinline preload="none" poster="media/shu53/cover-16x9.en.webp" aria-label="How the Complement Membrane Attack Complex Forms a Pore" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu53/3d202ed4116592e78fcb20329fdf6ffa4e3fe2460c8a39988d3af272f40b2c82/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu53/en.vtt?v=fcc342b31496c408">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu53/zh-Hans.vtt?v=fcc342b31496c408">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu53/zh-en.vtt?v=fcc342b31496c408">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Waiting for a pore</button><button type="button" data-time="16"><time datetime="PT16S">0:16</time>A starting site for C9</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>A folded region blocks the edge</button><button type="button" data-time="53"><time datetime="PT53S">0:53</time>Two membrane-spanning hairpins</button><button type="button" data-time="73"><time datetime="PT73S">1:13</time>The growing wall</button><button type="button" data-time="89"><time datetime="PT89S">1:29</time>Watching one pore grow</button><button type="button" data-time="109"><time datetime="PT109S">1:49</time>The slower step</button><button type="button" data-time="145"><time datetime="PT145S">2:25</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu53/3d202ed4116592e78fcb20329fdf6ffa4e3fe2460c8a39988d3af272f40b2c82/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Waiting for a pore</a><a href="#part-2"><span>02</span>A starting site for C9</a><a href="#part-3"><span>03</span>A folded region blocks the edge</a><a href="#part-4"><span>04</span>Two membrane-spanning hairpins</a><a href="#part-5"><span>05</span>The growing wall</a><a href="#part-6"><span>06</span>Watching one pore grow</a><a href="#part-7"><span>07</span>The slower step</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Waiting for a pore</h2><p>New pores can keep appearing long after the complement proteins are present. Yet a single pore grows quickly once it becomes visible. What makes the beginning different?</p></div>
+<figure><img src="media/shu53/rim.webp" loading="lazy" width="1440" height="810" alt="Waiting for a pore">
+<figcaption>A pore with an asymmetric rim in a model membrane.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>A starting site for C9</h2><p>The terminal pathway starts when C5 is cleaved. C5b binds C6, C7 helps anchor this assembly to a membrane, and C8 begins to penetrate the lipid bilayer. This asymmetric C5b–8 complex can recruit C9. The membrane is shown in section.</p></div>
+<figure><img src="media/shu53/seed.webp" loading="lazy" width="1440" height="810" alt="A starting site for C9">
+<figcaption>C5b, C6, C7 and C8 provide the first docking site.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>A folded region blocks the edge</h2><p>Two segments of C9 are compact in solution. The first, TMH1, obstructs the interface for the next molecule. The mouse structure 6CXO is a reference for the folded state. The intermediate shapes are illustrative.</p></div>
+<figure><img src="media/shu53/fold.webp" loading="lazy" width="1440" height="810" alt="A folded region blocks the edge">
+<figcaption>Soluble mouse C9 at left and a model of the two folded regions at right.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Two membrane-spanning hairpins</h2><p>As C9 joins the growing complex, both helical regions unfurl into beta hairpins. Each hairpin contributes two strands to the pore wall. Moving TMH1 out of the way makes a new binding interface accessible.</p></div>
+<figure><img src="media/shu53/insert.webp" loading="lazy" width="1440" height="810" alt="Two membrane-spanning hairpins">
+<figcaption>The two colored regions extend into paired strands.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>The growing wall</h2><p>The membrane-spanning strands line up side by side. Human MAC structure 6H04 contains eighteen C9 molecules. The C5b–8 starting complex remains in place, giving the pore its asymmetric profile.</p></div>
+<figure><img src="media/shu53/wall.webp" loading="lazy" width="1440" height="810" alt="The growing wall">
+<figcaption>Eighteen copies of C9 account for most of the rim in this structure.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Watching one pore grow</h2><p>Parsons and colleagues imaged supported membranes after adding C9. Across a field of view, they counted newly visible pores over time. For a single pore, they followed the change in height until growth was complete. First detection is a proxy for initiation.</p></div>
+<figure><img src="media/shu53/scan.webp" loading="lazy" width="1440" height="810" alt="Watching one pore grow">
+<figcaption>An atomic force microscope scans a supported membrane.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>The slower step</h2><p>The characteristic time for initiation was 912 ± 32 seconds. Subsequent growth took 112 ± 17 seconds. Giving C8 longer before C9 addition did not make pores appear faster. These results point to the first C9 insertion as the slow step in this experiment. The measurements cannot resolve every molecular rearrangement.</p></div>
+<figure><img src="media/shu53/time.webp" loading="lazy" width="1440" height="810" alt="The slower step">
+<figcaption>The measured time scales refer to two different intervals.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1016/j.celrep.2012.02.003">Hadders et al. (2012) · Cell Reports</a></li><li><a href="https://doi.org/10.1038/s41467-018-07653-5">Menny et al. (2018) · Nature Communications</a></li><li><a href="https://doi.org/10.1038/s41467-018-05717-0">Spicer et al. (2018) · Nature Communications</a></li><li><a href="https://doi.org/10.1038/s41467-019-10058-7">Parsons et al. (2019) · Figs. 3–5</a></li><li><a href="https://www.rcsb.org/structure/4A5W">PDB 4A5W</a></li><li><a href="https://www.rcsb.org/structure/6H04">PDB 6H04</a></li><li><a href="https://www.rcsb.org/structure/6CXO">PDB 6CXO</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="membrane-attack-complex-pore-formation.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
