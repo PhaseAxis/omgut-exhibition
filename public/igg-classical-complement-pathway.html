@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How IgG Activates the Classical Complement Pathway · PhaseAxis</title>
+<meta name="description" content="Follow six antibodies as they form a ring, then watch the recognition heads of C1q bind and the enzymes of C1 begin the cascade.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/igg-classical-complement-pathway.html">
+<meta property="og:title" content="How IgG Activates the Classical Complement Pathway · PhaseAxis">
+<meta property="og:description" content="Follow six antibodies as they form a ring, then watch the recognition heads of C1q bind and the enzymes of C1 begin the cascade.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu52/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/igg-classical-complement-pathway.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/igg-classical-complement-pathway.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/igg-classical-complement-pathway-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/igg-classical-complement-pathway.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="igg-classical-complement-pathway-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Immunology</div><h1>How IgG Activates the Classical Complement Pathway</h1>
+<p>Follow six antibodies as they form a ring, then watch the recognition heads of C1q bind and the enzymes of C1 begin the cascade.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 52 · 2:45</strong></div>
+<div class="screen">
+<video controls data-film="shu52" playsinline preload="none" poster="media/shu52/cover-16x9.en.webp" aria-label="How IgG Activates the Classical Complement Pathway" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu52/45b9582d9b91cdbbd5035c6b38d44670b050d092000eb13bd046b35abcaa722f/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu52/en.vtt?v=43a04b424930ba73">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu52/zh-Hans.vtt?v=43a04b424930ba73">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu52/zh-en.vtt?v=43a04b424930ba73">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A single contact</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>The antibody hinge</button><button type="button" data-time="33"><time datetime="PT33S">0:33</time>Six antibodies form a platform</button><button type="button" data-time="50"><time datetime="PT50S">0:50</time>How C1q holds on</button><button type="button" data-time="72"><time datetime="PT72S">1:12</time>Measuring the platform</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>Counting the parts</button><button type="button" data-time="110"><time datetime="PT110S">1:50</time>From C1r to C4b</button><button type="button" data-time="149"><time datetime="PT149S">2:29</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu52/45b9582d9b91cdbbd5035c6b38d44670b050d092000eb13bd046b35abcaa722f/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>A single contact</a><a href="#part-2"><span>02</span>The antibody hinge</a><a href="#part-3"><span>03</span>Six antibodies form a platform</a><a href="#part-4"><span>04</span>How C1q holds on</a><a href="#part-5"><span>05</span>Measuring the platform</a><a href="#part-6"><span>06</span>Counting the parts</a><a href="#part-7"><span>07</span>From C1r to C4b</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>A single contact</h2><p>An antibody has attached to a target. At the opposite end, a single contact between its Fc region and one head of C1q is weak. What changes when other antibodies come close?</p></div>
+<figure><img src="media/shu52/contact.webp" loading="lazy" width="1440" height="810" alt="A single contact">
+<figcaption>One C1q head contacts an antibody on the membrane.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>The antibody hinge</h2><p>The two Fab arms of IgG recognize antigens. A flexible hinge connects them to the Fc region. Follow the attached tip as the free arm moves and the Fc region changes orientation. The arm positions are schematic.</p></div>
+<figure><img src="media/shu52/hinge.webp" loading="lazy" width="1440" height="810" alt="The antibody hinge">
+<figcaption>One Fab arm holds the antigen as the Fc region tilts.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Six antibodies form a platform</h2><p>Weak contacts can form and break between neighboring Fc regions. A ring of six IgGs presents multiple binding sites together. Smaller assemblies can also form. The animation illustrates one route to a ring.</p></div>
+<figure><img src="media/shu52/ring.webp" loading="lazy" width="1440" height="810" alt="Six antibodies form a platform">
+<figcaption>The dark Fc regions make a ring in the center.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>How C1q holds on</h2><p>C1q has six arms. The recognition heads can contact several Fc regions at once. If one contact breaks, the others keep the complex near the surface, favoring rebinding. The model uses the head–Fc interface in PDB 6FCZ.</p></div>
+<figure><img src="media/shu52/grip.webp" loading="lazy" width="1440" height="810" alt="How C1q holds on">
+<figcaption>A head can rebind while neighboring heads hold on.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Measuring the platform</h2><p>Frischauf and colleagues imaged antibodies bound to an antigen-bearing membrane. In one high-speed AFM recording of IgG1, a single antibody averaged 7.3 nm in height and a hexamer averaged 11.1 nm. The tip motion illustrates the method.</p></div>
+<figure><img src="media/shu52/scan.webp" loading="lazy" width="1440" height="810" alt="Measuring the platform">
+<figcaption>An AFM tip scans antibodies on a supported lipid bilayer.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Counting the parts</h2><p>Height alone leaves room for ambiguity. The team increased the scanning force and followed the assemblies as they came apart. Shape and dissociation patterns helped establish how many antibodies each assembly contained.</p></div>
+<figure><img src="media/shu52/parts.webp" loading="lazy" width="1440" height="810" alt="Counting the parts">
+<figcaption>A stronger scan disrupts contacts between nearby antibodies.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>From C1r to C4b</h2><p>C1 also contains two C1r and two C1s molecules. The precise first activation event remains debated. Active C1r cleaves C1s, which can then cleave C4. The smaller C4a fragment separates. A reactive group in C4b can form a covalent bond with a nearby surface. C4 positioning draws on a related enzyme complex.</p></div>
+<figure><img src="media/shu52/cleavage.webp" loading="lazy" width="1440" height="810" alt="From C1r to C4b">
+<figcaption>Activated C1s cleaves C4 and releases C4a.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1126/science.1248943">Diebolder et al. (2014) · Science</a></li><li><a href="https://doi.org/10.1126/science.aao4988">Ugurlar et al. (2018) · Science</a></li><li><a href="https://doi.org/10.1073/pnas.2406192121">Frischauf et al. (2024) · PNAS, Figs. 3–5</a></li><li><a href="https://doi.org/10.1073/pnas.1718709115">C1r and C1s · PNAS</a></li><li><a href="https://doi.org/10.1073/pnas.1208031109">C4 and MASP-2 · PNAS</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3668739/">Perry et al. (2013) · C1s activation</a></li><li><a href="https://www.rcsb.org/structure/1HZH">PDB 1HZH</a></li><li><a href="https://www.rcsb.org/structure/6FCZ">PDB 6FCZ</a></li><li><a href="https://www.rcsb.org/structure/6F1C">PDB 6F1C</a></li><li><a href="https://www.rcsb.org/structure/1MD8">PDB 1MD8</a></li><li><a href="https://www.rcsb.org/structure/1ELV">PDB 1ELV</a></li><li><a href="https://www.rcsb.org/structure/4FXG">PDB 4FXG</a></li><li><a href="https://www.rcsb.org/structure/5JTW">PDB 5JTW</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="igg-classical-complement-pathway.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IgG 激活补体经典途径的机制 · PhaseAxis</title>
+<meta name="description" content="一个抗体只能给 C1q 提供一个较弱的结合点。跟着六个抗体看它们怎样围成环，再看 C1 如何把多点结合转化为接连发生的切割。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/igg-classical-complement-pathway-zh.html">
+<meta property="og:title" content="IgG 激活补体经典途径的机制 · PhaseAxis">
+<meta property="og:description" content="一个抗体只能给 C1q 提供一个较弱的结合点。跟着六个抗体看它们怎样围成环，再看 C1 如何把多点结合转化为接连发生的切割。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu52/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/igg-classical-complement-pathway-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/igg-classical-complement-pathway.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/igg-classical-complement-pathway-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/igg-classical-complement-pathway.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories" class="">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="igg-classical-complement-pathway.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">免疫学</div><h1>IgG 激活补体经典途径的机制</h1>
+<p>一个抗体只能给 C1q 提供一个较弱的结合点。跟着六个抗体看它们怎样围成环，再看 C1 如何把多点结合转化为接连发生的切割。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 52 期 · 2:45</strong></div>
+<div class="screen">
+<video controls data-film="shu52" playsinline preload="none" poster="media/shu52/cover-16x9.zh-Hans.webp" aria-label="IgG 激活补体经典途径的机制" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu52/45b9582d9b91cdbbd5035c6b38d44670b050d092000eb13bd046b35abcaa722f/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu52/en.vtt?v=43a04b424930ba73">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu52/zh-Hans.vtt?v=43a04b424930ba73" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu52/zh-en.vtt?v=43a04b424930ba73">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>一个头部能抓多牢</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>抗体铰链与两条臂</button><button type="button" data-time="33"><time datetime="PT33S">0:33</time>六个抗体怎样成环</button><button type="button" data-time="50"><time datetime="PT50S">0:50</time>C1q 的多点结合</button><button type="button" data-time="72"><time datetime="PT72S">1:12</time>用探针测量平台高度</button><button type="button" data-time="101"><time datetime="PT101S">1:41</time>拆开一簇抗体</button><button type="button" data-time="110"><time datetime="PT110S">1:50</time>从 C1r 到 C4b</button><button type="button" data-time="149"><time datetime="PT149S">2:29</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu52/45b9582d9b91cdbbd5035c6b38d44670b050d092000eb13bd046b35abcaa722f/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>一个头部能抓多牢</a><a href="#part-2"><span>02</span>抗体铰链与两条臂</a><a href="#part-3"><span>03</span>六个抗体怎样成环</a><a href="#part-4"><span>04</span>C1q 的多点结合</a><a href="#part-5"><span>05</span>用探针测量平台高度</a><a href="#part-6"><span>06</span>拆开一簇抗体</a><a href="#part-7"><span>07</span>从 C1r 到 C4b</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>一个头部能抓多牢</h2><p>一个抗体抓住了膜上的目标。在另一端，它的 Fc 区与 C1q 的一个头部结合，这种单点结合比较弱。如果附近再来几个抗体，情况会怎样？</p></div>
+<figure><img src="media/shu52/contact.webp" loading="lazy" width="1440" height="810" alt="一个头部能抓多牢">
+<figcaption>一个 C1q 头部接触膜上抗体。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>抗体铰链与两条臂</h2><p>IgG 的两条 Fab 臂能识别抗原，柔性的铰链把它们接到 Fc 区。盯住已经结合的末端，观察另一条臂如何摆动，以及 Fc 的朝向怎样改变。图中抗体臂的姿态为示意。</p></div>
+<figure><img src="media/shu52/hinge.webp" loading="lazy" width="1440" height="810" alt="抗体铰链与两条臂">
+<figcaption>一条 Fab 臂结合抗原，Fc 区仍能倾斜。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>六个抗体怎样成环</h2><p>相邻 Fc 区之间的弱接触可以形成，也可以断开。六个 IgG 围成环，就能把多个结合位置排在一起。膜上也会出现更小的组合。动画展示一种可能的成环过程。</p></div>
+<figure><img src="media/shu52/ring.webp" loading="lazy" width="1440" height="810" alt="六个抗体怎样成环">
+<figcaption>深色的 Fc 区在中央围成环。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>C1q 的多点结合</h2><p>C1q 伸出六条臂，多个识别头可以同时接触抗体的 Fc 区。一个头部松开后，其余接触让复合物留在表面附近，有利于它再次结合。头部与 Fc 的界面参考结构 6FCZ。</p></div>
+<figure><img src="media/shu52/grip.webp" loading="lazy" width="1440" height="810" alt="C1q 的多点结合">
+<figcaption>一处松开时，其余接触能让这个头部留在附近。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>用探针测量平台高度</h2><p>Frischauf 等人在带有抗原的支撑膜上观察抗体。在一段 IgG1 高速原子力显微镜记录中，单个抗体平均高 7.3 纳米，六聚体平均高 11.1 纳米。画面中探针的运动用于解释测量原理。</p></div>
+<figure><img src="media/shu52/scan.webp" loading="lazy" width="1440" height="810" alt="用探针测量平台高度">
+<figcaption>原子力显微镜探针扫过支撑脂质双层上的抗体。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>拆开一簇抗体</h2><p>单凭高度很难判定每一簇里有几个抗体。研究者增大探针的作用力，观察一簇抗体怎样解体，再结合原有轮廓判断抗体数量。拆解的先后顺序为教学示意。</p></div>
+<figure><img src="media/shu52/parts.webp" loading="lazy" width="1440" height="810" alt="拆开一簇抗体">
+<figcaption>加大探针作用力后，抗体之间的接触逐渐断开。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>从 C1r 到 C4b</h2><p>C1 中还有两个 C1r 和两个 C1s。最初的活化切割怎样发生，仍有争议。活化的 C1r 切割 C1s，后者随即能切割 C4。较小的 C4a 脱离，较大的 C4b 暴露出活性基团，可以与附近表面形成共价键。C4 的位置参考同源酶复合物。</p></div>
+<figure><img src="media/shu52/cleavage.webp" loading="lazy" width="1440" height="810" alt="从 C1r 到 C4b">
+<figcaption>活化的 C1s 切割 C4，释放 C4a。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1126/science.1248943">Diebolder et al. (2014) · Science</a></li><li><a href="https://doi.org/10.1126/science.aao4988">Ugurlar et al. (2018) · Science</a></li><li><a href="https://doi.org/10.1073/pnas.2406192121">Frischauf et al. (2024) · PNAS, Figs. 3–5</a></li><li><a href="https://doi.org/10.1073/pnas.1718709115">C1r and C1s · PNAS</a></li><li><a href="https://doi.org/10.1073/pnas.1208031109">C4 and MASP-2 · PNAS</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3668739/">Perry et al. (2013) · C1s activation</a></li><li><a href="https://www.rcsb.org/structure/1HZH">PDB 1HZH</a></li><li><a href="https://www.rcsb.org/structure/6FCZ">PDB 6FCZ</a></li><li><a href="https://www.rcsb.org/structure/6F1C">PDB 6F1C</a></li><li><a href="https://www.rcsb.org/structure/1MD8">PDB 1MD8</a></li><li><a href="https://www.rcsb.org/structure/1ELV">PDB 1ELV</a></li><li><a href="https://www.rcsb.org/structure/4FXG">PDB 4FXG</a></li><li><a href="https://www.rcsb.org/structure/5JTW">PDB 5JTW</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="igg-classical-complement-pathway.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
