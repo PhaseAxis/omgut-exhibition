@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lysosomal Chloride and Proton Exchange · PhaseAxis</title>
+<meta name="description" content="A lysosome spends energy pumping protons in. Follow one proton back out through ClC-7 to see how its return can drive chloride uptake.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/lysosomal-chloride-proton-exchange.html">
+<meta property="og:title" content="Lysosomal Chloride and Proton Exchange · PhaseAxis">
+<meta property="og:description" content="A lysosome spends energy pumping protons in. Follow one proton back out through ClC-7 to see how its return can drive chloride uptake.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu51/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/lysosomal-chloride-proton-exchange.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/lysosomal-chloride-proton-exchange.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/lysosomal-chloride-proton-exchange-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/lysosomal-chloride-proton-exchange.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="lysosomal-chloride-proton-exchange-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>Lysosomal Chloride and Proton Exchange</h1>
+<p>A lysosome spends energy pumping protons in. Follow one proton back out through ClC-7 to see how its return can drive chloride uptake.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 51 · 3:18</strong></div>
+<div class="screen">
+<video controls data-film="shu51" playsinline preload="none" poster="media/shu51/cover-16x9.en.webp" aria-label="Lysosomal Chloride and Proton Exchange" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu51/3c5a8373a7db5a41ad3e4b6684bde8c74a5a1235388050fdea0d748669acf0b3/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu51/en.vtt?v=febc5bc32b076f78">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu51/zh-Hans.vtt?v=febc5bc32b076f78">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu51/zh-en.vtt?v=febc5bc32b076f78">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Why let protons out?</button><button type="button" data-time="13"><time datetime="PT13S">0:13</time>Two chlorides per proton</button><button type="button" data-time="32"><time datetime="PT32S">0:32</time>The glutamate gate</button><button type="button" data-time="56"><time datetime="PT56S">0:56</time>A relay through water</button><button type="button" data-time="77"><time datetime="PT77S">1:17</time>Displacement and reloading</button><button type="button" data-time="104"><time datetime="PT104S">1:44</time>Uncoupling the two fluxes</button><button type="button" data-time="126"><time datetime="PT126S">2:06</time>Reading the two dyes</button><button type="button" data-time="182"><time datetime="PT182S">3:02</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu51/3c5a8373a7db5a41ad3e4b6684bde8c74a5a1235388050fdea0d748669acf0b3/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Why let protons out?</a><a href="#part-2"><span>02</span>Two chlorides per proton</a><a href="#part-3"><span>03</span>The glutamate gate</a><a href="#part-4"><span>04</span>A relay through water</a><a href="#part-5"><span>05</span>Displacement and reloading</a><a href="#part-6"><span>06</span>Uncoupling the two fluxes</a><a href="#part-7"><span>07</span>Reading the two dyes</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Why let protons out?</h2><p>V-ATPase uses ATP to pump protons into lysosomes. Under favorable conditions, some of that energy can be recovered as protons return through ClC-7. Follow both types of ion.</p></div>
+<figure><img src="media/shu51/return.webp" loading="lazy" width="1440" height="810" alt="Why let protons out?">
+<figcaption>The pump and the exchanger move protons in opposite directions.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>Two chlorides per proton</h2><p>In the human complex, each ClC-7 subunit has its own transport pathway. Measurements support two chloride ions per proton. In the direction shown, two negative charges enter the lumen and one positive charge leaves. Concentrations and voltage determine which direction is favored.</p></div>
+<figure><img src="media/shu51/structure.webp" loading="lazy" width="1440" height="810" alt="Two chlorides per proton">
+<figcaption>Human ClC-7 with OSTM1 in gold. The right panel illustrates a proposed cycle.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>The glutamate gate</h2><p>The left panel shows the human structure. On the right, a model based on bacterial CLC-ec1 begins with two chlorides in the pathway. A glutamate accepts a proton from the lumen-facing side and swings toward a neighboring pocket. Its human counterpart is Glu247.</p></div>
+<figure><img src="media/shu51/gate.webp" loading="lazy" width="1440" height="810" alt="The glutamate gate">
+<figcaption>A proton neutralizes the carboxylate.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>A relay through water</h2><p>Water molecules can briefly form a hydrogen-bonded pathway. As the glutamate loses its proton, successive changes in O–H bonds move excess positive charge toward the cytosolic side. The animation shows one possible path and a simplified number of waters.</p></div>
+<figure><img src="media/shu51/relay.webp" loading="lazy" width="1440" height="810" alt="A relay through water">
+<figcaption>Different hydrogens change partners along the chain.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Displacement and reloading</h2><p>The charged tip competes for anion binding sites. In this model the two chlorides exit toward the lumen. The cytosolic constriction opens transiently, allowing a new pair to enter and reset the gate. The precise order in human ClC-7 remains open.</p></div>
+<figure><img src="media/shu51/release.webp" loading="lazy" width="1440" height="810" alt="Displacement and reloading">
+<figcaption>The charged gate returns to the anion pathway.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Uncoupling the two fluxes</h2><p>In mice, replacing the gating glutamate with alanine preserves chloride conduction while uncoupling proton transport. If a conducting pathway alone sufficed, lysosomes in both groups should reach similar chloride concentrations.</p></div>
+<figure><img src="media/shu51/uncoupled.webp" loading="lazy" width="1440" height="810" alt="Uncoupling the two fluxes">
+<figcaption>Mouse Glu245 is replaced with alanine on the right.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Reading the two dyes</h2><p>Separate pH measurements in mouse fibroblasts found no detectable steady-state difference. To compare chloride within the sensitive range of the dye, the researchers used a two-hour chase in medium containing 7 mM chloride. Relative to TMR, MEQ was quenched more strongly in normal lysosomes. Under those conditions they held a higher chloride concentration.</p></div>
+<figure><img src="media/shu51/probe.webp" loading="lazy" width="1440" height="810" alt="Reading the two dyes">
+<figcaption>Dimmer MEQ relative to TMR indicates more chloride. Brightness is schematic.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.7554/eLife.59555">Schrecker et al. (2020) · eLife</a></li><li><a href="https://doi.org/10.1038/emboj.2011.137">Leisle et al. (2011) · EMBO Journal</a></li><li><a href="https://doi.org/10.1038/s41467-025-68098-1">Aydin et al. (2026) · Nature Communications</a></li><li><a href="https://doi.org/10.1126/science.1188072">Weinert et al. (2010) · Science, Fig. 3</a></li><li><a href="https://www.rcsb.org/structure/7JM7">PDB 7JM7</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="lysosomal-chloride-proton-exchange.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

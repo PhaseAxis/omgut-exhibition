@@ -1,0 +1,216 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:03.995
+溶酶体消耗能量，把质子泵进腔内。
+A lysosome spends energy pumping protons in.
+
+2
+00:00:04.010 --> 00:00:08.115
+膜上却有一种蛋白，让一部分质子又回到胞质。
+Then a protein in its membrane lets some of them back out.
+
+3
+00:00:08.130 --> 00:00:12.300
+放走这些质子，溶酶体能得到什么？
+What does the lysosome gain by letting those protons go?
+
+4
+00:00:13.200 --> 00:00:17.245
+这是人的 ClC-7 交换蛋白。
+Here is the human exchanger, ClC-7.
+
+5
+00:00:17.260 --> 00:00:19.865
+两个亚基各有一条交换通路。
+The two halves each have their own pathway.
+
+6
+00:00:19.880 --> 00:00:22.895
+跟着其中一条看。按图中的方向，
+Follow just one. In the direction shown here,
+
+7
+00:00:22.910 --> 00:00:27.375
+每有一个质子离开，就有两个氯离子进入溶酶体。
+two chloride ions enter the lysosome for every proton that leaves.
+
+8
+00:00:27.390 --> 00:00:31.720
+把两种运动联系起来的关键，是一条谷氨酸侧链。
+The key to coupling those movements is a glutamate side chain.
+
+9
+00:00:32.290 --> 00:00:36.955
+它可能怎样工作？这是基于细菌同源蛋白提出的模型。
+How might that work? Here's a model based on a bacterial relative.
+
+10
+00:00:36.970 --> 00:00:41.295
+从蛋白内部已经结合两个氯离子的状态看起。
+Start with two chloride ions already bound inside the protein.
+
+11
+00:00:41.310 --> 00:00:43.775
+在朝向酸性腔内的一侧，
+On the side facing the acidic lumen,
+
+12
+00:00:43.790 --> 00:00:46.965
+谷氨酸侧链末端带负电。
+the tip of the glutamate carries a negative charge.
+
+13
+00:00:46.980 --> 00:00:50.525
+看它从腔内接收一个质子时会怎样。
+Watch what happens when it picks up a proton from the lumen.
+
+14
+00:00:50.540 --> 00:00:55.910
+末端变为电中性，可以转进侧面的口袋。
+The tip becomes neutral and can swing into a pocket off to the side.
+
+15
+00:00:56.810 --> 00:01:00.695
+再看蛋白内部的水分子。
+Now look at the water molecules inside the protein.
+
+16
+00:01:00.710 --> 00:01:04.495
+它们能短暂地通过氢键连成一串。
+For a moment, they can line up in a hydrogen bonded chain.
+
+17
+00:01:04.510 --> 00:01:08.795
+一个氧接收质子时，另一根键可以断开。
+As one oxygen takes up a proton, another bond can break.
+
+18
+00:01:08.810 --> 00:01:12.305
+经过一连串接力，多余的正电荷
+A series of handoffs carries the excess positive charge
+
+19
+00:01:12.320 --> 00:01:16.390
+沿着与氯离子不同的路径传向胞质。
+toward the cytosol, along a separate route from chloride.
+
+20
+00:01:16.960 --> 00:01:21.195
+交出质子以后，侧链末端又带上负电。
+Having lost a proton, the tip is negative again.
+
+21
+00:01:21.210 --> 00:01:26.355
+它转回氯离子结合的狭窄通路。
+It swings back into the narrow path where chloride binds.
+
+22
+00:01:26.370 --> 00:01:28.245
+带负电的末端也能占据这里的结合位置，
+Now it competes for that space,
+
+23
+00:01:28.260 --> 00:01:31.675
+帮助两个氯离子离开通路，进入腔内。
+helping displace both chloride ions into the lumen.
+
+24
+00:01:31.690 --> 00:01:35.285
+当胞质侧的入口打开时，
+As access opens on the cytosolic side,
+
+25
+00:01:35.300 --> 00:01:39.675
+新一对氯离子进入，让闸门回到起始位置。
+a fresh pair moves in and pushes the gate back into place.
+
+26
+00:01:39.690 --> 00:01:43.740
+在人源蛋白中，动作的确切顺序仍在研究。
+The exact sequence in the human protein is still under study.
+
+27
+00:01:44.640 --> 00:01:49.455
+如果氯离子还能通过，交换却停止了呢？
+What if chloride could still pass, but the exchange was lost?
+
+28
+00:01:49.470 --> 00:01:53.845
+研究者把小鼠蛋白的闸门谷氨酸换成了丙氨酸。
+In mice, researchers replaced the gating glutamate with alanine.
+
+29
+00:01:53.860 --> 00:01:58.155
+氯离子仍能通过，却不再与质子耦联。
+That left a path for chloride without coupling it to protons.
+
+30
+00:01:58.170 --> 00:02:00.885
+如果只需要一条导通的路径，
+If a conducting path were enough,
+
+31
+00:02:00.900 --> 00:02:06.060
+两组溶酶体积累的氯离子应该差不多。
+lysosomes in both groups should accumulate similar amounts of chloride.
+
+32
+00:02:06.630 --> 00:02:11.955
+为了比较两组，研究者让细胞摄入荧光探针。
+To compare them, the researchers let cells take up fluorescent probes.
+
+33
+00:02:11.970 --> 00:02:16.995
+单独测量发现，两组溶酶体的 pH 没有可检出的差异。
+A separate measurement found no detectable difference in lysosomal pH.
+
+34
+00:02:17.010 --> 00:02:22.025
+测氯离子时，他们换用低氯培养液，维持两小时。
+For chloride, they switched to a low chloride medium for two hours.
+
+35
+00:02:22.040 --> 00:02:26.405
+这样，探针就能在敏感范围内分辨两组。
+That brought the probe into a range where it could distinguish the groups.
+
+36
+00:02:26.420 --> 00:02:32.115
+氯离子越多，敏感染料相对参照染料就越暗。
+More chloride makes the sensitive dye dimmer relative to a reference dye.
+
+37
+00:02:32.130 --> 00:02:35.335
+看正常细胞这一侧，相对信号更暗。
+Look at the normal cells. Their signal was dimmer.
+
+38
+00:02:35.350 --> 00:02:39.410
+在这个条件下，正常组溶酶体内的氯离子浓度更高。
+Their lysosomes held more chloride under these conditions.
+
+39
+00:02:40.310 --> 00:02:44.945
+所以即使酸度相近，能否交换离子仍有影响。
+So even at similar acidity, the ability to exchange ions mattered.
+
+40
+00:02:44.960 --> 00:02:50.435
+交换方向取决于离子浓度和膜电压。
+The direction depends on ion concentrations and membrane voltage.
+
+41
+00:02:50.450 --> 00:02:53.485
+当质子顺着电化学梯度回到胞质时，
+When protons flow downhill toward the cytosol,
+
+42
+00:02:53.500 --> 00:02:56.825
+交换蛋白能利用这部分能量，让氯离子
+the exchanger can use that energy to concentrate chloride
+
+43
+00:02:56.840 --> 00:03:00.890
+在溶酶体内积累，每轮两个。
+inside the lysosome, two ions at a time.
