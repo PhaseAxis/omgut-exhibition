@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Bidirectional Mitochondrial Transport Is Regulated · PhaseAxis</title>
+<meta name="description" content="A mitochondrion pauses and turns back. Follow three fluorescent labels, then remove the pulling heads of kinesin to see what dynein can do.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/bidirectional-mitochondrial-transport.html">
+<meta property="og:title" content="How Bidirectional Mitochondrial Transport Is Regulated · PhaseAxis">
+<meta property="og:description" content="A mitochondrion pauses and turns back. Follow three fluorescent labels, then remove the pulling heads of kinesin to see what dynein can do.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu50/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/bidirectional-mitochondrial-transport.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/bidirectional-mitochondrial-transport.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/bidirectional-mitochondrial-transport-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/bidirectional-mitochondrial-transport.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="bidirectional-mitochondrial-transport-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>How Bidirectional Mitochondrial Transport Is Regulated</h1>
+<p>A mitochondrion pauses and turns back. Follow three fluorescent labels, then remove the pulling heads of kinesin to see what dynein can do.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 50 · 3:20</strong></div>
+<div class="screen">
+<video controls data-film="shu50" playsinline preload="none" poster="media/shu50/cover-16x9.en.webp" aria-label="How Bidirectional Mitochondrial Transport Is Regulated" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu50/691aa7511b038273babd671888e11368c3613aae6ad151993ee16eae6feecb98/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu50/en.vtt?v=e7f13416c40e0304">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu50/zh-Hans.vtt?v=e7f13416c40e0304">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu50/zh-en.vtt?v=e7f13416c40e0304">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A mitochondrion turns back</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>The folded motor</button><button type="button" data-time="43"><time datetime="PT43S">0:43</time>A bridge to dynactin</button><button type="button" data-time="70"><time datetime="PT70S">1:10</time>Three labels on the move</button><button type="button" data-time="99"><time datetime="PT99S">1:39</time>Removing the pulling heads</button><button type="button" data-time="133"><time datetime="PT133S">2:13</time>A run changes direction</button><button type="button" data-time="158"><time datetime="PT158S">2:38</time>How the motors might take turns</button><button type="button" data-time="184"><time datetime="PT184S">3:04</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu50/691aa7511b038273babd671888e11368c3613aae6ad151993ee16eae6feecb98/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>A mitochondrion turns back</a><a href="#part-2"><span>02</span>The folded motor</a><a href="#part-3"><span>03</span>A bridge to dynactin</a><a href="#part-4"><span>04</span>Three labels on the move</a><a href="#part-5"><span>05</span>Removing the pulling heads</a><a href="#part-6"><span>06</span>A run changes direction</a><a href="#part-7"><span>07</span>How the motors might take turns</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>A mitochondrion turns back</h2><p>Watch the upper mitochondrion pause and head back. Kinesin-1 moves toward the plus end of the microtubule. Dynein moves toward the minus end. A mitochondrion can carry both. Which motor is pulling?</p></div>
+<figure><img src="media/shu50/turn.webp" loading="lazy" width="1440" height="810" alt="A mitochondrion turns back">
+<figcaption>Two mitochondria move in opposite directions.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>The folded motor</h2><p>In the folded structure of human dynein, the motor rings pack together and the stalks cross. This arrangement weakens binding to the track. The exploded view brings the pieces back to the positions measured in structure 5NVU.</p></div>
+<figure><img src="media/shu50/phi.webp" loading="lazy" width="1440" height="810" alt="The folded motor">
+<figcaption>The two rings meet and the stalks cross.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>A bridge to dynactin</h2><p>TRAK2 fits along a groove between dynactin and the tails of dynein. The assembled machinery can sustain a run toward the minus end. Structure 9DGV resolves parts of this interface. The order in which the pieces move on screen is illustrative.</p></div>
+<figure><img src="media/shu50/bridge.webp" loading="lazy" width="1440" height="810" alt="A bridge to dynactin">
+<figcaption>TRAK2 sits between dynactin and dynein tails.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Three labels on the move</h2><p>Canty and colleagues labeled kinesin, dynein and TRAK in different colors. The moving complexes with all three labels went toward the plus end at a speed similar to kinesin alone. Separate optical trap measurements gave stall forces near 6 and 4.3 pN. Could the stronger motor simply win?</p></div>
+<figure><img src="media/shu50/colors.webp" loading="lazy" width="1440" height="810" alt="Three labels on the move">
+<figcaption>Separate runs share a position scale.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Removing the pulling heads</h2><p>If a tug-of-war alone decided the direction, dynein could carry a headless kinesin tail backward. With excess tail, minus-end landings fell below one fifth of control. No tail was seen riding with processive dynein toward the minus end. This supports interference with dynein activation in this assay.</p></div>
+<figure><img src="media/shu50/tail.webp" loading="lazy" width="1440" height="810" alt="Removing the pulling heads">
+<figcaption>The tail can bind TRAK but cannot step.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>A run changes direction</h2><p>Fenton and colleagues tracked fluorescent TRAK2 in cell extracts. More LIS1 raised the frequency of minus-end runs about sevenfold. Among observed switches, 85% went from plus-directed to minus-directed motion. The illustrated traces show direction, without reproducing individual measurements.</p></div>
+<figure><img src="media/shu50/switch.webp" loading="lazy" width="1440" height="810" alt="A run changes direction">
+<figcaption>Time runs downward. The bend marks the turn.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>How the motors might take turns</h2><p>A motor can ride along without contributing a pull. In the model, kinesin releases the adaptor and activated dynein takes over. The experiments leave open the trigger and the precise sequence of molecular events on a mitochondrion in a living axon.</p></div>
+<figure><img src="media/shu50/model.webp" loading="lazy" width="1440" height="810" alt="How the motors might take turns">
+<figcaption>One possible sequence on a mitochondrion.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1016/j.cell.2017.05.025">Zhang et al. (2017) · Cell</a></li><li><a href="https://doi.org/10.1038/s41586-026-10153-y">Rao et al. (2026) · Nature</a></li><li><a href="https://doi.org/10.1038/s41467-023-36945-8">Canty et al. (2023) · Figs. 1, 3, 4</a></li><li><a href="https://doi.org/10.1038/s41467-021-24862-7">Fenton et al. (2021) · Figs. 2, 5</a></li><li><a href="https://doi.org/10.1038/s41467-026-75337-6">Author correction (2026)</a></li><li><a href="https://www.rcsb.org/structure/5NVU">PDB 5NVU</a></li><li><a href="https://www.rcsb.org/structure/9DGV">PDB 9DGV</a></li><li><a href="https://www.rcsb.org/structure/3J8Y">PDB 3J8Y</a></li><li><a href="https://www.rcsb.org/structure/9E2P">PDB 9E2P</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="bidirectional-mitochondrial-transport.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

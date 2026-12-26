@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线粒体双向运输调控 · PhaseAxis</title>
+<meta name="description" content="一条线粒体停下，掉头往回走。跟着三种荧光标记，再去掉驱动蛋白的马达头，看动力蛋白能否独自把货物拉回去。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/bidirectional-mitochondrial-transport-zh.html">
+<meta property="og:title" content="线粒体双向运输调控 · PhaseAxis">
+<meta property="og:description" content="一条线粒体停下，掉头往回走。跟着三种荧光标记，再去掉驱动蛋白的马达头，看动力蛋白能否独自把货物拉回去。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu50/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/bidirectional-mitochondrial-transport-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/bidirectional-mitochondrial-transport.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/bidirectional-mitochondrial-transport-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/bidirectional-mitochondrial-transport.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories" class="">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="bidirectional-mitochondrial-transport.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">细胞生物学</div><h1><span>线粒体</span><span>双向运输</span>调控</h1>
+<p>一条线粒体停下，掉头往回走。跟着三种荧光标记，再去掉驱动蛋白的马达头，看动力蛋白能否独自把货物拉回去。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 50 期 · 3:20</strong></div>
+<div class="screen">
+<video controls data-film="shu50" playsinline preload="none" poster="media/shu50/cover-16x9.zh-Hans.webp" aria-label="线粒体双向运输调控" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu50/691aa7511b038273babd671888e11368c3613aae6ad151993ee16eae6feecb98/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu50/en.vtt?v=e7f13416c40e0304">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu50/zh-Hans.vtt?v=e7f13416c40e0304" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu50/zh-en.vtt?v=e7f13416c40e0304">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>轴突里的线粒体掉头</button><button type="button" data-time="19"><time datetime="PT19S">0:19</time>动力蛋白怎样锁住自己</button><button type="button" data-time="43"><time datetime="PT43S">0:43</time>TRAK 怎样连接两侧</button><button type="button" data-time="70"><time datetime="PT70S">1:10</time>三色追踪与光阱测力</button><button type="button" data-time="99"><time datetime="PT99S">1:39</time>去掉驱动蛋白的马达头</button><button type="button" data-time="133"><time datetime="PT133S">2:13</time>追踪一次途中换向</button><button type="button" data-time="158"><time datetime="PT158S">2:38</time>两种马达如何接力</button><button type="button" data-time="184"><time datetime="PT184S">3:04</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu50/691aa7511b038273babd671888e11368c3613aae6ad151993ee16eae6feecb98/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>轴突里的线粒体掉头</a><a href="#part-2"><span>02</span>动力蛋白怎样锁住自己</a><a href="#part-3"><span>03</span>TRAK 怎样连接两侧</a><a href="#part-4"><span>04</span>三色追踪与光阱测力</a><a href="#part-5"><span>05</span>去掉驱动蛋白的马达头</a><a href="#part-6"><span>06</span>追踪一次途中换向</a><a href="#part-7"><span>07</span>两种马达如何接力</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>轴突里的线粒体掉头</h2><p>盯住上面那条线粒体。它停了一下，随即掉头。驱动蛋白沿微管走向正端，动力蛋白走向负端。同一条线粒体可以带着两种马达，此刻是谁在拉？</p></div>
+<figure><img src="media/shu50/turn.webp" loading="lazy" width="1440" height="810" alt="轴突里的线粒体掉头">
+<figcaption>两条线粒体在相邻微管上反向运动。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>动力蛋白怎样锁住自己</h2><p>人源动力蛋白折叠成 φ 形时，两个马达环紧紧贴合，长柄交叉，难以牢牢结合微管。拆开的结构逐渐回到冷冻电镜测得的位置，便能看清这两个部位的关系。</p></div>
+<figure><img src="media/shu50/phi.webp" loading="lazy" width="1440" height="810" alt="动力蛋白怎样锁住自己">
+<figcaption>两个马达环贴合，伸向微管的长柄交叉。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>TRAK 怎样连接两侧</h2><p>TRAK2 的卷曲螺旋嵌在动力蛋白尾部与 dynactin 之间。装配好的复合物能沿微管持续走向负端。结构 9DGV 显示了部分接触界面。动画中各部分靠拢的顺序仅用于展示空间关系。</p></div>
+<figure><img src="media/shu50/bridge.webp" loading="lazy" width="1440" height="810" alt="TRAK 怎样连接两侧">
+<figcaption>TRAK2 位于动力蛋白尾部与 dynactin 之间。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>三色追踪与光阱测力</h2><p>Canty 等人给驱动蛋白、动力蛋白和 TRAK 分别加上荧光标记。三色一起移动时，方向朝着正端，速度与驱动蛋白单独运行时相近。光阱分别测得两类复合物的停顿力约为 6 和 4.3 皮牛。会不会只是拉力较大的驱动蛋白赢了？</p></div>
+<figure><img src="media/shu50/colors.webp" loading="lazy" width="1440" height="810" alt="三色追踪与光阱测力">
+<figcaption>三次示意运动共用同一横坐标。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>去掉驱动蛋白的马达头</h2><p>若方向只由拉力大小决定，去掉驱动蛋白的马达头，动力蛋白就有机会拖着尾部走向负端。加入过量尾部后，负端上轨频率降到对照的五分之一以下，也没看到尾部随持续运动的动力蛋白退行。这支持在这套重构体系中，尾部结合会妨碍动力蛋白激活。</p></div>
+<figure><img src="media/shu50/tail.webp" loading="lazy" width="1440" height="810" alt="去掉驱动蛋白的马达头">
+<figcaption>尾部仍能结合 TRAK，却无法迈步。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>追踪一次途中换向</h2><p>Fenton 等人在细胞裂解液里追踪荧光标记的 TRAK2。增加 LIS1 后，负端运行频率约为原来的七倍。在观察到的换向事件中，85% 从朝正端走转为朝负端走。图中轨迹示意运动方向，百分比来自论文。</p></div>
+<figure><img src="media/shu50/switch.webp" loading="lazy" width="1440" height="810" alt="追踪一次途中换向">
+<figcaption>时间向下延伸，折点对应换向。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>两种马达如何接力</h2><p>马达搭在货物上，也可以暂时不出力。影片演示了一种可能的过程，驱动蛋白松开接头后，激活的动力蛋白接手。活体轴突里是什么触发换向、各个分子按什么顺序行动，仍待直接追踪。</p></div>
+<figure><img src="media/shu50/model.webp" loading="lazy" width="1440" height="810" alt="两种马达如何接力">
+<figcaption>线粒体上可能发生的一种接力过程。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1016/j.cell.2017.05.025">Zhang et al. (2017) · Cell</a></li><li><a href="https://doi.org/10.1038/s41586-026-10153-y">Rao et al. (2026) · Nature</a></li><li><a href="https://doi.org/10.1038/s41467-023-36945-8">Canty et al. (2023) · Figs. 1, 3, 4</a></li><li><a href="https://doi.org/10.1038/s41467-021-24862-7">Fenton et al. (2021) · Figs. 2, 5</a></li><li><a href="https://doi.org/10.1038/s41467-026-75337-6">Author correction (2026)</a></li><li><a href="https://www.rcsb.org/structure/5NVU">PDB 5NVU</a></li><li><a href="https://www.rcsb.org/structure/9DGV">PDB 9DGV</a></li><li><a href="https://www.rcsb.org/structure/3J8Y">PDB 3J8Y</a></li><li><a href="https://www.rcsb.org/structure/9E2P">PDB 9E2P</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="bidirectional-mitochondrial-transport.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

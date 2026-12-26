@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:05.615
+Along the same axon, a mitochondrion heads toward the plus end.
+
+2
+00:00:05.630 --> 00:00:08.125
+Then it pauses and turns back.
+
+3
+00:00:08.140 --> 00:00:12.955
+Mitochondria carry both plus-end kinesin and minus-end dynein.
+
+4
+00:00:12.970 --> 00:00:15.265
+How does the reverse motor switch on?
+
+5
+00:00:15.280 --> 00:00:18.970
+And why do the two motors avoid a tug-of-war?
+
+6
+00:00:19.830 --> 00:00:24.795
+On its own, human cytoplasmic dynein folds into a locked phi particle.
+
+7
+00:00:24.810 --> 00:00:28.115
+Its two ring-shaped motor domains pack tightly together.
+
+8
+00:00:28.130 --> 00:00:32.295
+That holds both microtubule-binding stalks away from the track.
+
+9
+00:00:32.310 --> 00:00:37.565
+Cryo-EM structure 5NVU captures this autoinhibited state.
+
+10
+00:00:37.580 --> 00:00:42.830
+Mixed with dynactin alone, dynein barely walks along a microtubule.
+
+11
+00:00:43.440 --> 00:00:48.865
+The mitochondrial adaptor TRAK bridges dynein and dynactin to open this lock.
+
+12
+00:00:48.880 --> 00:00:54.805
+Its coiled coil holds two conserved sites, the CC1 box and Spindly motif.
+
+13
+00:00:54.820 --> 00:01:00.615
+In structure 9DGV, TRAK2 wedges between dynactin and dynein tails.
+
+14
+00:01:00.630 --> 00:01:04.325
+Once assembled, the complex walks steadily toward the minus end.
+
+15
+00:01:04.340 --> 00:01:09.630
+Adding LIS1 helps open dynein and doubles how often it lands.
+
+16
+00:01:10.490 --> 00:01:16.535
+What happens when kinesin and dynein meet on the same TRAK adaptor?
+
+17
+00:01:16.550 --> 00:01:22.815
+Canty and colleagues labeled kinesin, TRAK1, and dynein in three colors.
+
+18
+00:01:22.830 --> 00:01:27.755
+Every complex carrying both motors moved toward the plus end.
+
+19
+00:01:27.770 --> 00:01:31.165
+Their speed matched kinesin traveling without dynein.
+
+20
+00:01:31.180 --> 00:01:34.985
+In optical traps, kinesin stalls near 6 pN.
+
+21
+00:01:35.000 --> 00:01:39.080
+A single dynein complex stalls near 4.3 pN.
+
+22
+00:01:39.690 --> 00:01:43.695
+Could kinesin simply overpower active dynein in a tug-of-war?
+
+23
+00:01:43.710 --> 00:01:47.175
+To test that, the team cut off the kinesin motor heads.
+
+24
+00:01:47.190 --> 00:01:51.985
+Only the TRAK-binding tail remained, unable to walk or pull.
+
+25
+00:01:52.000 --> 00:01:57.195
+If force set the direction, dynein should pull that tail toward the minus end.
+
+26
+00:01:57.210 --> 00:02:00.985
+Instead, minus-end landing dropped over 5-fold.
+
+27
+00:02:01.000 --> 00:02:04.575
+No headless tail traveled backward with active dynein.
+
+28
+00:02:04.590 --> 00:02:07.965
+Kinesin occupies an overlapping stretch of TRAK.
+
+29
+00:02:07.980 --> 00:02:12.430
+So dynein rides toward the plus end as an inactive passenger.
+
+30
+00:02:13.290 --> 00:02:16.505
+When does a complex actually switch direction?
+
+31
+00:02:16.520 --> 00:02:22.165
+In cell extracts, Fenton and colleagues tracked single TRAK2 complexes.
+
+32
+00:02:22.180 --> 00:02:27.675
+Raising LIS1 boosted minus-end runs roughly 7-fold.
+
+33
+00:02:27.690 --> 00:02:32.655
+Single complexes also reversed direction mid-run without leaving the track.
+
+34
+00:02:32.670 --> 00:02:37.150
+85% turned from the plus end to the minus end.
+
+35
+00:02:38.010 --> 00:02:43.675
+Back on the mitochondrion, both motors share the cargo yet pull in turn.
+
+36
+00:02:43.690 --> 00:02:49.175
+While kinesin steps toward the plus end, dynein stays folded and quiet.
+
+37
+00:02:49.190 --> 00:02:54.295
+Once kinesin releases the adaptor, dynactin and LIS1 activate dynein.
+
+38
+00:02:54.310 --> 00:02:58.285
+The same mitochondrion reverses smoothly toward the minus end.
+
+39
+00:02:58.300 --> 00:03:03.260
+What triggers kinesin release in living axons remains open.
