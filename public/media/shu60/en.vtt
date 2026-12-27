@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:04.825
+An electrode sends a series of brief pulses into a mouse brain.
+
+2
+00:00:04.840 --> 00:00:09.695
+Minutes later, branches of different immune cells reach toward one spot.
+
+3
+00:00:09.710 --> 00:00:12.955
+That spot can be far from the electrode.
+
+4
+00:00:12.970 --> 00:00:15.310
+What guides them there?
+
+5
+00:00:16.210 --> 00:00:22.215
+Some brain-computer interfaces send sensory information into the cortex through tiny electrodes.
+
+6
+00:00:22.230 --> 00:00:26.895
+In mice, researchers used a two-photon microscope to watch microglia,
+
+7
+00:00:26.910 --> 00:00:29.955
+the immune cells that patrol brain tissue.
+
+8
+00:00:29.970 --> 00:00:34.810
+Even before stimulation, their branches reach out and pull back.
+
+9
+00:00:35.380 --> 00:00:38.995
+Inserting a probe can draw those branches toward it.
+
+10
+00:00:39.010 --> 00:00:43.215
+So the team waited for that first response to settle.
+
+11
+00:00:43.230 --> 00:00:45.995
+They left out cells touching the probe shaft.
+
+12
+00:00:46.010 --> 00:00:51.420
+In two mice, they kept the probe in place and delivered no pulses.
+
+13
+00:00:52.320 --> 00:00:55.995
+With stimulation, watch what happens to the tips.
+
+14
+00:00:56.010 --> 00:00:58.375
+The cell bodies stay apart.
+
+15
+00:00:58.390 --> 00:01:01.735
+When branches from at least two cells gather at one spot,
+
+16
+00:01:01.750 --> 00:01:04.665
+the researchers count one convergence.
+
+17
+00:01:04.680 --> 00:01:07.275
+Most began within fifteen minutes.
+
+18
+00:01:07.290 --> 00:01:10.415
+These events were rare without stimulation.
+
+19
+00:01:10.430 --> 00:01:14.090
+Stronger pulses generally brought more of them.
+
+20
+00:01:14.660 --> 00:01:17.885
+If the local electric field alone guided the tips,
+
+21
+00:01:17.900 --> 00:01:21.335
+you might expect more meetings near the active contact.
+
+22
+00:01:21.350 --> 00:01:24.465
+The team drew rings around the active contact.
+
+23
+00:01:24.480 --> 00:01:26.805
+Outer rings often cover more tissue.
+
+24
+00:01:26.820 --> 00:01:30.325
+So they counted meetings per unit of visible tissue.
+
+25
+00:01:30.340 --> 00:01:33.240
+They found no clear trend with distance.
+
+26
+00:01:34.140 --> 00:01:38.185
+Another clue came from a calcium signal in nerve cells.
+
+27
+00:01:38.200 --> 00:01:43.505
+The team compared the meeting regions with the rest of the visible network.
+
+28
+00:01:43.520 --> 00:01:48.275
+Peak calcium signals were stronger where the tips came together.
+
+29
+00:01:48.290 --> 00:01:52.390
+Could a chemical signal nearby give the tips a direction?
+
+30
+00:01:52.960 --> 00:01:59.865
+Here is one possibility. Suppose ATP builds up in one small area outside the cells.
+
+31
+00:01:59.880 --> 00:02:02.315
+Molecules spread away from that spot.
+
+32
+00:02:02.330 --> 00:02:06.275
+A branch closer to the source can encounter more of them.
+
+33
+00:02:06.290 --> 00:02:11.635
+Enzymes outside cells can remove the last phosphate from ATP,
+
+34
+00:02:11.650 --> 00:02:13.980
+leaving ADP.
+
+35
+00:02:14.880 --> 00:02:19.615
+Microglia have a receptor called P2Y12.
+
+36
+00:02:19.630 --> 00:02:24.205
+ADP can bind in a pocket facing out of the cell.
+
+37
+00:02:24.220 --> 00:02:27.085
+As the pocket closes around the molecule,
+
+38
+00:02:27.100 --> 00:02:30.725
+the inner face opens to receive a G protein.
+
+39
+00:02:30.740 --> 00:02:36.905
+In separate experiments, microglia lacking this receptor still moved their branches,
+
+40
+00:02:36.920 --> 00:02:40.220
+but had trouble steering them toward an injury.
+
+41
+00:02:40.790 --> 00:02:46.475
+What happens if the signal is spread across the whole field?
+
+42
+00:02:46.490 --> 00:02:52.125
+In two more mice, the team added ATP to the fluid above the brain
+
+43
+00:02:52.140 --> 00:02:57.015
+before inserting the probe and kept it there throughout the experiment.
+
+44
+00:02:57.030 --> 00:03:01.470
+Even with stimulation, the branches almost never converged.
+
+45
+00:03:02.040 --> 00:03:05.305
+That result points to a role for chemical cues.
+
+46
+00:03:05.320 --> 00:03:09.235
+Adding ATP can affect several signaling pathways.
+
+47
+00:03:09.250 --> 00:03:13.595
+Which cells sent the signal? Which receptors picked it up?
+
+48
+00:03:13.610 --> 00:03:15.825
+Those questions are still open.
+
+49
+00:03:15.840 --> 00:03:19.015
+What the microscope caught was a change in direction.
+
+50
+00:03:19.030 --> 00:03:22.970
+Separate cells reached toward the same small patch of brain.
