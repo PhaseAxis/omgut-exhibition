@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:04.955
+Two tiny tags sit side by side on a piece of DNA.
+
+2
+00:00:04.970 --> 00:00:07.035
+They take turns lighting up.
+
+3
+00:00:07.050 --> 00:00:11.965
+After hundreds of flashes, we still see one fuzzy cluster.
+
+4
+00:00:11.980 --> 00:00:16.220
+How could we find both positions inside that one blur?
+
+5
+00:00:17.120 --> 00:00:21.155
+Follow a short strand of DNA carrying a fluorescent dye.
+
+6
+00:00:21.170 --> 00:00:24.995
+Free in solution, it moves too fast to leave a clear spot.
+
+7
+00:00:25.010 --> 00:00:28.615
+Then it finds a matching sequence on the surface.
+
+8
+00:00:28.630 --> 00:00:33.000
+The bases pair up. The dye lingers long enough to be seen.
+
+9
+00:00:33.570 --> 00:00:37.075
+The camera spreads that light over many pixels.
+
+10
+00:00:37.090 --> 00:00:40.695
+From the pattern, we estimate the center of the spot.
+
+11
+00:00:40.710 --> 00:00:44.645
+The short strand comes loose. Another takes its place.
+
+12
+00:00:44.660 --> 00:00:47.045
+Each visit gives us another estimate.
+
+13
+00:00:47.060 --> 00:00:50.810
+That's the idea behind DNA-PAINT.
+
+14
+00:00:51.710 --> 00:00:54.935
+Now give both neighbors the same address.
+
+15
+00:00:54.950 --> 00:00:57.475
+A flash could come from either one.
+
+16
+00:00:57.490 --> 00:01:01.435
+Plot all the estimates together and the two clouds overlap.
+
+17
+00:01:01.450 --> 00:01:05.900
+Their shared center could land right between the tags.
+
+18
+00:01:06.470 --> 00:01:11.795
+A technique called RESI keeps the two sets of visits separate.
+
+19
+00:01:11.810 --> 00:01:15.735
+Give the neighbors different DNA addresses.
+
+20
+00:01:15.750 --> 00:01:20.805
+In the first round, supply probes that match the first address.
+
+21
+00:01:20.820 --> 00:01:25.260
+Now we know which neighbor made each spot in this pair.
+
+22
+00:01:26.160 --> 00:01:28.035
+Wash those probes away.
+
+23
+00:01:28.050 --> 00:01:30.895
+Switch to probes that match the other address.
+
+24
+00:01:30.910 --> 00:01:33.535
+The dye can stay exactly the same.
+
+25
+00:01:33.550 --> 00:01:36.825
+Here the colors keep track of the rounds.
+
+26
+00:01:36.840 --> 00:01:41.410
+Even where the clouds overlap, each point keeps its identity.
+
+27
+00:01:41.980 --> 00:01:45.905
+There's a catch. The sample can shift between rounds.
+
+28
+00:01:45.920 --> 00:01:49.695
+Look at the reference marks that were recorded both times.
+
+29
+00:01:49.710 --> 00:01:53.645
+Slide and turn the second map until those marks line up.
+
+30
+00:01:53.660 --> 00:01:58.240
+Now any gap between the centers is much easier to interpret.
+
+31
+00:01:59.140 --> 00:02:02.265
+Average the positions for each address separately.
+
+32
+00:02:02.280 --> 00:02:04.585
+Random errors tend to cancel.
+
+33
+00:02:04.600 --> 00:02:07.525
+With four times as many independent measurements,
+
+34
+00:02:07.540 --> 00:02:10.265
+the uncertainty in each mean falls by half.
+
+35
+00:02:10.280 --> 00:02:13.040
+A consistent offset would stay.
+
+36
+00:02:13.610 --> 00:02:16.365
+How close can two addresses be?
+
+37
+00:02:16.380 --> 00:02:21.105
+Researchers built a flat DNA tile with six pairs of tags.
+
+38
+00:02:21.120 --> 00:02:25.345
+Within each pair, the attachment sites were one base apart.
+
+39
+00:02:25.360 --> 00:02:28.865
+Ordinary DNA-PAINT picked out six clusters.
+
+40
+00:02:28.880 --> 00:02:32.530
+RESI separated the two neighbors inside each cluster.
+
+41
+00:02:33.100 --> 00:02:35.245
+For one pair, the measured distance was about
+
+42
+00:02:35.260 --> 00:02:37.845
+0.85 nanometers.
+
+43
+00:02:37.860 --> 00:02:40.945
+That's a distance between two estimated positions.
+
+44
+00:02:40.960 --> 00:02:43.645
+Each flash still makes a broad spot.
+
+45
+00:02:43.660 --> 00:02:47.520
+What changed was knowing which flashes belong together.
