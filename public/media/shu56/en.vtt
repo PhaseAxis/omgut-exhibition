@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:04.525
+A tiny piece of protein settles into a groove.
+
+2
+00:00:04.540 --> 00:00:07.385
+A much larger protein lets go.
+
+3
+00:00:07.400 --> 00:00:13.260
+How can something so small loosen a grip that reaches underneath the groove?
+
+4
+00:00:14.160 --> 00:00:17.715
+The blue molecule is MHC class I.
+
+5
+00:00:17.730 --> 00:00:22.345
+At the cell surface, it displays a short protein fragment called a peptide.
+
+6
+00:00:22.360 --> 00:00:24.995
+A T cell can inspect the pair.
+
+7
+00:00:25.010 --> 00:00:28.305
+That display starts taking shape inside the cell,
+
+8
+00:00:28.320 --> 00:00:32.120
+where different peptides can try the same groove.
+
+9
+00:00:32.690 --> 00:00:37.465
+Here is one helper, called TAPBPR.
+
+10
+00:00:37.480 --> 00:00:41.885
+It binds along the side of the blue molecule and reaches underneath.
+
+11
+00:00:41.900 --> 00:00:46.305
+With the helper attached, one end of the groove opens wider.
+
+12
+00:00:46.320 --> 00:00:48.515
+Watch the wall beside the helper.
+
+13
+00:00:48.530 --> 00:00:54.030
+A peptide can settle between the walls while the helper is still there.
+
+14
+00:00:54.930 --> 00:00:57.385
+Two things can happen next.
+
+15
+00:00:57.400 --> 00:01:00.485
+A loosely held peptide can slip away.
+
+16
+00:01:00.500 --> 00:01:04.245
+The helper stays, and another peptide gets a chance.
+
+17
+00:01:04.260 --> 00:01:08.685
+If the peptide holds on, the groove can close more snugly around it.
+
+18
+00:01:08.700 --> 00:01:11.780
+That change weakens the grip of the helper.
+
+19
+00:01:12.350 --> 00:01:15.075
+Look at the very end of the peptide.
+
+20
+00:01:15.090 --> 00:01:19.625
+A side chain in the groove can turn between two partners.
+
+21
+00:01:19.640 --> 00:01:23.995
+In one crystal structure, it points toward the helper.
+
+22
+00:01:24.010 --> 00:01:27.465
+In another, it reaches toward the peptide tip.
+
+23
+00:01:27.480 --> 00:01:32.210
+The structures give us two snapshots. The motion is a model.
+
+24
+00:01:33.110 --> 00:01:37.255
+But what if the helper has to leave before a peptide can enter?
+
+25
+00:01:37.270 --> 00:01:42.865
+To tell those stories apart, researchers tracked carbon atoms in a peptide.
+
+26
+00:01:42.880 --> 00:01:46.835
+They used nuclear magnetic resonance, or NMR.
+
+27
+00:01:46.850 --> 00:01:51.640
+The local surroundings of an atom affect where its signal appears.
+
+28
+00:01:52.210 --> 00:01:54.985
+A free peptide gives one pattern.
+
+29
+00:01:55.000 --> 00:01:59.715
+A peptide held in the groove without the helper gives another.
+
+30
+00:01:59.730 --> 00:02:02.775
+With the helper present, the team saw a third pattern.
+
+31
+00:02:02.790 --> 00:02:06.585
+It was close to the bound pattern, with small shifts.
+
+32
+00:02:06.600 --> 00:02:10.680
+That supports a state with all three partners together.
+
+33
+00:02:11.580 --> 00:02:16.925
+Does the peptide make the helper let go faster?
+
+34
+00:02:16.940 --> 00:02:20.805
+This time the team fixed the helper to a sensor.
+
+35
+00:02:20.820 --> 00:02:23.865
+It caught the blue molecule from solution.
+
+36
+00:02:23.880 --> 00:02:28.055
+Reflected light reveals changes close to the surface.
+
+37
+00:02:28.070 --> 00:02:32.010
+When the blue molecule comes off, the signal falls.
+
+38
+00:02:32.580 --> 00:02:36.655
+With no peptide added, the signal fell very slowly.
+
+39
+00:02:36.670 --> 00:02:40.605
+A peptide that fit well made it drop much faster.
+
+40
+00:02:40.620 --> 00:02:43.835
+A more weakly bound peptide had a smaller effect.
+
+41
+00:02:43.850 --> 00:02:46.545
+Here the helper stays on the chip.
+
+42
+00:02:46.560 --> 00:02:50.340
+The blue molecule leaves with its peptide.
+
+43
+00:02:50.910 --> 00:02:54.735
+Which partner leaves can change what a cell displays.
+
+44
+00:02:54.750 --> 00:02:57.745
+The peptide can enter while the helper is there.
+
+45
+00:02:57.760 --> 00:03:00.525
+A good fit then favors separation.
+
+46
+00:03:00.540 --> 00:03:04.485
+That gives a stable pair a better chance to reach the cell surface,
+
+47
+00:03:04.500 --> 00:03:07.200
+where a T cell can read the result.
