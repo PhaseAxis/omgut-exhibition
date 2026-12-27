@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Antibodies Guide Phagocytosis · PhaseAxis</title>
+<meta name="description" content="Two macrophages catch their targets. Only one cup keeps advancing. Follow the binding of receptors, the growth of actin and the dents a moving cup leaves in a soft particle.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/antibody-mediated-phagocytosis.html">
+<meta property="og:title" content="How Antibodies Guide Phagocytosis · PhaseAxis">
+<meta property="og:description" content="Two macrophages catch their targets. Only one cup keeps advancing. Follow the binding of receptors, the growth of actin and the dents a moving cup leaves in a soft particle.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu55/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/antibody-mediated-phagocytosis.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/antibody-mediated-phagocytosis.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/antibody-mediated-phagocytosis-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/antibody-mediated-phagocytosis.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="antibody-mediated-phagocytosis-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Immunology</div><h1>How Antibodies Guide Phagocytosis</h1>
+<p>Two macrophages catch their targets. Only one cup keeps advancing. Follow the binding of receptors, the growth of actin and the dents a moving cup leaves in a soft particle.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 55 · 3:30</strong></div>
+<div class="screen">
+<video controls data-film="shu55" playsinline preload="none" poster="media/shu55/cover-16x9.en.webp" aria-label="How Antibodies Guide Phagocytosis" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu55/2005e88ffa9872a846a945a2ad1d21d68e1f13657527b1a512958baaffed244f/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu55/en.vtt?v=6c34ee4a80ccb3ca">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu55/zh-Hans.vtt?v=6c34ee4a80ccb3ca">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu55/zh-en.vtt?v=6c34ee4a80ccb3ca">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Two cups, two outcomes</button><button type="button" data-time="13"><time datetime="PT13S">0:13</time>Where the receptor binds</button><button type="button" data-time="33"><time datetime="PT33S">0:33</time>Signals on the cytosolic side</button><button type="button" data-time="49"><time datetime="PT49S">0:49</time>How a filament limits recoil</button><button type="button" data-time="78"><time datetime="PT78S">1:18</time>Antibody distribution and uptake</button><button type="button" data-time="128"><time datetime="PT128S">2:08</time>Restoring sites for binding</button><button type="button" data-time="148"><time datetime="PT148S">2:28</time>Where a moving cup presses</button><button type="button" data-time="194"><time datetime="PT194S">3:14</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu55/2005e88ffa9872a846a945a2ad1d21d68e1f13657527b1a512958baaffed244f/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Two cups, two outcomes</a><a href="#part-2"><span>02</span>Where the receptor binds</a><a href="#part-3"><span>03</span>Signals on the cytosolic side</a><a href="#part-4"><span>04</span>How a filament limits recoil</a><a href="#part-5"><span>05</span>Antibody distribution and uptake</a><a href="#part-6"><span>06</span>Restoring sites for binding</a><a href="#part-7"><span>07</span>Where a moving cup presses</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Two cups, two outcomes</h2><p>A macrophage extends a cup of membrane around a target. Here each target is a mouse lymphocyte. Antibodies cover much of one surface and gather at one pole of the other. Both targets attach, but the cups can have different outcomes.</p></div>
+<figure><img src="media/shu55/rim.webp" loading="lazy" width="1440" height="810" alt="Two cups, two outcomes">
+<figcaption>The gold marks locate antibodies. The red bands indicate actin enrichment.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>Where the receptor binds</h2><p>An arm of IgG binds the target, leaving the Fc region accessible. A receptor in the macrophage membrane can bind that exposed region. The animation uses a human receptor structure to illustrate the contact. The mouse experiment examined the overall distribution of antibodies.</p></div>
+<figure><img src="media/shu55/grip.webp" loading="lazy" width="1440" height="810" alt="Where the receptor binds">
+<figcaption>Two human FcγRIIa receptors engage the Fc regions of neighboring IgG molecules.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Signals on the cytosolic side</h2><p>As receptors gather, kinases can phosphorylate sites on their cytosolic tails. The tandem SH2 domains of Syk can recognize two such sites. This example uses a related motif from CD3ε. Syk participates in a network that regulates actin organization. Other signaling routes also contribute to early cup formation.</p></div>
+<figure><img src="media/shu55/docking.webp" loading="lazy" width="1440" height="810" alt="Signals on the cytosolic side">
+<figcaption>Syk docking domains recognize two phosphorylated sites in a related peptide structure.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>How a filament limits recoil</h2><p>In the Brownian ratchet model, fluctuations can open a gap between a filament and the membrane. If a subunit joins the growing end, the membrane has less room to slip back. Many such events can support forward motion. Newly accessible receptors can make more contacts. The animation slows down this proposed mechanism.</p></div>
+<figure><img src="media/shu55/growth.webp" loading="lazy" width="1440" height="810" alt="How a filament limits recoil">
+<figcaption>An added subunit extends a filament past the original membrane position.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Antibody distribution and uptake</h2><p>Griffin and colleagues let surface antibodies redistribute in one sample. If the first grip alone were enough, a dense cap could work as well as a spread-out coat. More than 99% of macrophages in each group had an attached lymphocyte. The two ingestion scores were 71% and 5%. Of stained lymphocytes in the warmed sample, 85% had formed caps and 15% retained diffuse staining. The group scores average three experiments.</p></div>
+<figure><img src="media/shu55/distribution.webp" loading="lazy" width="1440" height="810" alt="Antibody distribution and uptake">
+<figcaption>Ingestion was scored by the fraction of macrophages that took up at least one lymphocyte.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Restoring sites for binding</h2><p>In a separate comparison, the team added antiserum against mouse lymphocytes. It supplied binding sites around the exposed surface. Seventy percent of macrophages ingested a target. No such uptake was observed in the matched control. The result argues against an irreversible change in the capped target. The addition also changed antibody amount and specificity.</p></div>
+<figure><img src="media/shu55/antiserum.webp" loading="lazy" width="1440" height="810" alt="Restoring sites for binding">
+<figcaption>An additional antiserum allowed many macrophages to engulf a capped target.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Where a moving cup presses</h2><p>Vorselen and colleagues imaged macrophages taking up antibody-coated gel particles. A light sheet revealed successive slices. A surface reconstructed from those images showed moving indentations near actin-rich regions. Here the model represents a particle 9 micrometers across with a Young’s modulus of 1.4 kPa. Local compression can involve several cellular structures. The first experiment tested where antibodies are needed. This experiment located deformation on a different target.</p></div>
+<figure><img src="media/shu55/dents.webp" loading="lazy" width="1440" height="810" alt="Where a moving cup presses">
+<figcaption>The dashed line marks the original contour. The indentations are enlarged for clarity.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1084/jem.144.3.788">Griffin, Griffin & Silverstein (1976) · Tables I–II, Fig. 1</a></li><li><a href="https://doi.org/10.1186/s12865-016-0143-2">Lin et al. (2016) · Fc receptor microclusters</a></li><li><a href="https://doi.org/10.1016/j.bpj.2024.01.036">Actin and Fc receptor feedback (2024)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2199061/">Syk and early cup formation</a></li><li><a href="https://doi.org/10.1016/S0006-3495(93)81035-X">Peskin, Odell & Oster (1993) · Brownian ratchet</a></li><li><a href="https://doi.org/10.7554/eLife.68627">Vorselen et al. (2021) · Figs. 1, 4 and videos 1–2</a></li><li><a href="https://www.rcsb.org/structure/3RY6">PDB 3RY6</a></li><li><a href="https://www.rcsb.org/structure/1HZH">PDB 1HZH</a></li><li><a href="https://www.rcsb.org/structure/1A81">PDB 1A81</a></li><li><a href="https://www.rcsb.org/structure/8A2R">PDB 8A2R</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="antibody-mediated-phagocytosis.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
