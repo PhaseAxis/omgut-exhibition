@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell biology · PhaseAxis</title>
+<meta name="description" content="Follow cargo across membranes, along the cytoskeleton and into the next generation of cells.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://phaseaxis.org/topic-cell-biology.html">
+<meta property="og:title" content="Cell biology · PhaseAxis">
+<meta property="og:description" content="Follow cargo across membranes, along the cytoskeleton and into the next generation of cells.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu16/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/topic-cell-biology.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/topic-cell-biology.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/topic-cell-biology-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/topic-cell-biology.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="sections.css?v=2"><link rel="stylesheet" href="topics.css?v=1"><script src="catalogue.js?v=1" defer></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#projects">Open source</a><a href="index.html#films">Films</a><a href="index.html#focus">Topics</a>
+<a href="index.html#stories" class="archive-nav">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="topic-cell-biology-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><section class="wrap topic-header">
+<a href="index.html#focus">← All topics</a>
+<h1>Cell biology</h1><p>Follow cargo across membranes, along the cytoskeleton and into the next generation of cells.</p>
+<div class="disciplines" role="navigation" aria-label="Browse by topic"><a href="topic-biophysics.html">Frontiers in biophysics</a><a aria-current="page" href="topic-cell-biology.html">Cell biology</a><a href="topic-immunology.html">Immunology</a><a href="topic-neuroscience.html">Neuroscience</a></div></section><section class="wrap focus" id="focus"><h2><span>Suggested viewing order</span>How a cell moves its cargo</h2><div class="grid count-3"><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 16</b>Cell biology</div>
+    <h3><a class="card" href="microtubule-dynamics.html">Microtubule Dynamic Instability</a></h3>
+<p class="path-note">Why do protofilaments at a growing tip suddenly curl outward and peel away? We trace the link between GTP hydrolysis and strain in the microtubule wall. Optical trapping and repair experiments reveal how disassembly can do work and how a shrinking microtubule can resume growth.</p>
+    <div class="actions"><a class="watch-link" href="microtubule-dynamics.html#watch" aria-label="Watch Microtubule Dynamic Instability · 5:31"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 5:31</a><a class="read" href="microtubule-dynamics.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="microtubule-dynamics.html#watch" aria-label="Watch Microtubule Dynamic Instability"><img loading="lazy" width="1440" height="810" src="media/shu16/peeling.webp" alt="The peeling front retreats toward the gold mark."></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 17</b>Cell biology</div>
+    <h3><a class="card" href="motor-transport.html">Bidirectional Transport Along Microtubules</a></h3>
+<p class="path-note">As an endosome slows along a microtubule, its center barely moves while its outline stretches. Comparing this deformation with force measurements on individual motors and whole endosomes tests a tug-of-war model that a reversal alone cannot establish.</p>
+    <div class="actions"><a class="watch-link" href="motor-transport.html#watch" aria-label="Watch Bidirectional Transport Along Microtubules · 8:45"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 8:45</a><a class="read" href="motor-transport.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="motor-transport.html#watch" aria-label="Watch Bidirectional Transport Along Microtubules"><img loading="lazy" width="1440" height="810" src="media/shu17/turn.webp" alt="The gold patch follows the membrane."></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 50</b>Cell biology</div>
+    <h3><a class="card" href="bidirectional-mitochondrial-transport.html">How Bidirectional Mitochondrial Transport Is Regulated</a></h3>
+<p class="path-note">A mitochondrion pauses and turns back. Follow three fluorescent labels, then remove the pulling heads of kinesin to see what dynein can do.</p>
+    <div class="actions"><a class="watch-link" href="bidirectional-mitochondrial-transport.html#watch" aria-label="Watch How Bidirectional Mitochondrial Transport Is Regulated · 3:20"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:20</a><a class="read" href="bidirectional-mitochondrial-transport.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="bidirectional-mitochondrial-transport.html#watch" aria-label="Watch How Bidirectional Mitochondrial Transport Is Regulated"><img loading="lazy" width="1440" height="810" src="media/shu50/turn.webp" alt="A mitochondrion turns back"></a>
+    </div></div></section><section class="wrap stories" id="stories"><h2><span></span>More in this topic</h2><div class="grid count-51"><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 59</b>Sensory biophysics</div>
+    <h3><a class="card" href="hair-cell-tip-link-recovery.html">Rapid Recovery of Hair Cell Tip Links</a></h3>
+
+    <div class="actions"><a class="watch-link" href="hair-cell-tip-link-recovery.html#watch" aria-label="Watch Rapid Recovery of Hair Cell Tip Links · 3:11"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:11</a><a class="read" href="hair-cell-tip-link-recovery.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="hair-cell-tip-link-recovery.html#watch" aria-label="Watch Rapid Recovery of Hair Cell Tip Links"><picture><source media="(orientation: portrait)" srcset="media/shu59/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu59/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 57</b>Cell mechanics</div>
+    <h3><a class="card" href="growth-cone-molecular-clutch.html">The Molecular Clutch in Growth Cones</a></h3>
+
+    <div class="actions"><a class="watch-link" href="growth-cone-molecular-clutch.html#watch" aria-label="Watch The Molecular Clutch in Growth Cones · 3:19"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:19</a><a class="read" href="growth-cone-molecular-clutch.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="growth-cone-molecular-clutch.html#watch" aria-label="Watch The Molecular Clutch in Growth Cones"><picture><source media="(orientation: portrait)" srcset="media/shu57/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu57/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 55</b>Immunology</div>
+    <h3><a class="card" href="antibody-mediated-phagocytosis.html">How Antibodies Guide Phagocytosis</a></h3>
+
+    <div class="actions"><a class="watch-link" href="antibody-mediated-phagocytosis.html#watch" aria-label="Watch How Antibodies Guide Phagocytosis · 3:30"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:30</a><a class="read" href="antibody-mediated-phagocytosis.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="antibody-mediated-phagocytosis.html#watch" aria-label="Watch How Antibodies Guide Phagocytosis"><picture><source media="(orientation: portrait)" srcset="media/shu55/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu55/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 54</b>Immunology</div>
+    <h3><a class="card" href="fcrn-antibody-recycling.html">How FcRn Recycles IgG Antibodies</a></h3>
+
+    <div class="actions"><a class="watch-link" href="fcrn-antibody-recycling.html#watch" aria-label="Watch How FcRn Recycles IgG Antibodies · 2:38"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:38</a><a class="read" href="fcrn-antibody-recycling.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="fcrn-antibody-recycling.html#watch" aria-label="Watch How FcRn Recycles IgG Antibodies"><picture><source media="(orientation: portrait)" srcset="media/shu54/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu54/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 51</b>Cell biology</div>
+    <h3><a class="card" href="lysosomal-chloride-proton-exchange.html">Lysosomal Chloride and Proton Exchange</a></h3>
+
+    <div class="actions"><a class="watch-link" href="lysosomal-chloride-proton-exchange.html#watch" aria-label="Watch Lysosomal Chloride and Proton Exchange · 3:18"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:18</a><a class="read" href="lysosomal-chloride-proton-exchange.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="lysosomal-chloride-proton-exchange.html#watch" aria-label="Watch Lysosomal Chloride and Proton Exchange"><picture><source media="(orientation: portrait)" srcset="media/shu51/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu51/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 49</b>Cell biology</div>
+    <h3><a class="card" href="lysosomal-acidification.html">How Lysosomes Acidify Their Interior</a></h3>
+
+    <div class="actions"><a class="watch-link" href="lysosomal-acidification.html#watch" aria-label="Watch How Lysosomes Acidify Their Interior · 2:42"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:42</a><a class="read" href="lysosomal-acidification.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="lysosomal-acidification.html#watch" aria-label="Watch How Lysosomes Acidify Their Interior"><picture><source media="(orientation: portrait)" srcset="media/shu49/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu49/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 48</b>Cell biology</div>
+    <h3><a class="card" href="mitochondrial-transport.html">Mitochondrial Transport and Docking</a></h3>
+
+    <div class="actions"><a class="watch-link" href="mitochondrial-transport.html#watch" aria-label="Watch Mitochondrial Transport and Docking · 2:54"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:54</a><a class="read" href="mitochondrial-transport.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="mitochondrial-transport.html#watch" aria-label="Watch Mitochondrial Transport and Docking"><picture><source media="(orientation: portrait)" srcset="media/shu48/cover-4x3.en.webp?v=e55e141278c7" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu48/cover-16x9.en.webp?v=65b7305eb149" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 47</b>Cell biology</div>
+    <h3><a class="card" href="autophagosome-lysosome-fusion.html">How Autophagosomes Fuse with Lysosomes</a></h3>
+
+    <div class="actions"><a class="watch-link" href="autophagosome-lysosome-fusion.html#watch" aria-label="Watch How Autophagosomes Fuse with Lysosomes · 2:58"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:58</a><a class="read" href="autophagosome-lysosome-fusion.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="autophagosome-lysosome-fusion.html#watch" aria-label="Watch How Autophagosomes Fuse with Lysosomes"><picture><source media="(orientation: portrait)" srcset="media/shu47/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu47/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 46</b>Cell biology</div>
+    <h3><a class="card" href="mitophagy.html">How Cells Remove Damaged Mitochondria</a></h3>
+
+    <div class="actions"><a class="watch-link" href="mitophagy.html#watch" aria-label="Watch How Cells Remove Damaged Mitochondria · 2:52"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:52</a><a class="read" href="mitophagy.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="mitophagy.html#watch" aria-label="Watch How Cells Remove Damaged Mitochondria"><picture><source media="(orientation: portrait)" srcset="media/shu46/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu46/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 45</b>Cell biology</div>
+    <h3><a class="card" href="mitochondrial-fusion.html">How Mitochondria Fuse</a></h3>
+
+    <div class="actions"><a class="watch-link" href="mitochondrial-fusion.html#watch" aria-label="Watch How Mitochondria Fuse · 3:07"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:07</a><a class="read" href="mitochondrial-fusion.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="mitochondrial-fusion.html#watch" aria-label="Watch How Mitochondria Fuse"><picture><source media="(orientation: portrait)" srcset="media/shu45/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu45/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 44</b>Cell biology</div>
+    <h3><a class="card" href="mitochondrial-fission.html">How Mitochondria Divide</a></h3>
+
+    <div class="actions"><a class="watch-link" href="mitochondrial-fission.html#watch" aria-label="Watch How Mitochondria Divide · 3:12"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:12</a><a class="read" href="mitochondrial-fission.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="mitochondrial-fission.html#watch" aria-label="Watch How Mitochondria Divide"><picture><source media="(orientation: portrait)" srcset="media/shu44/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu44/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 43</b>Cell biology</div>
+    <h3><a class="card" href="cytokinetic-abscission.html">How Cells Sever the Bridge During Cytokinesis</a></h3>
+
+    <div class="actions"><a class="watch-link" href="cytokinetic-abscission.html#watch" aria-label="Watch How Cells Sever the Bridge During Cytokinesis · 3:53"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:53</a><a class="read" href="cytokinetic-abscission.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="cytokinetic-abscission.html#watch" aria-label="Watch How Cells Sever the Bridge During Cytokinesis"><picture><source media="(orientation: portrait)" srcset="media/shu43/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu43/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 42</b>Cell biology</div>
+    <h3><a class="card" href="leukocyte-crossing.html">How White Blood Cells Cross the Vessel Lining</a></h3>
+
+    <div class="actions"><a class="watch-link" href="leukocyte-crossing.html#watch" aria-label="Watch How White Blood Cells Cross the Vessel Lining · 2:07"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:07</a><a class="read" href="leukocyte-crossing.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="leukocyte-crossing.html#watch" aria-label="Watch How White Blood Cells Cross the Vessel Lining"><picture><source media="(orientation: portrait)" srcset="media/shu42/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu42/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 41</b>Cell biology</div>
+    <h3><a class="card" href="sodium-channel-recovery.html">Voltage-Gated Sodium Channel Inactivation and Recovery</a></h3>
+
+    <div class="actions"><a class="watch-link" href="sodium-channel-recovery.html#watch" aria-label="Watch Voltage-Gated Sodium Channel Inactivation and Recovery · 2:07"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:07</a><a class="read" href="sodium-channel-recovery.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="sodium-channel-recovery.html#watch" aria-label="Watch Voltage-Gated Sodium Channel Inactivation and Recovery"><picture><source media="(orientation: portrait)" srcset="media/shu41/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu41/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 40</b>Cell biology</div>
+    <h3><a class="card" href="microtubule-pulling.html">How Shortening Microtubules Pull Chromosomes</a></h3>
+
+    <div class="actions"><a class="watch-link" href="microtubule-pulling.html#watch" aria-label="Watch How Shortening Microtubules Pull Chromosomes · 2:09"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:09</a><a class="read" href="microtubule-pulling.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="microtubule-pulling.html#watch" aria-label="Watch How Shortening Microtubules Pull Chromosomes"><picture><source media="(orientation: portrait)" srcset="media/shu40/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu40/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 39</b>Cell biology</div>
+    <h3><a class="card" href="autophagy.html">How Autophagy Works</a></h3>
+
+    <div class="actions"><a class="watch-link" href="autophagy.html#watch" aria-label="Watch How Autophagy Works · 1:57"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 1:57</a><a class="read" href="autophagy.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="autophagy.html#watch" aria-label="Watch How Autophagy Works"><picture><source media="(orientation: portrait)" srcset="media/shu39/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu39/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 38</b>Cell biology</div>
+    <h3><a class="card" href="g1-control.html">Four Ways Past the G1 Checkpoint</a></h3>
+
+    <div class="actions"><a class="watch-link" href="g1-control.html#watch" aria-label="Watch Four Ways Past the G1 Checkpoint · 2:33"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:33</a><a class="read" href="g1-control.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="g1-control.html#watch" aria-label="Watch Four Ways Past the G1 Checkpoint"><picture><source media="(orientation: portrait)" srcset="media/shu38/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu38/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 37</b>Cell biology</div>
+    <h3><a class="card" href="cytochrome-c.html">How the Cytochrome c Apoptosis Pathway Is Regulated</a></h3>
+
+    <div class="actions"><a class="watch-link" href="cytochrome-c.html#watch" aria-label="Watch How the Cytochrome c Apoptosis Pathway Is Regulated · 2:23"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:23</a><a class="read" href="cytochrome-c.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="cytochrome-c.html#watch" aria-label="Watch How the Cytochrome c Apoptosis Pathway Is Regulated"><picture><source media="(orientation: portrait)" srcset="media/shu37/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu37/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 36</b>Cell biology</div>
+    <h3><a class="card" href="ura3-import.html">Why Can an Import Defect Help Yeast Grow?</a></h3>
+
+    <div class="actions"><a class="watch-link" href="ura3-import.html#watch" aria-label="Watch Why Can an Import Defect Help Yeast Grow? · 2:50"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:50</a><a class="read" href="ura3-import.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="ura3-import.html#watch" aria-label="Watch Why Can an Import Defect Help Yeast Grow?"><picture><source media="(orientation: portrait)" srcset="media/shu36/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu36/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 35</b>Cell biology</div>
+    <h3><a class="card" href="microsome-timing.html">Why Do Microsomes Have to Arrive Early?</a></h3>
+
+    <div class="actions"><a class="watch-link" href="microsome-timing.html#watch" aria-label="Watch Why Do Microsomes Have to Arrive Early? · 2:44"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:44</a><a class="read" href="microsome-timing.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="microsome-timing.html#watch" aria-label="Watch Why Do Microsomes Have to Arrive Early?"><picture><source media="(orientation: portrait)" srcset="media/shu35/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu35/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 34</b>Cell biology</div>
+    <h3><a class="card" href="egf-release.html">EGF Precursor Trafficking and Proteolytic Release</a></h3>
+
+    <div class="actions"><a class="watch-link" href="egf-release.html#watch" aria-label="Watch EGF Precursor Trafficking and Proteolytic Release · 3:48"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:48</a><a class="read" href="egf-release.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="egf-release.html#watch" aria-label="Watch EGF Precursor Trafficking and Proteolytic Release"><picture><source media="(orientation: portrait)" srcset="media/shu34/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu34/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 33</b>Cell biology</div>
+    <h3><a class="card" href="meiosis.html">How Meiosis Achieves Two Divisions</a></h3>
+
+    <div class="actions"><a class="watch-link" href="meiosis.html#watch" aria-label="Watch How Meiosis Achieves Two Divisions · 2:54"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:54</a><a class="read" href="meiosis.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="meiosis.html#watch" aria-label="Watch How Meiosis Achieves Two Divisions"><picture><source media="(orientation: portrait)" srcset="media/shu33/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu33/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 32</b>Cell biology</div>
+    <h3><a class="card" href="mitotic-switch.html">The Bistable Switch of Mitotic Entry</a></h3>
+
+    <div class="actions"><a class="watch-link" href="mitotic-switch.html#watch" aria-label="Watch The Bistable Switch of Mitotic Entry · 3:32"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:32</a><a class="read" href="mitotic-switch.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="mitotic-switch.html#watch" aria-label="Watch The Bistable Switch of Mitotic Entry"><picture><source media="(orientation: portrait)" srcset="media/shu32/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu32/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 31</b>Cell biology</div>
+    <h3><a class="card" href="dna-damage-delay.html">DNA Damage Checkpoint &amp; p21 Arrest</a></h3>
+
+    <div class="actions"><a class="watch-link" href="dna-damage-delay.html#watch" aria-label="Watch DNA Damage Checkpoint &amp; p21 Arrest · 4:02"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 4:02</a><a class="read" href="dna-damage-delay.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="dna-damage-delay.html#watch" aria-label="Watch DNA Damage Checkpoint &amp; p21 Arrest"><picture><source media="(orientation: portrait)" srcset="media/shu31/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu31/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 30</b>Cell biology</div>
+    <h3><a class="card" href="cleavage-furrow-position.html">Cleavage Furrow Positioning &amp; RhoA Signaling</a></h3>
+
+    <div class="actions"><a class="watch-link" href="cleavage-furrow-position.html#watch" aria-label="Watch Cleavage Furrow Positioning &amp; RhoA Signaling · 5:09"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 5:09</a><a class="read" href="cleavage-furrow-position.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="cleavage-furrow-position.html#watch" aria-label="Watch Cleavage Furrow Positioning &amp; RhoA Signaling"><picture><source media="(orientation: portrait)" srcset="media/shu30/cover-4x3.en.webp?v=c3aa3899d7c1854c" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu30/cover-16x9.en.webp?v=21b0ea64062609eb" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 29</b>Cell biology</div>
+    <h3><a class="card" href="spindle-checkpoint.html">How the Spindle Assembly Checkpoint Works</a></h3>
+
+    <div class="actions"><a class="watch-link" href="spindle-checkpoint.html#watch" aria-label="Watch How the Spindle Assembly Checkpoint Works · 4:10"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 4:10</a><a class="read" href="spindle-checkpoint.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="spindle-checkpoint.html#watch" aria-label="Watch How the Spindle Assembly Checkpoint Works"><picture><source media="(orientation: portrait)" srcset="media/shu29/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu29/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 28</b>Cell biology</div>
+    <h3><a class="card" href="chromosome-reversal.html">Chromosome Segregation &amp; Aurora B Correction</a></h3>
+
+    <div class="actions"><a class="watch-link" href="chromosome-reversal.html#watch" aria-label="Watch Chromosome Segregation &amp; Aurora B Correction · 4:54"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 4:54</a><a class="read" href="chromosome-reversal.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="chromosome-reversal.html#watch" aria-label="Watch Chromosome Segregation &amp; Aurora B Correction"><picture><source media="(orientation: portrait)" srcset="media/shu28/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu28/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 27</b>Cell biology</div>
+    <h3><a class="card" href="dna-replication-licensing.html">DNA Replication Licensing Mechanism</a></h3>
+
+    <div class="actions"><a class="watch-link" href="dna-replication-licensing.html#watch" aria-label="Watch DNA Replication Licensing Mechanism · 4:47"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 4:47</a><a class="read" href="dna-replication-licensing.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="dna-replication-licensing.html#watch" aria-label="Watch DNA Replication Licensing Mechanism"><picture><source media="(orientation: portrait)" srcset="media/shu27/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu27/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 26</b>Cell biology</div>
+    <h3><a class="card" href="cyclin-b-mitotic-exit.html">Cyclin B Degradation &amp; Mitotic Exit</a></h3>
+
+    <div class="actions"><a class="watch-link" href="cyclin-b-mitotic-exit.html#watch" aria-label="Watch Cyclin B Degradation &amp; Mitotic Exit · 5:20"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 5:20</a><a class="read" href="cyclin-b-mitotic-exit.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="cyclin-b-mitotic-exit.html#watch" aria-label="Watch Cyclin B Degradation &amp; Mitotic Exit"><picture><source media="(orientation: portrait)" srcset="media/shu26/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu26/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 25</b>Cell biology</div>
+    <h3><a class="card" href="neutrophil-rolling.html">Neutrophil Rolling and Arrest in Blood Flow</a></h3>
+
+    <div class="actions"><a class="watch-link" href="neutrophil-rolling.html#watch" aria-label="Watch Neutrophil Rolling and Arrest in Blood Flow · 5:30"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 5:30</a><a class="read" href="neutrophil-rolling.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="neutrophil-rolling.html#watch" aria-label="Watch Neutrophil Rolling and Arrest in Blood Flow"><picture><source media="(orientation: portrait)" srcset="media/shu25/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu25/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 24</b>Cell biology</div>
+    <h3><a class="card" href="gap-junctions.html">Gap Junctions &amp; Cardiac Electrical Coupling</a></h3>
+
+    <div class="actions"><a class="watch-link" href="gap-junctions.html#watch" aria-label="Watch Gap Junctions &amp; Cardiac Electrical Coupling · 3:26"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:26</a><a class="read" href="gap-junctions.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="gap-junctions.html#watch" aria-label="Watch Gap Junctions &amp; Cardiac Electrical Coupling"><picture><source media="(orientation: portrait)" srcset="media/shu24/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu24/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 23</b>Cell biology</div>
+    <h3><a class="card" href="tight-junctions.html">Tight Junctions: Barrier &amp; Ion Selectivity</a></h3>
+
+    <div class="actions"><a class="watch-link" href="tight-junctions.html#watch" aria-label="Watch Tight Junctions: Barrier &amp; Ion Selectivity · 3:25"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:25</a><a class="read" href="tight-junctions.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="tight-junctions.html#watch" aria-label="Watch Tight Junctions: Barrier &amp; Ion Selectivity"><picture><source media="(orientation: portrait)" srcset="media/shu23/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu23/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 22</b>Cell biology</div>
+    <h3><a class="card" href="cell-cell-junctions.html">Cell–Cell Adhesion &amp; Catch Bonds</a></h3>
+
+    <div class="actions"><a class="watch-link" href="cell-cell-junctions.html#watch" aria-label="Watch Cell–Cell Adhesion &amp; Catch Bonds · 3:40"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:40</a><a class="read" href="cell-cell-junctions.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="cell-cell-junctions.html#watch" aria-label="Watch Cell–Cell Adhesion &amp; Catch Bonds"><picture><source media="(orientation: portrait)" srcset="media/shu22/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu22/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 21</b>Cell biology</div>
+    <h3><a class="card" href="cell-matrix-adhesion.html">Cell–Matrix Adhesion &amp; Traction Force</a></h3>
+
+    <div class="actions"><a class="watch-link" href="cell-matrix-adhesion.html#watch" aria-label="Watch Cell–Matrix Adhesion &amp; Traction Force · 3:18"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:18</a><a class="read" href="cell-matrix-adhesion.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="cell-matrix-adhesion.html#watch" aria-label="Watch Cell–Matrix Adhesion &amp; Traction Force"><picture><source media="(orientation: portrait)" srcset="media/shu21/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu21/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 20</b>Cell biology</div>
+    <h3><a class="card" href="nuclear-strain.html">Force Transmission to the Cell Nucleus</a></h3>
+
+    <div class="actions"><a class="watch-link" href="nuclear-strain.html#watch" aria-label="Watch Force Transmission to the Cell Nucleus · 6:46"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 6:46</a><a class="read" href="nuclear-strain.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="nuclear-strain.html#watch" aria-label="Watch Force Transmission to the Cell Nucleus"><picture><source media="(orientation: portrait)" srcset="media/shu20/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu20/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 18</b>Cell biology</div>
+    <h3><a class="card" href="cilia-beating.html">How Cilia Bend and Beat</a></h3>
+
+    <div class="actions"><a class="watch-link" href="cilia-beating.html#watch" aria-label="Watch How Cilia Bend and Beat · 7:08"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 7:08</a><a class="read" href="cilia-beating.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="cilia-beating.html#watch" aria-label="Watch How Cilia Bend and Beat"><picture><source media="(orientation: portrait)" srcset="media/shu18/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu18/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 15</b>Cell biology</div>
+    <h3><a class="card" href="myosin-v.html">How Myosin V Walks Along Actin</a></h3>
+
+    <div class="actions"><a class="watch-link" href="myosin-v.html#watch" aria-label="Watch How Myosin V Walks Along Actin · 2:43"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:43</a><a class="read" href="myosin-v.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="myosin-v.html#watch" aria-label="Watch How Myosin V Walks Along Actin"><picture><source media="(orientation: portrait)" srcset="media/shu15/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu15/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 14</b>Cell biology</div>
+    <h3><a class="card" href="muscle-contraction.html">Myosin and the Sliding Filament Mechanism</a></h3>
+
+    <div class="actions"><a class="watch-link" href="muscle-contraction.html#watch" aria-label="Watch Myosin and the Sliding Filament Mechanism · 2:46"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:46</a><a class="read" href="muscle-contraction.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="muscle-contraction.html#watch" aria-label="Watch Myosin and the Sliding Filament Mechanism"><picture><source media="(orientation: portrait)" srcset="media/shu14/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu14/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 13</b>Cell biology</div>
+    <h3><a class="card" href="actin-dynamics.html">Actin Filament Assembly &amp; Treadmilling</a></h3>
+
+    <div class="actions"><a class="watch-link" href="actin-dynamics.html#watch" aria-label="Watch Actin Filament Assembly &amp; Treadmilling · 3:36"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:36</a><a class="read" href="actin-dynamics.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="actin-dynamics.html#watch" aria-label="Watch Actin Filament Assembly &amp; Treadmilling"><picture><source media="(orientation: portrait)" srcset="media/shu13/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu13/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 12</b>Cell biology</div>
+    <h3><a class="card" href="receptor-mediated-endocytosis.html">Receptor-Mediated Endocytosis (Transferrin)</a></h3>
+
+    <div class="actions"><a class="watch-link" href="receptor-mediated-endocytosis.html#watch" aria-label="Watch Receptor-Mediated Endocytosis (Transferrin) · 3:19"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:19</a><a class="read" href="receptor-mediated-endocytosis.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="receptor-mediated-endocytosis.html#watch" aria-label="Watch Receptor-Mediated Endocytosis (Transferrin)"><picture><source media="(orientation: portrait)" srcset="media/shu12/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu12/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 11</b>Cell biology</div>
+    <h3><a class="card" href="secretory-granules.html">Secretory Granule Maturation &amp; Insulin Packing</a></h3>
+
+    <div class="actions"><a class="watch-link" href="secretory-granules.html#watch" aria-label="Watch Secretory Granule Maturation &amp; Insulin Packing · 2:55"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 2:55</a><a class="read" href="secretory-granules.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="secretory-granules.html#watch" aria-label="Watch Secretory Granule Maturation &amp; Insulin Packing"><picture><source media="(orientation: portrait)" srcset="media/shu11/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu11/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 10</b>Cell biology</div>
+    <h3><a class="card" href="lysosomal-enzyme-sorting.html">Lysosomal Enzyme Sorting (M6P Pathway)</a></h3>
+
+    <div class="actions"><a class="watch-link" href="lysosomal-enzyme-sorting.html#watch" aria-label="Watch Lysosomal Enzyme Sorting (M6P Pathway) · 3:26"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 3:26</a><a class="read" href="lysosomal-enzyme-sorting.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="lysosomal-enzyme-sorting.html#watch" aria-label="Watch Lysosomal Enzyme Sorting (M6P Pathway)"><picture><source media="(orientation: portrait)" srcset="media/shu10/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu10/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 09</b>Cell biology</div>
+    <h3><a class="card" href="vesicle-fusion.html">Vesicle Targeting and SNARE Membrane Fusion</a></h3>
+
+    <div class="actions"><a class="watch-link" href="vesicle-fusion.html#watch" aria-label="Watch Vesicle Targeting and SNARE Membrane Fusion · 5:25"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 5:25</a><a class="read" href="vesicle-fusion.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="vesicle-fusion.html#watch" aria-label="Watch Vesicle Targeting and SNARE Membrane Fusion"><picture><source media="(orientation: portrait)" srcset="media/shu09/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu09/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 08</b>Cell biology</div>
+    <h3><a class="card" href="er-export-and-retrieval.html">ER Export and KDEL Retrieval (COPII &amp; COPI)</a></h3>
+
+    <div class="actions"><a class="watch-link" href="er-export-and-retrieval.html#watch" aria-label="Watch ER Export and KDEL Retrieval (COPII &amp; COPI) · 8:16"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 8:16</a><a class="read" href="er-export-and-retrieval.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="er-export-and-retrieval.html#watch" aria-label="Watch ER Export and KDEL Retrieval (COPII &amp; COPI)"><picture><source media="(orientation: portrait)" srcset="media/shu08/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu08/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 07</b>Cell biology</div>
+    <h3><a class="card" href="mitochondrial-protein-import.html">Mitochondrial Protein Import Mechanism</a></h3>
+
+    <div class="actions"><a class="watch-link" href="mitochondrial-protein-import.html#watch" aria-label="Watch Mitochondrial Protein Import Mechanism · 11:14"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 11:14</a><a class="read" href="mitochondrial-protein-import.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="mitochondrial-protein-import.html#watch" aria-label="Watch Mitochondrial Protein Import Mechanism"><picture><source media="(orientation: portrait)" srcset="media/shu07/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu07/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 06</b>Cell biology</div>
+    <h3><a class="card" href="er-glycoprotein-quality-control.html">ER Glycoprotein Quality Control</a></h3>
+
+    <div class="actions"><a class="watch-link" href="er-glycoprotein-quality-control.html#watch" aria-label="Watch ER Glycoprotein Quality Control · 8:15"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 8:15</a><a class="read" href="er-glycoprotein-quality-control.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="er-glycoprotein-quality-control.html#watch" aria-label="Watch ER Glycoprotein Quality Control"><picture><source media="(orientation: portrait)" srcset="media/shu06/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu06/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 05</b>Cell biology</div>
+    <h3><a class="card" href="er-protein-insertion.html">ER Membrane Protein Insertion &amp; Topology</a></h3>
+
+    <div class="actions"><a class="watch-link" href="er-protein-insertion.html#watch" aria-label="Watch ER Membrane Protein Insertion &amp; Topology · 7:39"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 7:39</a><a class="read" href="er-protein-insertion.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="er-protein-insertion.html#watch" aria-label="Watch ER Membrane Protein Insertion &amp; Topology"><picture><source media="(orientation: portrait)" srcset="media/shu05/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu05/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 04</b>Cell biology</div>
+    <h3><a class="card" href="abc-transporters.html">How ABC Transporters Work</a></h3>
+
+    <div class="actions"><a class="watch-link" href="abc-transporters.html#watch" aria-label="Watch How ABC Transporters Work · 5:08"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 5:08</a><a class="read" href="abc-transporters.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="abc-transporters.html#watch" aria-label="Watch How ABC Transporters Work"><picture><source media="(orientation: portrait)" srcset="media/shu04/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu04/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 03</b>Cell biology</div>
+    <h3><a class="card" href="atp-synthase.html">How ATP Synthase Works</a></h3>
+
+    <div class="actions"><a class="watch-link" href="atp-synthase.html#watch" aria-label="Watch How ATP Synthase Works · 7:16"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 7:16</a><a class="read" href="atp-synthase.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="atp-synthase.html#watch" aria-label="Watch How ATP Synthase Works"><picture><source media="(orientation: portrait)" srcset="media/shu03/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu03/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 02</b>Cell biology</div>
+    <h3><a class="card" href="intestinal-glucose-transport.html">Intestinal Glucose Transport Mechanism</a></h3>
+
+    <div class="actions"><a class="watch-link" href="intestinal-glucose-transport.html#watch" aria-label="Watch Intestinal Glucose Transport Mechanism · 8:18"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 8:18</a><a class="read" href="intestinal-glucose-transport.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="intestinal-glucose-transport.html#watch" aria-label="Watch Intestinal Glucose Transport Mechanism"><picture><source media="(orientation: portrait)" srcset="media/shu02/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu02/cover-16x9.en.webp" alt=""></picture></a>
+    </div><div class="entry archive-item">
+    <div class="copy"><div class="category"><b>No. 01</b>Cell biology</div>
+    <h3><a class="card" href="sodium-potassium-pump.html">How the Sodium–Potassium Pump Works</a></h3>
+
+    <div class="actions"><a class="watch-link" href="sodium-potassium-pump.html#watch" aria-label="Watch How the Sodium–Potassium Pump Works · 7:33"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg><span>Watch ·</span> 7:33</a><a class="read" href="sodium-potassium-pump.html">Read article<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+    <a class="cover" href="sodium-potassium-pump.html#watch" aria-label="Watch How the Sodium–Potassium Pump Works"><picture><source media="(orientation: portrait)" srcset="media/shu01/cover-4x3.en.webp" width="1920" height="1440">
+    <img loading="lazy" width="1920" height="1080" src="media/shu01/cover-16x9.en.webp" alt=""></picture></a>
+    </div></div><a class="view-all" href="index.html#stories">See all films →</a></section></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="topic-cell-biology.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
