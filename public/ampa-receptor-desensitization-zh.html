@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMPA 受体脱敏机制 · PhaseAxis</title>
+<meta name="description" content="研究者让含谷氨酸的溶液流过细胞，持续一秒。电流猛地增大，给液还没结束，电流已经小了很多。受体怎样在握住谷氨酸的同时，把通道关上？">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/ampa-receptor-desensitization-zh.html">
+<meta property="og:title" content="AMPA 受体脱敏机制 · PhaseAxis">
+<meta property="og:description" content="研究者让含谷氨酸的溶液流过细胞，持续一秒。电流猛地增大，给液还没结束，电流已经小了很多。受体怎样在握住谷氨酸的同时，把通道关上？">
+<meta property="og:image" content="https://phaseaxis.org/media/shu69/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/ampa-receptor-desensitization-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/ampa-receptor-desensitization.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/ampa-receptor-desensitization-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/ampa-receptor-desensitization.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories" class="">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="ampa-receptor-desensitization.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">神经科学</div><h1>AMPA 受体脱敏机制</h1>
+<p>研究者让含谷氨酸的溶液流过细胞，持续一秒。电流猛地增大，给液还没结束，电流已经小了很多。受体怎样在握住谷氨酸的同时，把通道关上？</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 69 期 · 3:20</strong></div>
+<div class="screen">
+<video controls data-film="shu69" playsinline preload="none" poster="media/shu69/cover-16x9.zh-Hans.webp" aria-label="AMPA 受体脱敏机制" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu69/375040a48c9f7fda7fea0a3f9f1aabd11edf2a857088809ac7fb4e2958957c99/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu69/en.vtt?v=13f00ef971c1be60">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu69/zh-Hans.vtt?v=13f00ef971c1be60" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu69/zh-en.vtt?v=13f00ef971c1be60">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>给液期间电流就开始衰减</button><button type="button" data-time="16"><time datetime="PT16S">0:16</time>怎样量出还剩多少电流</button><button type="button" data-time="57"><time datetime="PT57S">0:57</time>把受体留在薄冰里</button><button type="button" data-time="76"><time datetime="PT76S">1:16</time>两个构象都握着四个谷氨酸</button><button type="button" data-time="93"><time datetime="PT93S">1:33</time>两瓣合拢，下缘为什么分开</button><button type="button" data-time="110"><time datetime="PT110S">1:50</time>四根螺旋怎样开门和关门</button><button type="button" data-time="146"><time datetime="PT146S">2:26</time>一定要先打开才会脱敏吗？</button><button type="button" data-time="184"><time datetime="PT184S">3:04</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu69/375040a48c9f7fda7fea0a3f9f1aabd11edf2a857088809ac7fb4e2958957c99/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>给液期间电流就开始衰减</a><a href="#part-2"><span>02</span>怎样量出还剩多少电流</a><a href="#part-3"><span>03</span>把受体留在薄冰里</a><a href="#part-4"><span>04</span>两个构象都握着四个谷氨酸</a><a href="#part-5"><span>05</span>两瓣合拢，下缘为什么分开</a><a href="#part-6"><span>06</span>四根螺旋怎样开门和关门</a><a href="#part-7"><span>07</span>一定要先打开才会脱敏吗？</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>给液期间电流就开始衰减</h2><p>图上向下代表内向电流。从曲线末端向上看，就能读出谷氨酸给到什么时候。横线还没走完，曲线就已经回到了靠近基线的位置。激活受体的分子还在，细胞的反应为什么会变弱？</p></div>
+<figure><img src="media/shu69/current.webp" loading="lazy" width="1440" height="810" alt="给液期间电流就开始衰减">
+<figcaption>上方横线长一秒，标出谷氨酸给入时间。曲线由论文图 1a 的代表性记录估读，起始阶段放慢展示。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>怎样量出还剩多少电流</h2><p>一支玻璃微管接入电压钳，把 HEK 293 细胞的膜电位维持在 −60 mV。另一支双腔管横移，让含有 3 mM 谷氨酸的液流扫过细胞。细胞表达的是带辅助亚基 TARP γ2 的 GluA2 受体。持续给入激动剂时反应减弱，叫作脱敏。光看这个电流比值，还不知道有几个口袋留着谷氨酸。</p></div>
+<figure><img src="media/shu69/clamp.webp" loading="lazy" width="1440" height="810" alt="怎样量出还剩多少电流">
+<figcaption>每个点都用同一次记录的稳态电流除以峰值电流，九个比值的平均值为 9.83%。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>把受体留在薄冰里</h2><p>另取一批纯化的受体，在 25 °C 下加入 1 mM 谷氨酸，吸去多余液体，迅速把网格浸入液态乙烷。研究者把许多颗粒的电镜图像按形状归类，找到了不同构象。动画中的分类小图由结构坐标投影得到，数量只用来示意分类。</p></div>
+<figure><img src="media/shu69/grid.webp" loading="lazy" width="1440" height="810" alt="把受体留在薄冰里">
+<figcaption>金网承载一层薄液膜。右侧用放大的受体示意网孔内液层的变化。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>两个构象都握着四个谷氨酸</h2><p>两组受体的孔道一开一关。沿膜外一侧看过去，两边都能找到四个结合着谷氨酸的口袋。这个对照告诉我们，即使受体握着激活它的分子，闸门也可以关上。</p></div>
+<figure><img src="media/shu69/sites.webp" loading="lazy" width="1440" height="810" alt="两个构象都握着四个谷氨酸">
+<figcaption>左为开放结构 11WE，右为脱敏结构 11WD。每个结构都结合了四个谷氨酸。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>两瓣合拢，下缘为什么分开</h2><p>每个口袋的两瓣围着一个谷氨酸合拢。在开门模型中，相邻口袋的上瓣仍然贴在一起。受此约束，下瓣便向两边摆开。以 S635 的 α 碳原子为标记，两对下瓣的平均间距从约 17 埃增至 31 埃。再往下，短短的肽链把下瓣连到孔道。</p></div>
+<figure><img src="media/shu69/lobes.webp" loading="lazy" width="1440" height="810" alt="两瓣合拢，下缘为什么分开">
+<figcaption>读数来自两对 S635 标记点的三维距离均值。两端结构之间的动作按模型演示。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>四根螺旋怎样开门和关门</h2><p>B、D 两根螺旋发生弯折，A、C 两根靠近上端处各松开一圈，门口便拓宽了。再看脱敏结构，上瓣之间的接触松开，两个下缘标记又只相隔约 16 埃。由结构推断，连接处的牵拉随之减弱，门螺旋重新靠拢。</p></div>
+<figure><img src="media/shu69/gate.webp" loading="lazy" width="1440" height="810" alt="四根螺旋怎样开门和关门">
+<figcaption>从两个方向看同一道闸门。左右同步的钠离子用来示意开放时可通过的空间。</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>一定要先打开才会脱敏吗？</h2><p>换用作用较弱的部分激动剂 nitrowillardiine，研究者捕捉到一种预激活构象。口袋合上了一部分，上瓣依旧相接，门仍关闭。按一种模型，这个中间态既可以走向开放，也可以走向脱敏。快照来自不同分子，谷氨酸激活时具体经过哪条路，还有待追踪。</p></div>
+<figure><img src="media/shu69/timing.webp" loading="lazy" width="1440" height="810" alt="一定要先打开才会脱敏吗？">
+<figcaption>预激活结构 11WC 结合的是部分激动剂 nitrowillardiine，门仍然关着。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1038/s41594-026-01882-9">Newton et al. · Nature Structural & Molecular Biology (2026) · Figs. 1–6</a></li><li><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13672095.1/41594_2026_1882_MOESM3_ESM.xlsx">Current measurements · Fig. 1 source data</a></li><li><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13672095.1/41594_2026_1882_MOESM4_ESM.xlsx">Lobe distances · Fig. 3 source data</a></li><li><a href="https://www.rcsb.org/structure/11VV">Resting · PDB 11VV</a></li><li><a href="https://www.rcsb.org/structure/11WE">Glutamate, open · PDB 11WE</a></li><li><a href="https://www.rcsb.org/structure/11WD">Glutamate, desensitized · PDB 11WD</a></li><li><a href="https://www.rcsb.org/structure/11WC">Nitrowillardiine, pre-active · PDB 11WC</a></li><li><a href="https://www.rcsb.org/structure/11WB">Nitrowillardiine, open · PDB 11WB</a></li><li><a href="https://www.rcsb.org/structure/11WA">Nitrowillardiine, desensitized · PDB 11WA</a></li><li><a href="https://doi.org/10.1038/s41586-025-08770-0">AMPA receptor structures at 37 °C · Nature (2025)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6754398/">Conductance in desensitized edited GluA2 receptors</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="ampa-receptor-desensitization.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
