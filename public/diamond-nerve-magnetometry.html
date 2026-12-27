@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Sensing of Nerve Impulses · PhaseAxis</title>
+<meta name="description" content="Stimulate a marine worm at the tail and the magnetic signal swings up first. Stimulate the head and it swings down first. A fixed diamond picks up the difference through the red light of nitrogen–vacancy centers.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/diamond-nerve-magnetometry.html">
+<meta property="og:title" content="Diamond Sensing of Nerve Impulses · PhaseAxis">
+<meta property="og:description" content="Stimulate a marine worm at the tail and the magnetic signal swings up first. Stimulate the head and it swings down first. A fixed diamond picks up the difference through the red light of nitrogen–vacancy centers.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu70/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/diamond-nerve-magnetometry.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/diamond-nerve-magnetometry.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/diamond-nerve-magnetometry-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/diamond-nerve-magnetometry.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="diamond-nerve-magnetometry-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Frontiers in biophysics</div><h1>Diamond Sensing of Nerve Impulses</h1>
+<p>Stimulate a marine worm at the tail and the magnetic signal swings up first. Stimulate the head and it swings down first. A fixed diamond picks up the difference through the red light of nitrogen–vacancy centers.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 70 · 3:57</strong></div>
+<div class="screen">
+<video controls data-film="shu70" playsinline preload="none" poster="media/shu70/cover-16x9.en.webp" aria-label="Diamond Sensing of Nerve Impulses" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu70/dfe917271e5b7dffae8d3a5a8a93a4b9750d66d6ff0b90d73ba90a1ed3497a70/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu70/en.vtt?v=21bfcaca171a3d6e">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu70/zh-Hans.vtt?v=21bfcaca171a3d6e">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu70/zh-en.vtt?v=21bfcaca171a3d6e">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>One diamond, two directions</button><button type="button" data-time="34"><time datetime="PT34S">0:34</time>How a voltage difference drives current</button><button type="button" data-time="86"><time datetime="PT86S">1:26</time>Green light in, red light out</button><button type="button" data-time="117"><time datetime="PT117S">1:57</time>Two ways for an NV center to relax</button><button type="button" data-time="149"><time datetime="PT149S">2:29</time>How the difference gives the sign</button><button type="button" data-time="168"><time datetime="PT168S">2:48</time>Six measured signals from three worms</button><button type="button" data-time="201"><time datetime="PT201S">3:21</time>Moving the recording contacts</button><button type="button" data-time="221"><time datetime="PT221S">3:41</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu70/dfe917271e5b7dffae8d3a5a8a93a4b9750d66d6ff0b90d73ba90a1ed3497a70/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>One diamond, two directions</a><a href="#part-2"><span>02</span>How a voltage difference drives current</a><a href="#part-3"><span>03</span>Green light in, red light out</a><a href="#part-4"><span>04</span>Two ways for an NV center to relax</a><a href="#part-5"><span>05</span>How the difference gives the sign</a><a href="#part-6"><span>06</span>Six measured signals from three worms</a><a href="#part-7"><span>07</span>Moving the recording contacts</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>One diamond, two directions</h2><p>A thin diamond rests under a marine worm, Myxicola infundibulum. A giant axon runs along the animal. A suction electrode at one end starts an action potential, a short pulse of changing voltage. Two contacts on the skin check that it traveled. The diamond below the axon senses the magnetic field generated by electric current. In the two records above, look for the first large swing beyond the small background fluctuations.</p></div>
+<figure><img src="media/shu70/directions.webp" loading="lazy" width="1440" height="810" alt="Two paired magnetic traces below the same marine worm">
+<figcaption>The same worm and sensor appear twice. The first large swing points up after a tail stimulus and down after a head stimulus.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>How a voltage difference drives current</h2><p>At one location, voltage rises and falls whichever way the impulse travels. Watch two neighboring locations instead. As a rightward impulse arrives, the point on the left rises first. Current flows rightward inside the axon. After the crest passes, the right point has the higher voltage and the current flows left. Seen from the head, current toward you makes the magnetic field curl counterclockwise. Just below the axon it points right. Reverse the stimulus and the first deflection reverses. The film uses a uniform Hodgkin–Huxley cable with constant external voltage to explain this order. The real axon tapers toward the tail.</p></div>
+<figure><img src="media/shu70/voltage.webp" loading="lazy" width="1440" height="810" alt="Voltage profile with the left point near the peak and the right point near rest">
+<figcaption>Two fixed points along a model axon. The higher voltage on the left drives current toward the right.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Green light in, red light out</h2><p>The chip was 4 mm across and half a millimeter thick. Green light at 532 nm entered from the side at a grazing angle. The beam reflected internally at the top, exciting a layer about 13 micrometers thick. An aluminum shield helped keep stray light away from the animal. The red light reaching the detector came from defects in the diamond. Each nitrogen–vacancy center pairs a nitrogen atom on a carbon site with an empty site next door.</p></div>
+<figure><img src="media/shu70/reflection.webp" loading="lazy" width="1440" height="810" alt="Green excitation reflected inside the chip and red fluorescence reaching the collector below">
+<figcaption>A shallow green beam reflects inside the diamond. The collector below receives a small cone of red fluorescence.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Two ways for an NV center to relax</h2><p>Green light lifts the center to an excited state. Some energy passes into vibrations of the diamond lattice. A direct optical return can release a red photon. From the spin projection marked +1, a detour through other states is more likely. That detour skips the red photon the detector would have collected. Microwaves that match the energy gap between the two ground spin levels move more centers into the dimmer state. Over many centers, the fluorescence dips at resonance.</p></div>
+<figure><img src="media/shu70/paths.webp" loading="lazy" width="1440" height="810" alt="NV crystal lattice with a nitrogen atom, a vacant site and two paths through the energy levels">
+<figcaption>A red-emitting transition and a detour through singlet states in the same negatively charged NV center.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>How the difference gives the sign</h2><p>A steady bias field sets the reference. For the transition shown here, a larger field projection widens the energy gap, shifting the dip to higher frequency. At the high setting the light gets dimmer. A shift the other way makes the low setting dimmer. Subtract the high reading from the low reading and the sign distinguishes the two shifts. The film enlarges the effect on a single resonance. The instrument addressed two crystal orientations and three hyperfine components, switching at 18 kHz and detecting the change in step with that switching.</p></div>
+<figure><img src="media/shu70/frequencies.webp" loading="lazy" width="1440" height="810" alt="Two fixed sample frequencies on opposite sides of a shifted fluorescence dip">
+<figcaption>A rightward shift brings the high-frequency setting closer to the dip. Its red fluorescence falls below the low-frequency reading.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Six measured signals from three worms</h2><p>Compare the two records in row F. Tail stimulation gives a peak followed by a trough. Head stimulation gives a trough followed by a peak. Rows G and H show the same reversal, even though the heights differ. These are published averages, redrawn from Figure 4 of Barry and colleagues. The curves retain the original timing and vertical scale. A single peak height would miss the most reliable clue across these pairs, the order of the swings.</p></div>
+<figure><img src="media/shu70/averages.webp" loading="lazy" width="1440" height="810" alt="Three pairs of picotesla traces with numbered peaks and troughs">
+<figcaption>Rows F, G and H are individual animals. Each curve averages 1,650 responses. The time windows differ between columns.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Moving the recording contacts</h2><p>If the skin contacts were feeding an artifact into the magnetic channel, moving them might change the signal. The reported magnetic waveform stayed the same. When the electrical check showed no successful propagation, the characteristic magnetic response was absent. Together these tests support a signal from the traveling impulse. Reading direction this way depends on a fixed orientation and calibration. The six averages do not establish single-trial direction sensing through a human skull.</p></div>
+<figure><img src="media/shu70/controls.webp" loading="lazy" width="1440" height="810" alt="Skin contacts at a second location and light collection under the stationary sensor">
+<figcaption>The recording contacts move along the skin while the diamond stays in place. The two controls show reported outcomes.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1073/pnas.1601513113">Barry et al. (2016). Optical magnetic detection of single-neuron action potentials using quantum defects in diamond. PNAS. Figures 1, 3 and 4E–F.</a></li><li><a href="https://dspace.mit.edu/entities/publication/8111232d-34af-431f-8747-dc8e6d31c524">Barry et al. (2016). Published article in the MIT Open Access collection. The six traces are redrawn from Figure 4.</a></li><li><a href="https://arxiv.org/abs/1602.01056">Barry et al. (2016). Supplementary information in the authors’ manuscript. Figures S3 and S4 and Table S2.</a></li><li><a href="https://doi.org/10.1113/jphysiol.1952.sp004764">Hodgkin and Huxley (1952). A quantitative description of membrane current and its application to conduction and excitation in nerve. The Journal of Physiology.</a></li><li><a href="https://doi.org/10.3389/fphy.2020.610868">Hernández-Gómez and Fabbri (2020). Quantum control for nanoscale spectroscopy with diamond nitrogen-vacancy centers. Frontiers in Physics, Figure 1.</a></li><li><a href="https://doi.org/10.1103/PhysRevB.97.220302">Vibrational relaxation dynamics of the nitrogen-vacancy center in diamond (2018). Physical Review B.</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="diamond-nerve-magnetometry.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
