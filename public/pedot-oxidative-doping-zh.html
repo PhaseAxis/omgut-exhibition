@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDOT 的氧化掺杂与导电机制 · PhaseAxis</title>
+<meta name="description" content="给导电塑料补进电子，电流反而变小了。沿着 PEDOT 分子链追踪空穴，再把电位扫回来，看吸光信号和电导哪个先变。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/pedot-oxidative-doping-zh.html">
+<meta property="og:title" content="PEDOT 的氧化掺杂与导电机制 · PhaseAxis">
+<meta property="og:description" content="给导电塑料补进电子，电流反而变小了。沿着 PEDOT 分子链追踪空穴，再把电位扫回来，看吸光信号和电导哪个先变。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu65/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/pedot-oxidative-doping-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/pedot-oxidative-doping.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/pedot-oxidative-doping-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/pedot-oxidative-doping.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories" class="">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="pedot-oxidative-doping.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">材料化学</div><h1>PEDOT 的氧化掺杂与导电机制</h1>
+<p>给导电塑料补进电子，电流反而变小了。沿着 PEDOT 分子链追踪空穴，再把电位扫回来，看吸光信号和电导哪个先变。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 65 期 · 3:11</strong></div>
+<div class="screen">
+<video controls data-film="shu65" playsinline preload="none" poster="media/shu65/cover-16x9.zh-Hans.webp" aria-label="PEDOT 的氧化掺杂与导电机制" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu65/cc7d4402bec852e45d3ea16c9376eb037e51dac4ddf924a6be7028fbcda1b74a/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu65/en.vtt?v=51eae426b676efa7">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu65/zh-Hans.vtt?v=51eae426b676efa7" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu65/zh-en.vtt?v=51eae426b676efa7">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>隔着空隙的两把铂梳</button><button type="button" data-time="15"><time datetime="PT15S">0:15</time>相邻的环怎样共轭</button><button type="button" data-time="50"><time datetime="PT50S">0:50</time>氧化怎样产生空穴</button><button type="button" data-time="68"><time datetime="PT68S">1:08</time>链间的电子与空穴</button><button type="button" data-time="106"><time datetime="PT106S">1:46</time>分开控制两种电压</button><button type="button" data-time="142"><time datetime="PT142S">2:22</time>回扫时，光学信号先变</button><button type="button" data-time="175"><time datetime="PT175S">2:55</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu65/cc7d4402bec852e45d3ea16c9376eb037e51dac4ddf924a6be7028fbcda1b74a/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>隔着空隙的两把铂梳</a><a href="#part-2"><span>02</span>相邻的环怎样共轭</a><a href="#part-3"><span>03</span>氧化怎样产生空穴</a><a href="#part-4"><span>04</span>链间的电子与空穴</a><a href="#part-5"><span>05</span>分开控制两种电压</a><a href="#part-6"><span>06</span>回扫时，光学信号先变</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>隔着空隙的两把铂梳</h2><p>两排铂制的细齿交错排列，中间隔着 5 微米。涂上一层 PEDOT:PSS，电流便能通过薄膜从一排流向另一排。两排之间的电压保持不变，给薄膜补进电子，电流却变小了。原先是什么在传递电荷？</p></div>
+<figure><img src="media/shu65/combs.webp" loading="lazy" width="1440" height="810" alt="隔着空隙的两把铂梳">
+<figcaption>相邻铂指间隔 5 微米。两组之间的测试电压固定在 10 毫伏。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>相邻的环怎样共轭</h2><p>PEDOT 的全名是聚（3,4-乙烯二氧噻吩）。找到画面中金色的硫原子，它和四个碳原子围成一个噻吩环。硫两旁的碳是这条链连接相邻环的位置。沿主链，相邻碳原子的 p 轨道可以侧向重叠，电子密度因而能分布到好几个环上。这种共轭结构给电荷传递创造了条件。中性链上能移动的载流子仍然很少。</p></div>
+<figure><img src="media/shu65/conjugation.webp" loading="lazy" width="1440" height="810" alt="相邻的环怎样共轭">
+<figcaption>半透明的叶瓣表示主链上部分碳原子的 p 轨道及其重叠，氢原子省略。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>氧化怎样产生空穴</h2><p>从链上移走一个电子，链就被氧化了。缺少的这份负电荷表现为可移动的正电荷，叫作空穴。电子重新分布时，一些环间碳碳键的双键特征增强，附近环内的键也跟着调整。动画借助低聚体的计算研究说明这种变化。正电荷分布多广，会受链本身和周围环境影响。</p></div>
+<figure><img src="media/shu65/hole.webp" loading="lazy" width="1440" height="810" alt="氧化怎样产生空穴">
+<figcaption>电极接受一个电子，链上留下分布在一段骨架上的正电荷。分布范围和键的变化是示意。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>链间的电子与空穴</h2><p>另一种聚合物 PSS 上的磺酸根带负电，可以平衡 PEDOT 上的正电荷。设想 B 链段给 A 链段一个电子，填补 A 上的空穴。现在缺电子的是 B，空穴就向相反的方向移动了。许多次转移可以把电荷带过整层膜。给薄膜补入电子会还原 PEDOT，减少空穴，离子分布也会随之改变。电荷实际能走哪些路，还取决于聚合物怎样排列。</p></div>
+<figure><img src="media/shu65/transfer.webp" loading="lazy" width="1440" height="810" alt="链间的电子与空穴">
+<figcaption>在这个模型中，B 把电子交给 A，正电荷转移到 B。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>分开控制两种电压</h2><p>Wieland 等人用一套电路改变工作电极相对于参比电极的电位，另一套电路把两组铂指之间的电压固定在 10 毫伏。这样就能从横向电流判断电导的变化趋势。对于质量配比 1∶2.5 的 PEDOT:PSS，他们还测了同一样品的吸收光谱。还原过程中，电导下降，中性链段在 630 纳米附近的吸收增强。</p></div>
+<figure><img src="media/shu65/circuits.webp" loading="lazy" width="1440" height="810" alt="分开控制两种电压">
+<figcaption>一套电路改变工作电极的电位，另一套在固定偏压下测电流。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>回扫时，光学信号先变</h2><p>反向扫描时，电位从 −1.40 伏升到 −1.27 伏，吸收已经明显改变。电导要到约 −0.90 伏才开始上升。光能探测到局部链段的变化，横向电流却需要电荷跨过整个间隙。两种信号错开，说明局部电子态的变化和整层膜导通可以分辨开。具体哪条路径限制了传输，还需要其他证据。</p><p>这些电位均相对于二茂铁及其氧化态。实验用含 0.1 摩尔每升六氟磷酸四丁基铵的乙腈溶液，扫速为每秒 10 毫伏。</p></div>
+<figure><img src="media/shu65/return.webp" loading="lazy" width="1440" height="810" alt="回扫时，光学信号先变">
+<figcaption>回扫时，吸收先变，电导随后才起升。表针表示趋势。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://doi.org/10.1088/2058-8585/ab76e0">Wieland et al. (2020). Conductance and spectroscopic mapping of EDOT polymer films upon electrochemical doping. Flexible and Printed Electronics. Scheme 1 and Fig. 2.</a></li><li><a href="https://doi.org/10.3390/polym16101376">Craig et al. (2024). An Electronic Structure Investigation of PEDOT with AlCl₄⁻ Anions. Polymers. Figs. 2–4.</a></li><li><a href="https://doi.org/10.1021/jacs.2c02139">Keene et al. (2022). Efficient Electronic Tunneling Governs Transport in Conducting Polymer-Insulator Blends. JACS. Figs. 1–4.</a></li><li><a href="https://doi.org/10.1038/s41563-023-01524-1">Lyu et al. (2023). Operando NMR electrochemical gating studies of ion dynamics in PEDOT:PSS. Nature Materials. Fig. 1.</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="microglia-cerebral-blood-flow-zh.html"><span>接着看</span>
+<strong>小胶质细胞调节脑血流的机制</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="pedot-oxidative-doping.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
