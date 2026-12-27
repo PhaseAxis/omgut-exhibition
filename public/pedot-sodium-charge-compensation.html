@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sodium Ions and Charge Compensation in PEDOT:PSS · PhaseAxis</title>
+<meta name="description" content="When an electron fills a hole in a conducting polymer, a negative group on the neighbouring chain remains. Follow a hydrated sodium ion into the wet film, then use two NMR measurements to find out what moved.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/pedot-sodium-charge-compensation.html">
+<meta property="og:title" content="Sodium Ions and Charge Compensation in PEDOT:PSS · PhaseAxis">
+<meta property="og:description" content="When an electron fills a hole in a conducting polymer, a negative group on the neighbouring chain remains. Follow a hydrated sodium ion into the wet film, then use two NMR measurements to find out what moved.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu66/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/pedot-sodium-charge-compensation.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/pedot-sodium-charge-compensation.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/pedot-sodium-charge-compensation-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/pedot-sodium-charge-compensation.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="pedot-sodium-charge-compensation-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Materials chemistry</div><h1>Sodium Ions and Charge Compensation in PEDOT:PSS</h1>
+<p>When an electron fills a hole in a conducting polymer, a negative group on the neighbouring chain remains. Follow a hydrated sodium ion into the wet film, then use two NMR measurements to find out what moved.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 66 · 3:09</strong></div>
+<div class="screen">
+<video controls data-film="shu66" playsinline preload="none" poster="media/shu66/cover-16x9.en.webp" aria-label="Sodium Ions and Charge Compensation in PEDOT:PSS" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu66/7e0131f41d44819e99381bcc00450af6d0c3300fbada7f4540bbffb304d90d37/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu66/en.vtt?v=e95160e95d22b9f6">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu66/zh-Hans.vtt?v=e95160e95d22b9f6">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu66/zh-en.vtt?v=e95160e95d22b9f6">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A negative group remains</button><button type="button" data-time="18"><time datetime="PT18S">0:18</time>The sulfonate on PSS</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>Sodium and its water neighbours</button><button type="button" data-time="53"><time datetime="PT53S">0:53</time>A different location or more ions?</button><button type="button" data-time="67"><time datetime="PT67S">1:07</time>One electrode inside the detector</button><button type="button" data-time="84"><time datetime="PT84S">1:24</time>What the side peaks tell us</button><button type="button" data-time="120"><time datetime="PT120S">2:00</time>Sodium uptake and stored charge</button><button type="button" data-time="173"><time datetime="PT173S">2:53</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu66/7e0131f41d44819e99381bcc00450af6d0c3300fbada7f4540bbffb304d90d37/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>A negative group remains</a><a href="#part-2"><span>02</span>The sulfonate on PSS</a><a href="#part-3"><span>03</span>Sodium and its water neighbours</a><a href="#part-4"><span>04</span>A different location or more ions?</a><a href="#part-5"><span>05</span>One electrode inside the detector</a><a href="#part-6"><span>06</span>What the side peaks tell us</a><a href="#part-7"><span>07</span>Sodium uptake and stored charge</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>A negative group remains</h2><p>A wet film of conducting plastic gains an electron through a metal contact. A positive charge on a segment of PEDOT disappears. The neighbouring polymer still carries a negative group. What can supply the missing positive charge?</p></div>
+<figure><img src="media/shu66/charge.webp" loading="lazy" width="1440" height="810" alt="A negative group remains">
+<figcaption>A metal contact supplies electrons to a film of PEDOT:PSS in salt water. Only selected groups are drawn.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>The sulfonate on PSS</h2><p>Trace the three red oxygen atoms back through the gold sulfur atom and the aromatic ring to the carbon backbone of PSS. The sulfonate stays attached to that chain. A hole on nearby PEDOT can help balance its negative charge. Reduction decreases the number of such holes.</p></div>
+<figure><img src="media/shu66/sulfonate.webp" loading="lazy" width="1440" height="810" alt="The sulfonate on PSS">
+<figcaption>A sulfur atom and three oxygens form a sulfonate. The positive charge below is spread over several rings.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Sodium and its water neighbours</h2><p>A sodium ion can enter the wet film from the solution. The oxygen end of a water molecule carries a partial negative charge and tends to face the cation. Water accompanies sodium into the polymer. Reversing the electrical drive can move sodium out again. The animation shows a possible local arrangement.</p></div>
+<figure><img src="media/shu66/hydration.webp" loading="lazy" width="1440" height="810" alt="Sodium and its water neighbours">
+<figcaption>Oxygen points towards the cation. The selected waters illustrate orientation and do not specify a hydration number.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>A different location or more ions?</h2><p>The wet film already contains sodium. If these ions spend more time in a different local environment, their spectrum may change even if the total stays constant. A second possibility is that additional sodium crosses the boundary. Distinguishing these possibilities requires a measurement of amount.</p></div>
+<figure><img src="media/shu66/alternatives.webp" loading="lazy" width="1440" height="810" alt="A different location or more ions?">
+<figcaption>The starting counts match. Only the right-hand model allows an additional ion to cross the boundary. The counts are illustrative.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>One electrode inside the detector</h2><p>Lyu and colleagues used two films matched in mass and area on gold mesh. Glass fibres soaked in 1 M sodium chloride separated the electrodes. Electrons moved through the outer circuit and ions through the wet separator. Only one electrode was in the NMR coil, along with some solution.</p></div>
+<figure><img src="media/shu66/cell.webp" loading="lazy" width="1440" height="810" alt="One electrode inside the detector">
+<figcaption>A wet glass-fibre separator connects the films. The bracket marks the region sampled by the NMR coil.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>What the side peaks tell us</h2><p>A sodium-23 spectrum of salt water shows one main peak. With the film, two side peaks appear. Rotating the same sample changes their separation while the sodium content stays constant. The researchers separated the solution signal from the three transitions assigned to sodium in the film and calibrated the integrated film signal against an external standard.</p></div>
+<figure><img src="media/shu66/rotation.webp" loading="lazy" width="1440" height="810" alt="What the side peaks tell us">
+<figcaption>The angle runs from the magnetic field to the film normal. Peak shapes and the rotation are schematic.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Sodium uptake and stored charge</h2><p>With the 0.30 mm film held at a fixed angle, a negative voltage step increased both the side peak separation and the integrated film signal. Reversing the voltage reversed the trend. Integrating the current gives the stored charge. For the reported step from 0 to −0.4 V, its magnitude corresponds to about 0.83 micromoles of electrons. In 1 M NaCl, the measured increase in sodium was close to one ion per stored electron. Hydrogen NMR separately supported water transport with the ions. These measurements describe populations and leave individual trajectories unresolved.</p></div>
+<figure><img src="media/shu66/balance.webp" loading="lazy" width="1440" height="810" alt="Sodium uptake and stored charge">
+<figcaption>The illustrated charge conversion uses the reported −0.080 C step. The sodium comparison is an average for this film and electrolyte.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1038/s41563-023-01524-1">Lyu et al. (2023). Operando NMR electrochemical gating studies of ion dynamics in PEDOT:PSS. Nature Materials 22, 746–753. Figs. 1–6.</a></li><li><a href="https://doi.org/10.1063/1.4975608">Galib et al. (2017). Revisiting the hydration structure of aqueous Na⁺. The Journal of Chemical Physics.</a></li><li><a href="https://doi.org/10.3390/polym16101376">Craig et al. (2024). An Electronic Structure Investigation of PEDOT with AlCl₄⁻ Anions. Polymers. Figs. 2–4.</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="microglia-cerebral-blood-flow.html"><span>Up next</span>
+<strong>How Microglia Regulate Cerebral Blood Flow</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="pedot-sodium-charge-compensation.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
