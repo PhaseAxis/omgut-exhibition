@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetic Tweezers and DNA Supercoiling · PhaseAxis</title>
+<meta name="description" content="Twist one end of a DNA molecule and the two beads holding it move closer. Follow the same double helix into a loop, then use a fluorescent spot to find out where the extra DNA went.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/magnetic-tweezers-dna-supercoiling.html">
+<meta property="og:title" content="Magnetic Tweezers and DNA Supercoiling · PhaseAxis">
+<meta property="og:description" content="Twist one end of a DNA molecule and the two beads holding it move closer. Follow the same double helix into a loop, then use a fluorescent spot to find out where the extra DNA went.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu63/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/magnetic-tweezers-dna-supercoiling.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/magnetic-tweezers-dna-supercoiling.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/magnetic-tweezers-dna-supercoiling-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/magnetic-tweezers-dna-supercoiling.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="magnetic-tweezers-dna-supercoiling-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Frontiers in biophysics</div><h1>Magnetic Tweezers and DNA Supercoiling</h1>
+<p>Twist one end of a DNA molecule and the two beads holding it move closer. Follow the same double helix into a loop, then use a fluorescent spot to find out where the extra DNA went.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 63 · 3:01</strong></div>
+<div class="screen">
+<video controls data-film="shu63" playsinline preload="none" poster="media/shu63/cover-16x9.en.webp" aria-label="Magnetic Tweezers and DNA Supercoiling" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu63/f988bd5adcd6340b930a8a6dcdf829075657ee66a033d5a56b0ea1cc49ad427b/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu63/en.vtt?v=9043a735eb0b18ff">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu63/zh-Hans.vtt?v=9043a735eb0b18ff">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu63/zh-en.vtt?v=9043a735eb0b18ff">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>A gap that shrinks and opens again</button><button type="button" data-time="15"><time datetime="PT15S">0:15</time>A laser holds the bead while a magnetic field turns it</button><button type="button" data-time="31"><time datetime="PT31S">0:31</time>How the tension stays nearly steady</button><button type="button" data-time="47"><time datetime="PT47S">0:47</time>Where extra turns go</button><button type="button" data-time="78"><time datetime="PT78S">1:18</time>Two arms of one double helix</button><button type="button" data-time="95"><time datetime="PT95S">1:35</time>Equal spans, different locations</button><button type="button" data-time="129"><time datetime="PT129S">2:09</time>Turning past zero</button><button type="button" data-time="165"><time datetime="PT165S">2:45</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu63/f988bd5adcd6340b930a8a6dcdf829075657ee66a033d5a56b0ea1cc49ad427b/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>A gap that shrinks and opens again</a><a href="#part-2"><span>02</span>A laser holds the bead while a magnetic field turns it</a><a href="#part-3"><span>03</span>How the tension stays nearly steady</a><a href="#part-4"><span>04</span>Where extra turns go</a><a href="#part-5"><span>05</span>Two arms of one double helix</a><a href="#part-6"><span>06</span>Equal spans, different locations</a><a href="#part-7"><span>07</span>Turning past zero</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>A gap that shrinks and opens again</h2><p>Imagine walking along the DNA from one bead to the other. At first the route follows the straight line between them. A few turns later the route takes a detour. Undo the turns, and the endpoints move apart again. The animation keeps the length along the double helix fixed so that we can see what its shape contributes.</p></div>
+<figure><img src="media/shu63/span.webp" loading="lazy" width="1440" height="810" alt="A gap that shrinks and opens again">
+<figcaption>The horizontal line measures the distance between the two attachment sites. The two beads and the DNA are drawn at different scales.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>A laser holds the bead while a magnetic field turns it</h2><p>In COMBI-Tweez, the experimenters attach each end of one DNA molecule to a bead at several points. The contacts resist free rotation. A focused laser holds the small bead near a fixed spot while a rotating magnetic field turns it. The end of the double helix turns with the bead.</p></div>
+<figure><img src="media/shu63/tweezers.webp" loading="lazy" width="1440" height="810" alt="A laser holds the bead while a magnetic field turns it">
+<figcaption>The large bead rides on the glass slide. The smaller magnetic bead turns in an optical trap. The stripe on its surface marks orientation.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>How the tension stays nearly steady</h2><p>The DNA pulls the magnetic bead away from the center of the trap. Near the center, the restoring force of the trap grows approximately in proportion to that displacement. After calibration, the instrument can use the displacement to estimate the force.</p><p>When the pull gets too strong, feedback moves the glass slide toward the trapped bead. The bead returns closer to the trap center and the tension approaches its target. The larger bead moves with the slide.</p></div>
+<figure><img src="media/shu63/feedback.webp" loading="lazy" width="1440" height="810" alt="How the tension stays nearly steady">
+<figcaption>The two vertical marks locate the bead center and trap center. The drawing enlarges their separation and slows down the feedback.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Where extra turns go</h2><p>First the two strands wind more tightly about their common axis. This additional twist stores energy. The axis can also bend and coil around itself, a change called writhe. With the endpoint directions held fixed, changes in twist and writhe together account for the imposed turns.</p><p>Bending costs energy. Shortening the span also costs work against tension. With enough extra twist, forming a loop can release enough energy to cover both costs. A separate angular optical trap experiment detected a sudden drop in extension at buckling.</p></div>
+<figure><img src="media/shu63/twist.webp" loading="lazy" width="1440" height="810" alt="Where extra turns go">
+<figcaption>The upper view follows the highlighted section of the same double helix. The number of turns in the animation is illustrative.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Two arms of one double helix</h2><p>Two sections of the same double helix now wind around one another. This branch is a plectoneme. As more of the molecule enters the branch, less of it stretches directly between the beads. That accounts for the shorter span.</p><p>The model shows one possible path. Thermal motion can change the location and shape of a real branch.</p></div>
+<figure><img src="media/shu63/branch.webp" loading="lazy" width="1440" height="810" alt="Two arms of one double helix">
+<figcaption>Follow the color up one arm, over the tip and down the other arm. Both arms are double-stranded DNA.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Equal spans, different locations</h2><p>Move the same branch along the DNA in the model. The beads alone cannot tell the two locations apart. A dye bound to the DNA provides another signal. Several stretches within one small region can send light to the same camera pixels.</p><p>In the low-force example in Figure 5e, the authors observed a bright spot and a shorter span at superhelical densities of +0.11 and +0.14. Removing the extra turns restored the span and the spot disappeared. The symbol σ expresses the change in linking number relative to its value in relaxed DNA.</p></div>
+<figure><img src="media/shu63/sites.webp" loading="lazy" width="1440" height="810" alt="Equal spans, different locations">
+<figcaption>Two possible folds give the same endpoint spacing but distinct peaks in the projected fluorescence. The strips are illustrations.</figcaption></figure></section><section class="section" id="part-7"><div class="text"><h2>Turning past zero</h2><p>In the same low-force example, underwinding to σ = −0.14 shortened the span again. A dimmer spot appeared at a different position. In Figure 5c, another molecule at 1 pN remained extended at σ = −0.28. Its image showed some local blurring without a distinct bright spot.</p><p>Both the sample and the amount of underwinding differed between these observations. The dye can also affect DNA mechanics. The spots help locate regions rich in labeled DNA. Individual crossings within a spot remain unresolved.</p></div>
+<figure><img src="media/shu63/reverse.webp" loading="lazy" width="1440" height="810" alt="Turning past zero">
+<figcaption>The upper example is under low tension. The two lower profiles illustrate another molecule at 1 pN. Brightness and blur are schematic.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1038/s41467-024-47126-6">Shepherd et al. (2024). COMBI-Tweez for single DNA molecules. Nature Communications. Figures 1, 3, 4 and 5c–e.</a></li><li><a href="https://doi.org/10.1103/PhysRevLett.100.148301">Forth et al. (2008). Buckling of single DNA molecules in an angular optical trap. Physical Review Letters.</a></li><li><a href="https://doi.org/10.1007/978-3-319-95294-9_2">Marko (2018). DNA mechanics and topology. Advances in Experimental Medicine and Biology 1092.</a></li><li><a href="https://doi.org/10.1371/journal.pgen.1008456">Verma et al. (2019). Architecture of the Escherichia coli nucleoid. PLOS Genetics. Figure 4.</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="magnetic-tweezers-dna-supercoiling.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
