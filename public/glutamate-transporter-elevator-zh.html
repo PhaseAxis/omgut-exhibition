@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谷氨酸转运蛋白家族的升降机制 · PhaseAxis</title>
+<meta name="description" content="显微镜录像第 57 秒，同一个蛋白质上有三个突起。一秒后，只有一个还在高处。跟着一颗氨基酸看结合口袋怎样换边，再从 40 次高度变化中，看看三个亚基有没有固定的轮换顺序。">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/glutamate-transporter-elevator-zh.html">
+<meta property="og:title" content="谷氨酸转运蛋白家族的升降机制 · PhaseAxis">
+<meta property="og:description" content="显微镜录像第 57 秒，同一个蛋白质上有三个突起。一秒后，只有一个还在高处。跟着一颗氨基酸看结合口袋怎样换边，再从 40 次高度变化中，看看三个亚基有没有固定的轮换顺序。">
+<meta property="og:image" content="https://phaseaxis.org/media/shu72/cover-16x9.zh-Hans.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/glutamate-transporter-elevator-zh.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/glutamate-transporter-elevator.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/glutamate-transporter-elevator-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/glutamate-transporter-elevator.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index-zh.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="主导航">
+<a class="home" href="index-zh.html">首页</a><a href="index-zh.html#focus">专题</a>
+<a href="index-zh.html#stories" class="">往期</a>
+<a href="index-zh.html#about">关于</a>
+<a class="language" href="glutamate-transporter-elevator.html?lang=en" hreflang="en" aria-label="切换至英文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">膜生物学</div><h1>谷氨酸<span>转运蛋白</span>家族的升降机制</h1>
+<p>显微镜录像第 57 秒，同一个蛋白质上有三个突起。一秒后，只有一个还在高处。跟着一颗氨基酸看结合口袋怎样换边，再从 40 次高度变化中，看看三个亚基有没有固定的轮换顺序。</p>
+<a class="byline" rel="author" href="index-zh.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>作者 · shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="观看影片">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>第 72 期 · 3:12</strong></div>
+<div class="screen">
+<video controls data-film="shu72" playsinline preload="none" poster="media/shu72/cover-16x9.zh-Hans.webp" aria-label="谷氨酸转运蛋白家族的升降机制" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu72/d04d254e78bd1a6857b7a88ff826e3e2c98aadb57897471aa757cd97a539c8b8/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu72/en.vtt?v=e6599833b48c4d1b">
+<track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/shu72/zh-Hans.vtt?v=e6599833b48c4d1b" default>
+<track kind="subtitles" label="中文 + English" srclang="mul" src="media/shu72/zh-en.vtt?v=e6599833b48c4d1b">
+</video>
+<button type="button" class="start-film" hidden aria-label="播放视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>英文旁白</span>
+<div class="caption-tools" hidden>
+<label>字幕<select class="language-pick">
+<option value="off">关</option>
+<option value="en">English</option>
+<option value="zh-Hans" selected>简体中文</option>
+<option value="mul">双语</option>
+</select></label>
+<label>字号<select class="size-pick">
+<option value="small">小</option>
+<option value="medium">中</option>
+<option value="large">大</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>章节导航</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>一秒内，三个突起只剩一个高</button><button type="button" data-time="14"><time datetime="PT14S">0:14</time>针尖怎样读出高度</button><button type="button" data-time="50"><time datetime="PT50S">0:50</time>发夹怎样盖住天冬氨酸</button><button type="button" data-time="85"><time datetime="PT85S">1:25</time>载着底物的口袋怎样换边</button><button type="button" data-time="118"><time datetime="PT118S">1:58</time>六个三聚体的 40 次记录</button><button type="button" data-time="156"><time datetime="PT156S">2:36</time>人类转运蛋白载着谷氨酸的前一段行程</button><button type="button" data-time="176"><time datetime="PT176S">2:56</time>来源</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu72/d04d254e78bd1a6857b7a88ff826e3e2c98aadb57897471aa757cd97a539c8b8/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="文章目录">
+<strong>文章目录</strong><div class="outline"><a href="#part-1"><span>01</span>一秒内，三个突起只剩一个高</a><a href="#part-2"><span>02</span>针尖怎样读出高度</a><a href="#part-3"><span>03</span>发夹怎样盖住天冬氨酸</a><a href="#part-4"><span>04</span>载着底物的口袋怎样换边</a><a href="#part-5"><span>05</span>六个三聚体的 40 次记录</a><a href="#part-6"><span>06</span>人类转运蛋白载着谷氨酸的前一段行程</a><a href="#references">参考资料</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>一秒内，三个突起只剩一个高</h2><p>古菌的 GltPh 属于谷氨酸转运蛋白家族，运输的是天冬氨酸。从膜外看，三个亚基都朝外时，可以辨认出三个突起。一旦高度降低，突起就很难与周围的表面区分开。</p></div>
+<figure><img src="media/shu72/peaks.webp" loading="lazy" width="1440" height="810" alt="一秒内，三个突起只剩一个高">
+<figcaption>高低判定取自 Ruan 等图 1B 的第 57 和 58 秒。等高线和剖面为示意。</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>针尖怎样读出高度</h2><p>高速原子力显微镜让振动的针尖沿膜外表面逐行扫描。盯住同一处，可以分出高低两个状态。论文报告的高度差为 1.85 ± 0.42 纳米。这段录像的溶液里没有加入天冬氨酸或钠，空载时结构也会运动。仅凭高度变化无法判断运过去了什么。</p></div>
+<figure><img src="media/shu72/scan.webp" loading="lazy" width="1440" height="810" alt="针尖怎样读出高度">
+<figcaption>左侧示意针尖跟随表面升降。右侧示意多条扫描线拼出的高度图。</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>发夹怎样盖住天冬氨酸</h2><p>三个亚基各自拿出一部分组成支架。紧邻支架的运输结构域里有一个结合口袋。模型从已经结合两个钠离子的状态开始。天冬氨酸从膜外进入，一段叫 HP2 的发夹盖过来。装载完成时，口袋所在的结构域结合着一个天冬氨酸和三个钠离子。结构之间的动作是一条可能的路径。</p></div>
+<figure><img src="media/shu72/loading.webp" loading="lazy" width="1440" height="810" alt="发夹怎样盖住天冬氨酸">
+<figcaption>右侧跟随深蓝色亚基的两段发夹，带加号的是钠离子。</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>载着底物的口袋怎样换边</h2><p>把支架对齐，装载好的结构域一边转动，一边向胞内滑动。朝向胞内后，口袋主体与 HP2 拉开距离，水可以再次接近结合位点，天冬氨酸得以离开。跨膜钠离子的电化学梯度可为摄取提供能量。这些结合和释放的细节需要结合结构研究来解释。</p></div>
+<figure><img src="media/shu72/elevator.webp" loading="lazy" width="1440" height="810" alt="载着底物的口袋怎样换边">
+<figcaption>左图以口袋的起始高度作参照，右图跟随同一颗底物。</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>六个三聚体的 40 次记录</h2><p>换到含钠离子和天冬氨酸的条件，研究者专门挑出已经有一个突起降低，接着又有一个降低的时刻。若沿固定方向轮转，第二次就只会落在一侧。六个三聚体的 40 次事件中，两种情况都出现了。反过来，七个三聚体另有 34 次从两个低位开始的事件，两侧先升起的次数分别为 18 和 16。记录里看不到固定的轮换顺序。</p></div>
+<figure><img src="media/shu72/neighbors.webp" loading="lazy" width="1440" height="810" alt="六个三聚体的 40 次记录">
+<figcaption>左下先低，随后左上降低 22 次，右侧降低 18 次。依图 3D 按结果分组。</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>人类转运蛋白载着谷氨酸的前一段行程</h2><p>在人类的 EAAT3 转运蛋白中，结合的底物换成了谷氨酸。研究者用经过工程改造的样本捕捉到口袋朝外和稍靠内的两个位置。这两种结构只显示行程的开头。两种蛋白质有一个共同点，氨基酸跟着结合它的口袋一起走。</p></div>
+<figure><img src="media/shu72/eaat3.webp" loading="lazy" width="1440" height="810" alt="人类转运蛋白载着谷氨酸的前一段行程">
+<figcaption>左边的古菌蛋白载着天冬氨酸从朝外转为朝内。右边的人 EAAT3 只显示谷氨酸结合后的早期位移。两段示意不能用来比较速度。</figcaption></figure></section><aside id="references"><h2>来源与延伸阅读</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5320997/">Ruan et al. · High-speed AFM, Figs. 1 and 3</a></li><li><a href="https://www.rcsb.org/structure/7AHK">GltPh · Sodium-bound outward state, 7AHK</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9171649/">Sodium binding and opening of HP2</a></li><li><a href="https://doi.org/10.1038/s41589-020-0561-6">GltPh · Outward and intermediate conformations, 6UWF and 6UWL</a></li><li><a href="https://doi.org/10.7554/eLife.58417">GltPh · Inward-facing conformations, 6X15 and 6X13</a></li><li><a href="https://doi.org/10.1038/s41467-023-38120-5">EAAT3 · Human transporter with glutamate, 8CTD and 8CTC</a></li></ul></aside><button class="support" type="button" aria-haspopup="dialog" aria-controls="wechat">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12.4C-2 6.5 6.4-.9 12 5.5c5.6-6.4 14 1 8.5 6.9Z"/></svg>支持创作</button></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump-zh.html"><span>接着看</span>
+<strong>钠钾泵工作原理</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><dialog id="wechat" aria-labelledby="support-title">
+<div><form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<h2 id="support-title">微信支持 shukaiCAO</h2>
+<p>谢谢你支持我制作下一期科普动画。</p>
+<img src="wechat-pay.jpg" width="1259" height="1714" loading="lazy" alt="shukaiCAO 的微信支付收款码">
+<a href="wechat-pay.jpg" download>保存收款码</a></div></dialog>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>语言与隐私</summary>
+<div><p>自动选择语言时，浏览器会向 <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a> 查询地区代码。GeoJS 会看到你的公网 IP。查询失败时采用浏览器语言。手动选择的语言保存在当前浏览器。</p>
+<p>我们使用 Cloudflare Web Analytics 统计网站访问量。每次播放会记录独立的随机编号、日期、期号、页面语言、观看时长和观看比例。编号不跨播放复用。</p>
+<a class="auto-language" href="glutamate-transporter-elevator.html?lang=auto">恢复自动选择语言</a></div>
+</details>
+<a href="#top">回到顶部<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>

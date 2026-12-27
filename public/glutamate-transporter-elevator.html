@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Elevator Mechanism of Glutamate Transporters · PhaseAxis</title>
+<meta name="description" content="At 57 seconds, a microscope picks up three peaks on one protein. A second later, only one remains high. Follow an amino acid across the membrane, then see what 40 changes in height reveal about the order in which the three parts move.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/glutamate-transporter-elevator.html">
+<meta property="og:title" content="The Elevator Mechanism of Glutamate Transporters · PhaseAxis">
+<meta property="og:description" content="At 57 seconds, a microscope picks up three peaks on one protein. A second later, only one remains high. Follow an amino acid across the membrane, then see what 40 changes in height reveal about the order in which the three parts move.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu72/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/glutamate-transporter-elevator.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/glutamate-transporter-elevator.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/glutamate-transporter-elevator-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/glutamate-transporter-elevator.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="glutamate-transporter-elevator-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Membrane Biology</div><h1>The Elevator Mechanism of Glutamate Transporters</h1>
+<p>At 57 seconds, a microscope picks up three peaks on one protein. A second later, only one remains high. Follow an amino acid across the membrane, then see what 40 changes in height reveal about the order in which the three parts move.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 72 · 3:12</strong></div>
+<div class="screen">
+<video controls data-film="shu72" playsinline preload="none" poster="media/shu72/cover-16x9.en.webp" aria-label="The Elevator Mechanism of Glutamate Transporters" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu72/d04d254e78bd1a6857b7a88ff826e3e2c98aadb57897471aa757cd97a539c8b8/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu72/en.vtt?v=e6599833b48c4d1b">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu72/zh-Hans.vtt?v=e6599833b48c4d1b">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu72/zh-en.vtt?v=e6599833b48c4d1b">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Three peaks, one second apart</button><button type="button" data-time="14"><time datetime="PT14S">0:14</time>How the microscope measures height</button><button type="button" data-time="50"><time datetime="PT50S">0:50</time>A gate closes over aspartate</button><button type="button" data-time="85"><time datetime="PT85S">1:25</time>The loaded pocket changes sides</button><button type="button" data-time="118"><time datetime="PT118S">1:58</time>Does a particular neighbor move next?</button><button type="button" data-time="156"><time datetime="PT156S">2:36</time>The first part of the human transporter’s journey</button><button type="button" data-time="176"><time datetime="PT176S">2:56</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu72/d04d254e78bd1a6857b7a88ff826e3e2c98aadb57897471aa757cd97a539c8b8/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Three peaks, one second apart</a><a href="#part-2"><span>02</span>How the microscope measures height</a><a href="#part-3"><span>03</span>A gate closes over aspartate</a><a href="#part-4"><span>04</span>The loaded pocket changes sides</a><a href="#part-5"><span>05</span>Does a particular neighbor move next?</a><a href="#part-6"><span>06</span>The first part of the human transporter’s journey</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Three peaks, one second apart</h2><p>The membrane protein GltPh belongs to the glutamate transporter family. This archaeal protein carries aspartate. From outside the membrane, three peaks are visible when all three subunits face out. A lower peak can be hard to distinguish from the rest of the surface.</p></div>
+<figure><img src="media/shu72/peaks.webp" loading="lazy" width="1440" height="810" alt="Three peaks, one second apart">
+<figcaption>The 57 s and 58 s assignments follow Ruan et al., Fig. 1B. The contours and profiles are schematic.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>How the microscope measures height</h2><p>High-speed atomic force microscopy follows the outer surface with a vibrating tip. At one site the protein switches between two heights. The separation across the recording was 1.85 ± 0.42 nm. In this experiment there was no added aspartate or sodium. A height change alone cannot identify cargo crossing the membrane.</p></div>
+<figure><img src="media/shu72/scan.webp" loading="lazy" width="1440" height="810" alt="How the microscope measures height">
+<figcaption>A vibrating probe follows the surface. The height map combines many scan lines.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>A gate closes over aspartate</h2><p>Each subunit contributes to a shared scaffold. The neighboring transport domain contains the binding pocket. The model starts with two sodium ions bound. Aspartate enters from outside and a hairpin called HP2 closes over it. The loaded domain carries one aspartate and three sodium ions. The animation illustrates one possible path between structures.</p></div>
+<figure><img src="media/shu72/loading.webp" loading="lazy" width="1440" height="810" alt="A gate closes over aspartate">
+<figcaption>The right view follows two hairpins in the dark blue subunit. Small plus signs mark sodium ions.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>The loaded pocket changes sides</h2><p>With the scaffold aligned, the loaded domain turns and slides toward the cytoplasm. In inward-facing structures, the pocket can separate from HP2, giving water access to the site and allowing aspartate to escape. The sodium electrochemical gradient can supply energy for uptake. The height movie alone cannot resolve any of these binding steps.</p></div>
+<figure><img src="media/shu72/elevator.webp" loading="lazy" width="1440" height="810" alt="The loaded pocket changes sides">
+<figcaption>The mark at left tracks the pocket relative to its starting height. The detail at right follows the same cargo.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Does a particular neighbor move next?</h2><p>With sodium and aspartate present, the researchers looked for cases where a second peak dropped. A fixed rotation would always pick the same side. Both sides occurred in 40 events from six trimers. In a separate set of 34 events from seven trimers, one of two low peaks rose first in 18 cases and the other in 16. The recordings reveal no fixed order.</p></div>
+<figure><img src="media/shu72/neighbors.webp" loading="lazy" width="1440" height="810" alt="Does a particular neighbor move next?">
+<figcaption>One peak starts low. The next drop occurred at the upper left 22 times and on the right 18 times. Grouped by outcome, as in Fig. 3D.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>The first part of the human transporter’s journey</h2><p>The human transporter binds glutamate. Two structures of an engineered EAAT3 construct capture the loaded pocket at the outer side and a little farther in. They show the start of the journey. The common feature is that the amino acid moves with the pocket that binds it.</p></div>
+<figure><img src="media/shu72/eaat3.webp" loading="lazy" width="1440" height="810" alt="The first part of the human transporter’s journey">
+<figcaption>The full loaded shift in GltPh at left and the early part in human EAAT3 at right. The two animations share no kinetic scale.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5320997/">Ruan et al. · High-speed AFM, Figs. 1 and 3</a></li><li><a href="https://www.rcsb.org/structure/7AHK">GltPh · Sodium-bound outward state, 7AHK</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9171649/">Sodium binding and opening of HP2</a></li><li><a href="https://doi.org/10.1038/s41589-020-0561-6">GltPh · Outward and intermediate conformations, 6UWF and 6UWL</a></li><li><a href="https://doi.org/10.7554/eLife.58417">GltPh · Inward-facing conformations, 6X15 and 6X13</a></li><li><a href="https://doi.org/10.1038/s41467-023-38120-5">EAAT3 · Human transporter with glutamate, 8CTD and 8CTC</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="glutamate-transporter-elevator.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
