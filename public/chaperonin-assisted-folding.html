@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Chaperonins Help Proteins Fold · PhaseAxis</title>
+<meta name="description" content="Unfold a mature green fluorescent protein and its glow disappears. Can the light return before the lid opens? Follow the chain into GroEL, then see how a column of porous beads separates two possible answers.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/chaperonin-assisted-folding.html">
+<meta property="og:title" content="How Chaperonins Help Proteins Fold · PhaseAxis">
+<meta property="og:description" content="Unfold a mature green fluorescent protein and its glow disappears. Can the light return before the lid opens? Follow the chain into GroEL, then see how a column of porous beads separates two possible answers.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu98/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/chaperonin-assisted-folding.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/chaperonin-assisted-folding.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/chaperonin-assisted-folding-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/chaperonin-assisted-folding.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="chaperonin-assisted-folding-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>How Chaperonins Help Proteins Fold</h1>
+<p>Unfold a mature green fluorescent protein and its glow disappears. Can the light return before the lid opens? Follow the chain into GroEL, then see how a column of porous beads separates two possible answers.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 98 · 2:48</strong></div>
+<div class="screen">
+<video controls data-film="shu98" playsinline preload="none" poster="media/shu98/cover-16x9.en.webp" aria-label="How Chaperonins Help Proteins Fold" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu98/b6ee9018f62cd93422c5e7bf1bf14dab1ffb518224525ca0c35691de64d9d6fa/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu98/en.vtt?v=8dc82ba3fdf68b46">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu98/zh-Hans.vtt?v=8dc82ba3fdf68b46">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu98/zh-en.vtt?v=8dc82ba3fdf68b46">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>GFP loses its glow</button><button type="button" data-time="17"><time datetime="PT17S">0:17</time>GroEL grips the chain</button><button type="button" data-time="36"><time datetime="PT36S">0:36</time>GroES closes the chamber</button><button type="button" data-time="65"><time datetime="PT65S">1:05</time>Keeping the lid on</button><button type="button" data-time="90"><time datetime="PT90S">1:30</time>Separating the glowing fractions</button><button type="button" data-time="127"><time datetime="PT127S">2:07</time>Release from the double ring</button><button type="button" data-time="152"><time datetime="PT152S">2:32</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu98/b6ee9018f62cd93422c5e7bf1bf14dab1ffb518224525ca0c35691de64d9d6fa/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>Why use a fluorescent protein?</a><a href="#part-2"><span>02</span>A temporary grip</a><a href="#part-3"><span>03</span>Space under a lid</a><a href="#part-4"><span>04</span>A lid that stays on</a><a href="#part-5"><span>05</span>Where did recovery occur?</a><a href="#part-6"><span>06</span>A timer for release</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>Why use a fluorescent protein?</h2><p>GFP already has a mature chromophore. Unfolding disturbs its surroundings and quenches fluorescence. When those surroundings recover, the signal can come back.</p></div>
+<figure><img src="media/shu98/gfp.webp" loading="lazy" width="1440" height="810" alt="A mature GFP molecule">
+<figcaption>Green marks detectable fluorescence under excitation.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>A temporary grip</h2><p>Seven subunits form each GroEL ring. Exposed hydrophobic segments can bind several apical domains. ATP binding near the base changes how the upper domains face the cavity.</p></div>
+<figure><img src="media/shu98/grip.webp" loading="lazy" width="1440" height="810" alt="Contact at the rim">
+<figcaption>The red chain touches gold sites on the upper ring. The front is cut away.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Space under a lid</h2><p>Flexible loops on GroES engage the rising apical domains. Their rotation releases the original grip. The larger chamber keeps other chains away. The model uses several structural snapshots. Studies with Rubisco and MetK inform the mechanism, but the exact GFP route remains unknown.</p></div>
+<figure><img src="media/shu98/closed.webp" loading="lazy" width="1440" height="810" alt="One route to a folded barrel">
+<figcaption>The lid stays on. The path between conformations is illustrative.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>A lid that stays on</h2><p>Weissman and colleagues used SR1, a single-ring variant that lacks the partner ring involved in lid release. GFP fluorescence returned both with and without GroES. The position of the recovered protein was still an open question.</p></div>
+<figure><img src="media/shu98/paired.webp" loading="lazy" width="1440" height="810" alt="Recovery in two samples">
+<figcaption>The two examples illustrate why total brightness alone cannot locate the protein.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Where did recovery occur?</h2><p>Free GFP explores more pores and elutes later. Without GroES, recovered GFP was free. With GroES, about 60% of the recovered fluorescence at 45 minutes eluted with SR1. Native GFP binds poorly, making recapture unlikely. The result supports recovery inside the chamber for part of the population.</p></div>
+<figure><img src="media/shu98/fractions.webp" loading="lazy" width="1440" height="810" alt="Earlier and later fractions">
+<figcaption>At 45 minutes, about 60% of the recovered signal in the capped sample eluted with SR1.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>A timer for release</h2><p>In one single-lid cycle, ATP hydrolysis in the capped ring primes release. ATP binding to the other ring can trigger lid loss. A protein that still needs help may go through another round. Double-capped complexes also occur.</p></div>
+<figure><img src="media/shu98/release.webp" loading="lazy" width="1440" height="810" alt="An open exit">
+<figcaption>The chain can leave through the end that originally captured it.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1016/S0092-8674(00)81293-3">Weissman et al. · Cell (1996) · Figs. 4–5</a></li><li><a href="https://doi.org/10.1074/jbc.272.19.12468">Makino et al. · JBC (1997) · Figs. 1–2</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/22445172/">Clare et al. · Cell (2012) · Fig. 4</a></li><li><a href="https://doi.org/10.1073/pnas.2308933120">Gardner et al. · PNAS (2023) · Figs. 1–5</a></li><li><a href="https://doi.org/10.1038/s41586-024-07843-w">Wagner et al. · Nature (2024) · Figs. 2–5</a></li><li><a href="https://doi.org/10.1038/42047">Rye et al. · Nature (1997)</a></li><li><a href="https://www.rcsb.org/structure/1OEL">RCSB PDB · 1OEL</a></li><li><a href="https://www.rcsb.org/structure/4AAQ">RCSB PDB · 4AAQ</a></li><li><a href="https://www.rcsb.org/structure/4AAR">RCSB PDB · 4AAR</a></li><li><a href="https://www.rcsb.org/structure/4AAS">RCSB PDB · 4AAS</a></li><li><a href="https://www.rcsb.org/structure/1AON">RCSB PDB · 1AON</a></li><li><a href="https://www.rcsb.org/structure/1GFL">RCSB PDB · 1GFL</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="chaperonin-assisted-folding.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
