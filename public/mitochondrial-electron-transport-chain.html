@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-Js8JOlYv0hZkqMP0vwS+8MZUjNsrx3sd8Stwi+kEuNM=' https://static.cloudflareinsights.com/beacon.min.js; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' https://media.phaseaxis.org; connect-src 'self' https://get.geojs.io/v1/ip/country https://phaseaxis-plays.phaseaxis.workers.dev/v1 https://cloudflareinsights.com/cdn-cgi/rum">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Four Complexes of the Mitochondrial Electron Transport Chain · PhaseAxis</title>
+<meta name="description" content="Rotenone blocks complex I. Oxygen consumption falls, then rebounds when succinate arrives. Follow two routes into the same pool of coenzyme Q and see why they move different numbers of protons.">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="author" content="shukaiCAO">
+<meta property="og:site_name" content="PhaseAxis">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phaseaxis.org/mitochondrial-electron-transport-chain.html">
+<meta property="og:title" content="The Four Complexes of the Mitochondrial Electron Transport Chain · PhaseAxis">
+<meta property="og:description" content="Rotenone blocks complex I. Oxygen consumption falls, then rebounds when succinate arrives. Follow two routes into the same pool of coenzyme Q and see why they move different numbers of protons.">
+<meta property="og:image" content="https://phaseaxis.org/media/shu87/cover-16x9.en.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://phaseaxis.org/mitochondrial-electron-transport-chain.html">
+<link rel="alternate" hreflang="en" href="https://phaseaxis.org/mitochondrial-electron-transport-chain.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaseaxis.org/mitochondrial-electron-transport-chain-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://phaseaxis.org/mitochondrial-electron-transport-chain.html">
+<link rel="stylesheet" href="journal.css?v=6">
+<link rel="stylesheet" href="episode.css?v=8"><script defer src="figure-viewer.js?v=1"></script><script defer src="contents.js?v=1"></script>
+<script>// Emitted in the head of every page by build.py.
+(() => {
+  const url = new URL(location.href);
+  const current = document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+  const request = url.searchParams.get('lang');
+  const key = 'phaseaxis.language';
+  const cacheKey = 'phaseaxis.autoLanguage';
+  const valid = value => value === 'en' || value === 'zh';
+  const manual = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const page = language => new URL(document.querySelector(
+    'link[hreflang="' + (language === 'zh' ? 'zh-Hans' : 'en') + '"]'
+  ).href);
+  const target = (language, preference) => {
+    const next = new URL(location.href);
+    next.pathname = page(language).pathname;
+    if (preference) next.searchParams.set('lang', preference);
+    else next.searchParams.delete('lang');
+    return next;
+  };
+  const clean = () => {
+    const next = new URL(location.href);
+    next.searchParams.delete('lang');
+    history.replaceState(history.state, '', next);
+  };
+  let keepParam = false;
+  let interacted = false;
+  const stop = () => { interacted = true; };
+  for (const type of ['pointerdown', 'keydown', 'play', 'wheel']) {
+    document.addEventListener(type, stop, {once:true, capture:true, passive:true});
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('wechat');
+    if (!dialog) return;
+    document.querySelector('.support').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }, {once:true});
+  function setLinks() {
+    const toggle = document.querySelector('.language');
+    const auto = document.querySelector('.auto-language');
+    const other = current === 'zh' ? 'en' : 'zh';
+    toggle.href = target(other, other);
+    auto.href = target('en', 'auto');
+    // When storage is blocked, preserve an explicit selection across internal links.
+    if (keepParam) {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link === toggle || link === auto || link.origin !== location.origin) continue;
+        const next = new URL(link.href);
+        next.searchParams.set('lang', current);
+        link.href = next;
+      }
+    }
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  document.addEventListener('DOMContentLoaded', setLinks, {once:true});
+  window.addEventListener('hashchange', setLinks);
+  if (valid(request)) {
+    try { localStorage.setItem(key, request); } catch {}
+    keepParam = manual() !== request;
+    if (request !== current) {
+      location.replace(target(request, request));
+    } else if (!keepParam) clean();
+    return;
+  }
+  const reset = request === 'auto';
+  if (reset) {
+    try { localStorage.removeItem(key); } catch {}
+    try { sessionStorage.removeItem(cacheKey); } catch {}
+    clean();
+  }
+  // A directly shared Chinese URL stays Chinese. Unsuffixed pages are automatic.
+  if (current === 'zh' && !reset) return;
+  const preference = manual();
+  if (!reset && valid(preference)) {
+    if (current !== preference) location.replace(target(preference));
+    return;
+  }
+  function apply(language) {
+    if (!interacted && language !== current && !valid(manual())) {
+      location.replace(target(language));
+    }
+  }
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    if (cached && valid(cached.language) && cached.until > Date.now()) {
+      apply(cached.language);
+      return;
+    }
+  } catch {}
+  // Send neither page URL nor credentials. Only the resulting language is cached.
+  async function detect() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let language, ttl;
+    try {
+      const result = await fetch('https://get.geojs.io/v1/ip/country', {
+        signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', cache:'no-store'
+      });
+      if (!result.ok) throw Error();
+      const region = (await result.text()).trim().toUpperCase();
+      if (!/^[A-Z]{2}$/.test(region) || ['XX','ZZ'].includes(region)) throw Error();
+      language = ['CN','HK','MO','TW'].includes(region) ? 'zh' : 'en';
+      ttl = 30 * 60 * 1000;
+    } catch {
+      language = /^zh(?:-|$)/i.test(navigator.language) ? 'zh' : 'en';
+      ttl = 60 * 1000;
+    } finally {
+      clearTimeout(timer);
+    }
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({language, until:Date.now()+ttl}));
+    } catch {}
+    apply(language);
+  }
+  detect();
+})();
+</script>
+<script defer src="metrics.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="308" height="64" src="phaseaxis-header.svg" alt="PhaseAxis"></a>
+<nav aria-label="Main">
+<a class="home" href="index.html">Home</a><a href="index.html#focus">In focus</a>
+<a href="index.html#stories" class="">Archive</a>
+<a href="index.html#about">About</a>
+<a class="language" href="mitochondrial-electron-transport-chain-zh.html?lang=zh" hreflang="zh-Hans" aria-label="Switch to Chinese"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>ZH</a>
+</nav></div></header>
+<main id="main"><article>
+<div class="feature wrap"><div class="intro">
+<div class="category">Cell biology</div><h1>The Four Complexes of the Mitochondrial Electron Transport Chain</h1>
+<p>Rotenone blocks complex I. Oxygen consumption falls, then rebounds when succinate arrives. Follow two routes into the same pool of coenzyme Q and see why they move different numbers of protons.</p>
+<a class="byline" rel="author" href="index.html#author"><img src="shu.svg?v=2" alt="" width="38" height="38"><span>By shukaiCAO</span></a>
+</div>
+<section id="watch" aria-label="Watch the film">
+<div class="film-tools"><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg>Film 87 · 5:55</strong></div>
+<div class="screen">
+<video controls data-film="shu87" playsinline preload="none" poster="media/shu87/cover-16x9.en.webp" aria-label="The Four Complexes of the Mitochondrial Electron Transport Chain" aria-describedby="film-info">
+<source src="https://media.phaseaxis.org/media/shu87/b08877f9f82120abea86263f452b38033f318f72267cf92ffb9cb1ede509e9d6/16x9.mp4" type="video/mp4">
+<track kind="subtitles" label="English" srclang="en" src="media/shu87/en.vtt?v=b48ab32869918906">
+<track kind="subtitles" label="Simplified Chinese" srclang="zh-Hans" src="media/shu87/zh-Hans.vtt?v=b48ab32869918906">
+<track kind="subtitles" label="Chinese + English" srclang="mul" src="media/shu87/zh-en.vtt?v=b48ab32869918906">
+</video>
+<button type="button" class="start-film" hidden aria-label="Play video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.8a1 1 0 0 1 1.55-.83l12 7.2a.97.97 0 0 1 0 1.66l-12 7.2A1 1 0 0 1 6 19.2Z"/></svg></button>
+</div>
+<div class="captions" hidden dir="auto"></div>
+<div class="film-info" id="film-info">
+<span>English narration</span>
+<div class="caption-tools" hidden>
+<label>Subtitles<select class="language-pick">
+<option value="off">Off</option>
+<option value="en">English</option>
+<option value="zh-Hans">Chinese</option>
+<option value="mul">Bilingual</option>
+</select></label>
+<label>Size<select class="size-pick">
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select></label>
+</div></div>
+<details class="chapters" hidden><summary>Chapters</summary><div><button type="button" data-time="0"><time datetime="PT0S">0:00</time>Oxygen uptake rebounds</button><button type="button" data-time="26"><time datetime="PT26S">0:26</time>Complex I and proton pumping</button><button type="button" data-time="84"><time datetime="PT84S">1:24</time>Complex II and succinate</button><button type="button" data-time="114"><time datetime="PT114S">1:54</time>Complex III and the Q cycle</button><button type="button" data-time="193"><time datetime="PT193S">3:13</time>Complex IV and oxygen reduction</button><button type="button" data-time="250"><time datetime="PT250S">4:10</time>Testing both routes and counting protons</button><button type="button" data-time="339"><time datetime="PT339S">5:39</time>Sources</button></div></details>
+<noscript><a href="https://media.phaseaxis.org/media/shu87/b08877f9f82120abea86263f452b38033f318f72267cf92ffb9cb1ede509e9d6/16x9.mp4">16:9</a></noscript>
+</section>
+<script src="film.js?v=12" defer></script></div><div class="reading">
+<div class="contents" role="navigation" aria-label="In this article">
+<strong>In this article</strong><div class="outline"><a href="#part-1"><span>01</span>How does respiration resume?</a><a href="#part-2"><span>02</span>From NADH to the membrane arm</a><a href="#part-3"><span>03</span>Why succinate bypasses I</a><a href="#part-4"><span>04</span>Two electrons in, one at a time out</a><a href="#part-5"><span>05</span>Four deliveries for one oxygen molecule</a><a href="#part-6"><span>06</span>Where the routes converge</a><a href="#references">References</a></div>
+</div>
+<div class="prose"><section class="section" id="part-1"><div class="text"><h2>How does respiration resume?</h2><p>In isolated mouse liver mitochondria, rotenone suppresses respiration driven by pyruvate and malate. Adding succinate restores oxygen consumption even while rotenone remains. The four complexes can work through mobile carriers. Their order on screen is a functional map. Several of them also occur in supercomplexes.</p></div>
+<figure><img src="media/shu87/entry.webp" loading="lazy" width="1440" height="810" alt="Two entrances">
+<figcaption>The matrix is above the membrane. The complexes have been spaced apart for clarity.</figcaption></figure></section><section class="section" id="part-2"><div class="text"><h2>From NADH to the membrane arm</h2><p>At complex I, NADH transfers a hydride to FMN. Electrons travel individually along seven iron–sulfur centers to the head of Q. Q reduction uses two protons. NADH oxidation releases one proton equivalent, leaving one net chemical proton consumed. Four additional protons cross the membrane. Water networks and shifts in proton affinity offer a coupling model. The sequence remains unsettled.</p></div>
+<figure><img src="media/shu87/relay.webp" loading="lazy" width="1440" height="810" alt="Seven iron–sulfur centers">
+<figcaption>Diamonds mark centers in the main chain. Yellow minus signs follow electron transfers.</figcaption></figure></section><section class="section" id="part-3"><div class="text"><h2>Why succinate bypasses I</h2><p>Succinate dehydrogenase oxidizes succinate to fumarate. Enzyme-bound FAD accepts reducing equivalents. Three iron–sulfur clusters link it to the Q site. The nearby b heme is shown separately. Complex II supplies QH₂ without pumping protons across the membrane.</p></div>
+<figure><img src="media/shu87/succinate.webp" loading="lazy" width="1440" height="810" alt="A bound flavin">
+<figcaption>Only the two hydrogens removed from succinate are highlighted. The carboxyl groups remain attached.</figcaption></figure></section><section class="section" id="part-4"><div class="text"><h2>Two electrons in, one at a time out</h2><p>Each QH₂ oxidized at the outer site releases two protons. One electron passes through the mobile Rieske head and heme c₁ to cytochrome c. The second reaches the inner Q site through hemes bL and bH. Across two turnovers a semiquinone intermediate becomes QH₂ with two matrix protons. Two QH₂ molecules are oxidized and one is regenerated. The net result is four protons released and two one-electron deliveries.</p></div>
+<figure><img src="media/shu87/cycle.webp" loading="lazy" width="1440" height="810" alt="A returning electron">
+<figcaption>Watch the upper Q site. The semiquinone remains there between turnovers at the lower site.</figcaption></figure></section><section class="section" id="part-5"><div class="text"><h2>Four deliveries for one oxygen molecule</h2><p>Cytochrome c docks on the intermembrane side. Electrons enter through CuA and heme a. Oxygen binds at reduced heme a₃ near CuB. The metals and a nearby tyrosine contribute to oxygen–oxygen bond cleavage. Over the entire catalytic cycle, four electrons and four matrix protons reduce O₂ to two waters. Four other protons are pumped. The animation separates these totals to make the accounting visible.</p></div>
+<figure><img src="media/shu87/oxygen.webp" loading="lazy" width="1440" height="810" alt="Oxygen at complex IV">
+<figcaption>Bond cleavage is schematic. The nearby tyrosine participates in the chemistry of the iron–copper center.</figcaption></figure></section><section class="section" id="part-6"><div class="text"><h2>Where the routes converge</h2><p>Rogers and colleagues used FCCP throughout. With 5 µg mitochondrial protein per well, Figure 7A reports means of 546, 15 and 1,238 pmol O₂ per minute per well at baseline, after rotenone and after succinate. In Figure 6D, prior malonate weakened recovery. With antimycin A present from the outset in Figure 6B, both inputs were ineffective. Ascorbate and TMPD supplied electrons downstream. Chemical oxygen consumption may contribute to this last signal. Coupled stoichiometry comes from separate evidence. Each electron pair contributes ten proton equivalents via I or six via II. Film 03 follows protons back through ATP synthase.</p></div>
+<figure><img src="media/shu87/wells.webp" loading="lazy" width="1440" height="810" alt="Two inhibitor comparisons">
+<figcaption>Symbols show qualitative responses. The malonate and antimycin A comparisons come from separate panels of Figure 6.</figcaption></figure></section><aside id="references"><h2>Sources and further reading</h2><ul><li><a href="https://doi.org/10.1371/journal.pone.0021746">Rogers et al. · Figs. 6B, 6D and 7A</a></li><li><a href="https://doi.org/10.1038/s41586-024-07488-9">Zheng et al. · Respiratory supercomplexes</a></li><li><a href="https://doi.org/10.1038/s41594-022-00722-w">Gu et al. · Coupling in complex I</a></li><li><a href="https://doi.org/10.1074/jbc.M116.771899">Jones et al. · Proton stoichiometry</a></li><li><a href="https://doi.org/10.1073/pnas.2216713120">Du et al. · Human complex II</a></li><li><a href="https://doi.org/10.1016/j.bbabio.2020.148352">Q cycle</a></li><li><a href="https://doi.org/10.15252/embj.201695021">Shimada et al. · Cytochrome c docking</a></li><li><a href="https://doi.org/10.1038/nature03921">Faxén et al. · Oxygen reduction and pumping</a></li><li><a href="https://www.rcsb.org/structure/7QSK">PDB · 7QSK</a></li><li><a href="https://www.rcsb.org/structure/1ZOY">PDB · 1ZOY</a></li><li><a href="https://www.rcsb.org/structure/1PPJ">PDB · 1PPJ</a></li><li><a href="https://www.rcsb.org/structure/1BE3">PDB · 1BE3</a></li><li><a href="https://www.rcsb.org/structure/1NTZ">PDB · 1NTZ</a></li><li><a href="https://www.rcsb.org/structure/1KYO">PDB · 1KYO</a></li><li><a href="https://www.rcsb.org/structure/5IY5">PDB · 5IY5</a></li><li><a href="https://phaseaxis.org/atp-synthase-zh.html#watch">Film 03 · ATP synthase · 00:17</a></li></ul></aside></div></div>
+<a class="read next-story wrap" href="sodium-potassium-pump.html"><span>Up next</span>
+<strong>How the Sodium–Potassium Pump Works</strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer class="wrap"><span>© 2026 PhaseAxis</span>
+<details class="locale-info">
+<summary>Language &amp; privacy</summary>
+<div><p>Automatic language selection uses your IP region. Your browser contacts <a href="https://www.geojs.io/privacy/" rel="noreferrer">GeoJS</a>, which sees your IP address and returns a region code. If unavailable, we use your browser language. Your manual choice is saved in this browser.</p>
+<p>Cloudflare Web Analytics measures visits. For each playback we store a random play ID, date, episode, page language, watch time and fraction watched. The ID is not reused across plays.</p>
+<a class="auto-language" href="mitochondrial-electron-transport-chain.html?lang=auto">Use automatic language selection</a></div>
+</details>
+<a href="#top">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+</body></html>
