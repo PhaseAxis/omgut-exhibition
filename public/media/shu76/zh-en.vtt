@@ -1,0 +1,196 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:02.545
+把金圆盘电极的半径减半。
+Halve the radius of a gold disk.
+
+2
+00:00:02.560 --> 00:00:05.155
+盘面面积就只剩四分之一。
+Only a quarter of its face remains.
+
+3
+00:00:05.170 --> 00:00:09.015
+如果每单位面积承载相同的交流电流，
+If every patch carries the same alternating current per unit area,
+
+4
+00:00:09.030 --> 00:00:12.205
+同样的电压就只能驱动四分之一的电流。
+the same voltage now drives a quarter of the current.
+
+5
+00:00:12.220 --> 00:00:15.525
+这意味着阻抗增至四倍。
+That means four times the impedance.
+
+6
+00:00:15.540 --> 00:00:19.220
+那为什么微小的铂电极会偏离这个规律？
+So why does tiny platinum break this pattern?
+
+7
+00:00:20.120 --> 00:00:24.105
+Fan 等人在缓冲盐水中测试圆盘电极。
+Fan and colleagues tested disks in buffered saline.
+
+8
+00:00:24.120 --> 00:00:28.815
+半径从 3 到 125 微米。
+Radii ranged from three to 125 micrometers.
+
+9
+00:00:28.830 --> 00:00:32.415
+他们改变工作电极相对参比电极的电压。
+They varied the voltage against a reference electrode.
+
+10
+00:00:32.430 --> 00:00:36.215
+电流在圆盘和铂丝对电极间通过。
+Current flowed between the disk and a platinum wire.
+
+11
+00:00:36.230 --> 00:00:41.700
+在 1 千赫下，他们校正了布线带来的寄生分流。
+At 1 kHz, they corrected for current leaking through the wiring.
+
+12
+00:00:42.270 --> 00:00:45.665
+比较半径为 5 和 3 微米的电极。
+Compare radii of five and three micrometers.
+
+13
+00:00:45.680 --> 00:00:50.775
+按金电极的拟合趋势，阻抗增至约 2.6 倍。
+For gold, the fitted trend predicts about 2.6 times the impedance.
+
+14
+00:00:50.790 --> 00:00:55.985
+凸起式铂电极的小尺寸数据给出约 1.5 倍。
+For raised platinum, the small disks suggest just 1.5 times.
+
+15
+00:00:56.000 --> 00:00:59.665
+即使埋住金属侧壁，阻抗增幅仍偏小。
+Even with the metal sides buried, the rise stayed shallow.
+
+16
+00:00:59.680 --> 00:01:03.780
+侧壁多出的金属面积至多只能解释部分差异。
+Extra metal on the sides could only explain part of the difference.
+
+17
+00:01:04.680 --> 00:01:07.605
+跟着金表面走完一个周期。
+Follow one cycle at the gold surface.
+
+18
+00:01:07.620 --> 00:01:12.365
+电子积聚时，更多正离子聚到金属附近。
+As electrons accumulate, more positive ions crowd near the metal.
+
+19
+00:01:12.380 --> 00:01:16.245
+电子移走时，附近负离子的占比上升。
+As electrons leave, the balance shifts toward negative ions.
+
+20
+00:01:16.260 --> 00:01:19.805
+界面两侧积聚相反的电荷。
+Charge builds up on opposite sides of the interface.
+
+21
+00:01:19.820 --> 00:01:24.090
+在这里，金电极的响应主要来自双电层。
+On gold, this double layer accounts for much of the response.
+
+22
+00:01:24.660 --> 00:01:27.035
+铂还提供了另一条途径。
+Platinum offers another route.
+
+23
+00:01:27.050 --> 00:01:31.485
+在另一次电压扫描中，铂出现了还原峰，
+In a separate voltage sweep, platinum showed a reduction peak
+
+24
+00:01:31.500 --> 00:01:35.955
+就在测试电位附近。金在这里没有明显峰。
+near the test voltage. Gold showed no clear peak there.
+
+25
+00:01:35.970 --> 00:01:39.695
+表面反应能把电子交给反应物。
+A surface reaction can transfer electrons to a reactant.
+
+26
+00:01:39.710 --> 00:01:43.955
+由此可能产生类似电容的响应，称为赝电容。
+That can add a capacitor-like response called pseudocapacitance.
+
+27
+00:01:43.970 --> 00:01:47.960
+氧和铂氧化物都有可能参与。
+Oxygen and platinum oxide are both candidates.
+
+28
+00:01:48.860 --> 00:01:52.575
+如果反应需要等待反应物补充呢？
+What if the reaction has to wait for a fresh supply?
+
+29
+00:01:52.590 --> 00:01:56.965
+大圆盘中央的反应物主要从上方补充。
+Above the middle of a wide disk, most supply comes from overhead.
+
+30
+00:01:56.980 --> 00:02:00.975
+在边缘，反应物还能从侧面扩散过来。
+At the rim, reactants can also diffuse in from the side.
+
+31
+00:02:00.990 --> 00:02:05.785
+圆盘很小时，更大比例的表面能受益。
+On a tiny disk, that advantage reaches much more of the surface.
+
+32
+00:02:05.800 --> 00:02:10.350
+因此，圆盘缩小时，电流可能比面积降得慢。
+So current can fall more slowly than area as the disk shrinks.
+
+33
+00:02:10.920 --> 00:02:13.655
+周期越长，扩散的时间越充足。
+Slower cycles give diffusion more time.
+
+34
+00:02:13.670 --> 00:02:19.115
+在 1 赫下，连半径 10 微米的铂盘也偏离了趋势。
+At 1 Hz, even the 10 micrometer platinum disks departed from trend.
+
+35
+00:02:19.130 --> 00:02:22.475
+到 10 千赫，小尺寸端的转折已不明显。
+At 10 kHz, the bend nearly disappeared.
+
+36
+00:02:22.490 --> 00:02:25.195
+金在这两个频率下都没有类似转折。
+Gold lacked that bend at either frequency.
+
+37
+00:02:25.210 --> 00:02:30.365
+大电极在高频下，盐水电阻也可能贡献显著。
+For large disks at high frequency, the saline itself adds appreciable resistance.
+
+38
+00:02:30.380 --> 00:02:33.645
+小铂盘的结果支持扩散参与其中。
+The small platinum disks support a role for diffusion.
+
+39
+00:02:33.660 --> 00:02:37.240
+哪种反应贡献最大，仍有待确认。
+Which reaction contributes most remains open.
