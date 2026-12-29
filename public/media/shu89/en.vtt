@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:03.455
+These two pixels look equally bright.
+
+2
+00:00:03.470 --> 00:00:07.705
+In the same exposure, each collected a thousand photons.
+
+3
+00:00:07.720 --> 00:00:10.965
+Now sort those photons by when they arrived.
+
+4
+00:00:10.980 --> 00:00:14.940
+Why do so many more arrive late on the right?
+
+5
+00:00:15.840 --> 00:00:18.545
+Follow one molecule of fluorescein.
+
+6
+00:00:18.560 --> 00:00:21.685
+A short pulse of blue light delivers a photon.
+
+7
+00:00:21.700 --> 00:00:25.755
+The molecule absorbs it and sheds a little energy as heat.
+
+8
+00:00:25.770 --> 00:00:29.915
+It can stay excited for a while before emitting green light.
+
+9
+00:00:29.930 --> 00:00:33.665
+On another try, all the energy can go into vibrations.
+
+10
+00:00:33.680 --> 00:00:36.665
+This time the detector stays silent.
+
+11
+00:00:36.680 --> 00:00:40.640
+Both routes help set the average time spent excited.
+
+12
+00:00:41.210 --> 00:00:43.465
+Keep the beam on one pixel.
+
+13
+00:00:43.480 --> 00:00:46.225
+Each pulse gives us a fresh starting time.
+
+14
+00:00:46.240 --> 00:00:48.545
+When a photon reaches the detector,
+
+15
+00:00:48.560 --> 00:00:51.645
+we add one count to the bin for that delay.
+
+16
+00:00:51.660 --> 00:00:54.205
+Most pulses give us no count at all.
+
+17
+00:00:54.220 --> 00:00:58.125
+Skip those empty cycles and watch the distribution grow.
+
+18
+00:00:58.140 --> 00:01:00.655
+One photon gives us one delay.
+
+19
+00:01:00.670 --> 00:01:04.140
+The whole distribution tells us about lifetime.
+
+20
+00:01:05.040 --> 00:01:09.445
+Even a very short flash gets spread out by the instrument.
+
+21
+00:01:09.460 --> 00:01:12.975
+We measure that spread and include it in the fit.
+
+22
+00:01:12.990 --> 00:01:15.405
+For a single exponential decay,
+
+23
+00:01:15.420 --> 00:01:20.305
+after one lifetime about thirty-seven percent remain excited.
+
+24
+00:01:20.320 --> 00:01:23.055
+Give both distributions the same area.
+
+25
+00:01:23.070 --> 00:01:27.145
+The one with the longer tail has the longer lifetime.
+
+26
+00:01:27.160 --> 00:01:29.875
+Color each pixel by its fitted lifetime,
+
+27
+00:01:29.890 --> 00:01:32.980
+and a pattern comes out of a uniform field.
+
+28
+00:01:33.550 --> 00:01:36.545
+Can real samples hide a difference like that?
+
+29
+00:01:36.560 --> 00:01:40.205
+One team used four solutions of a fluorescent base.
+
+30
+00:01:40.220 --> 00:01:43.675
+They varied the amount of a quencher called acrylamide,
+
+31
+00:01:43.690 --> 00:01:47.625
+then adjusted the amount of the base to match the brightness.
+
+32
+00:01:47.640 --> 00:01:49.895
+They measured time another way.
+
+33
+00:01:49.910 --> 00:01:53.715
+They tracked one rhythm in the light, at eighty megahertz.
+
+34
+00:01:53.730 --> 00:01:57.930
+If only brightness changed, the timing would stay the same.
+
+35
+00:01:58.830 --> 00:02:01.835
+Watch the peaks of the fluorescence waves.
+
+36
+00:02:01.850 --> 00:02:05.925
+The camera recorded images at different detector phases.
+
+37
+00:02:05.940 --> 00:02:08.705
+Using the first solution as a reference,
+
+38
+00:02:08.720 --> 00:02:11.905
+the team found a smaller lag with more quencher.
+
+39
+00:02:11.920 --> 00:02:14.885
+The phase lifetime fell from four point three five
+
+40
+00:02:14.900 --> 00:02:17.845
+to zero point eight five nanoseconds.
+
+41
+00:02:17.860 --> 00:02:21.015
+Several decay rates can contribute to that number.
+
+42
+00:02:21.030 --> 00:02:25.160
+Matching the photon totals still leaves the timing visible.
