@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:04.135
+一小段双链 DNA 上连着两枚染料。
+Two dyes sit on a short piece of DNA.
+
+2
+00:00:04.150 --> 00:00:06.215
+我们激发第一枚染料。
+We excite the first one.
+
+3
+00:00:06.230 --> 00:00:09.045
+发出红光的却可能是它的邻居。
+Yet the red flash can come from its neighbor.
+
+4
+00:00:09.060 --> 00:00:12.505
+把第二个标记再放远几纳米，
+Move the second label a few nanometers farther away,
+
+5
+00:00:12.520 --> 00:00:15.975
+红光出现的机会就小得多。
+and that red flash becomes much less likely.
+
+6
+00:00:15.990 --> 00:00:18.170
+两者之间传递了什么？
+What crossed the gap?
+
+7
+00:00:19.070 --> 00:00:21.585
+跟着左侧供体的能量看。
+Follow the energy of the donor on the left.
+
+8
+00:00:21.600 --> 00:00:26.015
+吸光后，它可以自己发出一枚光子。
+After absorbing light, it can emit a photon of its own.
+
+9
+00:00:26.030 --> 00:00:28.375
+再看另一次激发。
+Now watch a different excitation.
+
+10
+00:00:28.390 --> 00:00:32.335
+供体失去能量的同时，受体得到能量。
+The donor can lose energy just as the acceptor gains it.
+
+11
+00:00:32.350 --> 00:00:36.265
+电相互作用把两次跃迁耦合起来。
+Their electrical interaction couples the two transitions.
+
+12
+00:00:36.280 --> 00:00:38.895
+两者之间没有光子飞过。
+No photon flies between them.
+
+13
+00:00:38.910 --> 00:00:42.595
+接着，激发态受体可以发出红光。
+The excited acceptor can then emit a red photon.
+
+14
+00:00:42.610 --> 00:00:46.560
+这就是共振能量转移，简称 FRET。
+This is resonance energy transfer, or FRET.
+
+15
+00:00:47.130 --> 00:00:51.205
+转移要和供体其他退激途径竞争。
+Transfer competes with all the ways the donor can relax.
+
+16
+00:00:51.220 --> 00:00:55.445
+观察脉冲过后还有多少供体处于激发态。
+Watch how many donors remain excited after a pulse.
+
+17
+00:00:55.460 --> 00:00:59.125
+受体在附近时，激发态供体减少得更快。
+With an acceptor nearby, that number falls faster.
+
+18
+00:00:59.140 --> 00:01:01.755
+假设只增加了转移这一条路径，
+Suppose transfer is the only new route,
+
+19
+00:01:01.770 --> 00:01:04.835
+而且两组都按单指数衰减。
+and each population follows a single exponential.
+
+20
+00:01:04.850 --> 00:01:07.335
+如果供体寿命缩短了一半，
+If the donor lifetime falls by half,
+
+21
+00:01:07.350 --> 00:01:10.010
+就有一半的激发通过转移释放。
+half the excitations go into transfer.
+
+22
+00:01:10.910 --> 00:01:13.915
+这个距离叫福斯特半径。
+That separation is called the Förster radius.
+
+23
+00:01:13.930 --> 00:01:17.065
+保持染料种类和取向等条件不变。
+Hold the dyes and their orientations otherwise fixed.
+
+24
+00:01:17.080 --> 00:01:19.845
+距离翻倍，转移速率
+Doubling the separation cuts the transfer rate
+
+25
+00:01:19.860 --> 00:01:22.595
+就降到原来的六十四分之一。
+to one sixty-fourth of its previous value.
+
+26
+00:01:22.610 --> 00:01:24.755
+转移效率从二分之一
+The efficiency falls from one half
+
+27
+00:01:24.770 --> 00:01:27.035
+降到仅仅六十五分之一。
+to just one in sixty-five.
+
+28
+00:01:27.050 --> 00:01:30.530
+在效率接近一半时，这把尺子尤其好用。
+The ruler is most useful near that halfway point.
+
+29
+00:01:31.100 --> 00:01:34.315
+怎样检验这种距离依赖关系？
+How could we test that dependence on distance?
+
+30
+00:01:34.330 --> 00:01:38.355
+研究者制备了几组等长的双链 DNA。
+Researchers made separate DNA molecules of the same length.
+
+31
+00:01:38.370 --> 00:01:40.285
+供体固定在一端，
+They kept the donor at one end
+
+32
+00:01:40.300 --> 00:01:42.915
+受体分别接在不同的位点。
+and attached the acceptor at different sites.
+
+33
+00:01:42.930 --> 00:01:45.885
+分子扩散经过激光焦点时，
+As each molecule drifted through a laser focus,
+
+34
+00:01:45.900 --> 00:01:49.415
+两个探测器分别记录不同波段的光子。
+two detectors counted photons in different color bands.
+
+35
+00:01:49.430 --> 00:01:53.370
+受体通道占比越大，就提示转移越多。
+A larger acceptor share would suggest more transfer.
+
+36
+00:01:54.270 --> 00:01:56.945
+看每份样品的主要转移峰。
+Look at the main transfer peak for each sample.
+
+37
+00:01:56.960 --> 00:02:00.305
+第七位的峰中心接近零点九五。
+At site seven, it was near zero point nine five.
+
+38
+00:02:00.320 --> 00:02:02.795
+第十二位是零点七五。
+At twelve, it was zero point seven five.
+
+39
+00:02:02.810 --> 00:02:05.655
+第十九位只有零点三八。
+At nineteen, just zero point three eight.
+
+40
+00:02:05.670 --> 00:02:09.385
+受体受损也能产生另一个接近零的峰。
+A separate peak near zero can come from damaged acceptors.
+
+41
+00:02:09.400 --> 00:02:13.515
+染料还通过柔性连接臂挂在螺旋上。
+And the dyes hang from flexible links on a twisting helix.
+
+42
+00:02:13.530 --> 00:02:15.585
+它们的朝向同样重要。
+Their angles matter, too.
+
+43
+00:02:15.600 --> 00:02:17.875
+要把这个信号换算成距离，
+To turn that signal into a distance,
+
+44
+00:02:17.890 --> 00:02:21.040
+还得了解染料的位置和运动。
+we need to know how the dyes sit and move.
