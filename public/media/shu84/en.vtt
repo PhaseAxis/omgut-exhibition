@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:05.015
+Some AMPA receptors pass a large inward current.
+
+2
+00:00:05.030 --> 00:00:09.195
+Reverse the voltage. Much less current flows out.
+
+3
+00:00:09.210 --> 00:00:12.655
+This asymmetry is called inward rectification.
+
+4
+00:00:12.670 --> 00:00:16.360
+Could something inside the cell be blocking the way?
+
+5
+00:00:17.260 --> 00:00:21.685
+In rat hippocampal neurons, two researchers compared both directions.
+
+6
+00:00:21.700 --> 00:00:25.975
+They applied AMPA, then pulled a patch from the same cell.
+
+7
+00:00:25.990 --> 00:00:28.445
+The outer surface still faced the bath.
+
+8
+00:00:28.460 --> 00:00:31.725
+The inner surface now faced the solution in the pipette.
+
+9
+00:00:31.740 --> 00:00:35.735
+In these neurons, the patch lost its strong inward preference.
+
+10
+00:00:35.750 --> 00:00:38.770
+A soluble blocker could have washed away.
+
+11
+00:00:39.340 --> 00:00:44.285
+They repeated the experiment with spermine in the pipette from the start.
+
+12
+00:00:44.300 --> 00:00:47.805
+This time, the patch kept its inward preference.
+
+13
+00:00:47.820 --> 00:00:52.175
+Spermine is a flexible molecule with several positive charges.
+
+14
+00:00:52.190 --> 00:00:56.240
+Could it block the pore even when the gate is open?
+
+15
+00:00:57.140 --> 00:01:03.215
+Bowie and Mayer tested receptors built from four GluA1 subunits.
+
+16
+00:01:03.230 --> 00:01:07.085
+They applied glutamate and suppressed desensitization.
+
+17
+00:01:07.100 --> 00:01:11.825
+As they swept the voltage, control patches passed current both ways.
+
+18
+00:01:11.840 --> 00:01:15.665
+With spermine inside, outward current was much smaller.
+
+19
+00:01:15.680 --> 00:01:19.945
+Compare conductance at minus fifty and plus fifty millivolts.
+
+20
+00:01:19.960 --> 00:01:23.215
+Relative to conductance at minus one hundred millivolts,
+
+21
+00:01:23.230 --> 00:01:26.650
+it fell from forty-four percent to three percent.
+
+22
+00:01:27.220 --> 00:01:30.225
+Here is a model of the open pore.
+
+23
+00:01:30.240 --> 00:01:34.775
+With the inside positive, spermine can enter from below.
+
+24
+00:01:34.790 --> 00:01:39.975
+Its charged chain lodges in the narrow filter, obstructing other ions.
+
+25
+00:01:39.990 --> 00:01:43.905
+Make the inside negative, and spermine can slip back into the cell.
+
+26
+00:01:43.920 --> 00:01:46.420
+Inward current can resume.
+
+27
+00:01:47.320 --> 00:01:50.845
+One structural clue comes from a related molecule, spermidine.
+
+28
+00:01:50.860 --> 00:01:55.105
+Researchers found it in the filter of a closed AMPA receptor.
+
+29
+00:01:55.120 --> 00:01:58.165
+This version has glutamine at a key site in the pore.
+
+30
+00:01:58.180 --> 00:02:03.625
+Most GluA2 subunits carry arginine there after RNA editing.
+
+31
+00:02:03.640 --> 00:02:05.935
+That usually weakens polyamine block.
+
+32
+00:02:05.950 --> 00:02:11.170
+Even a sensitive pore can conduct both ways when the blocker leaves.
