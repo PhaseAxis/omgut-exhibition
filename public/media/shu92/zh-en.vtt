@@ -1,0 +1,191 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:04.495
+神经末梢里，一个小泡正发着绿光。
+A tiny bubble inside a nerve ending is glowing green.
+
+2
+00:00:04.510 --> 00:00:08.865
+膜已经封闭，它为什么还亮着？
+It has already closed. Why is it still bright?
+
+3
+00:00:08.880 --> 00:00:13.475
+绿光来自接在囊泡蛋白上的探针。
+The green light comes from a sensor attached to a vesicle protein.
+
+4
+00:00:13.490 --> 00:00:16.485
+探针朝向囊泡腔内的液体。
+It faces the fluid inside the vesicle.
+
+5
+00:00:16.500 --> 00:00:20.470
+静息时，腔内呈酸性，探针很暗。
+At rest, that fluid is acidic, and the sensor is dim.
+
+6
+00:00:21.370 --> 00:00:25.765
+囊泡融合后，泡腔与外界连通。
+When the vesicle fuses, its inside opens to the outside.
+
+7
+00:00:25.780 --> 00:00:29.635
+在蓝光照射下，较高的 pH 让探针变亮。
+The higher pH makes the sensor glow under blue light.
+
+8
+00:00:29.650 --> 00:00:33.405
+跟着探针看膜怎样重新内陷。
+Follow the sensor as the membrane folds back in.
+
+9
+00:00:33.420 --> 00:00:37.315
+即使开口已封闭，困在里面的液体
+Even after the opening seals, the trapped fluid can still be
+
+10
+00:00:37.330 --> 00:00:39.605
+也可能远没有静息时那么酸。
+much less acidic than it was at rest.
+
+11
+00:00:39.620 --> 00:00:43.780
+收回膜蛋白和恢复酸性分为两步。
+Retrieval and reacidification take separate steps.
+
+12
+00:00:44.350 --> 00:00:48.375
+要让泡腔重新变酸，囊泡会用到旋转泵。
+To bring the acidity back, the vesicle uses a rotary pump.
+
+13
+00:00:48.390 --> 00:00:50.975
+泵头位于细胞质中。
+Its head sits in the cytoplasm.
+
+14
+00:00:50.990 --> 00:00:55.785
+泵头把 ATP 水解为 ADP 和磷酸，
+As the head splits ATP into ADP and phosphate,
+
+15
+00:00:55.800 --> 00:00:58.845
+各催化位点依次改变构象。
+its catalytic sites change shape in turn.
+
+16
+00:00:58.860 --> 00:01:02.745
+这会带动中央转轴和膜里的环旋转。
+That turns a central shaft and a ring in the membrane.
+
+17
+00:01:02.760 --> 00:01:07.840
+旁边的固定部分有两条分开的质子通路。
+A neighboring part stays still, with two separate paths for protons.
+
+18
+00:01:08.740 --> 00:01:12.885
+看环上的一个位点怎样从细胞质侧接收质子。
+Watch one site on the ring pick up a proton from the cytoplasm.
+
+19
+00:01:12.900 --> 00:01:15.995
+位点上的负电荷被中和。
+That neutralizes the negative charge on the site.
+
+20
+00:01:16.010 --> 00:01:19.585
+环带着质子转到第二条通路，
+The ring carries the proton around to the second path,
+
+21
+00:01:19.600 --> 00:01:21.915
+质子从这里传进囊泡。
+where it can pass into the vesicle.
+
+22
+00:01:21.930 --> 00:01:25.425
+更多质子进入后，腔内 pH 降低。
+As more protons enter, the pH falls.
+
+23
+00:01:25.440 --> 00:01:29.050
+探针质子化，绿光随之变暗。
+Protonation makes the green sensor dim again.
+
+24
+00:01:29.620 --> 00:01:34.265
+怎样单独观察已经收进来的探针？
+How can we see just the sensors that are already inside?
+
+25
+00:01:34.280 --> 00:01:39.085
+阿特卢里和瑞安研究了培养的大鼠海马神经元。
+Atluri and Ryan studied rat hippocampal neurons in culture.
+
+26
+00:01:39.100 --> 00:01:41.895
+他们朝一个神经末梢局部喷酸。
+They puffed acid onto a nerve ending.
+
+27
+00:01:41.910 --> 00:01:45.975
+暴露在外的探针几乎立刻变暗。
+Exposed sensors went dark almost instantly.
+
+28
+00:01:45.990 --> 00:01:50.995
+洗去酸液后，他们刺激神经元十二秒，
+They washed the acid away, stimulated the neurons for twelve seconds,
+
+29
+00:01:51.010 --> 00:01:55.565
+随即再次喷酸。这次仍有一部分绿光。
+then puffed acid again. This time, a glow remained.
+
+30
+00:01:55.580 --> 00:02:00.630
+封闭的膜性结构把这些探针与外面的酸液隔开。
+Sealed compartments protected those sensors from the acid outside.
+
+31
+00:02:01.530 --> 00:02:05.185
+这部分受保护的绿光在数秒内逐渐减弱。
+The protected glow faded over several seconds.
+
+32
+00:02:05.200 --> 00:02:09.215
+这个例子里，高出基线的荧光
+In this example, the extra fluorescence fell to about a third
+
+33
+00:02:09.230 --> 00:02:12.195
+经过五秒，降到初始增量的约三分之一。
+of its starting value in five seconds.
+
+34
+00:02:12.210 --> 00:02:17.145
+如果这段衰减由泵驱动，阻断泵应该能保留绿光。
+If the pump drives that decline, blocking it should preserve the glow.
+
+35
+00:02:17.160 --> 00:02:21.645
+加入巴弗洛霉素后，表面信号仍迅速下降，
+With bafilomycin, the surface signal still dropped fast,
+
+36
+00:02:21.660 --> 00:02:24.005
+缓慢的下降却消失了。
+but the slow decline disappeared.
+
+37
+00:02:24.020 --> 00:02:26.395
+这段荧光变化反映了质子泵的作用。
+The light shows the pump at work.
+
+38
+00:02:26.410 --> 00:02:31.430
+恢复酸性的最后阶段可能比绿光显示的更久。
+The final stretch of acidification can take longer than the light suggests.
