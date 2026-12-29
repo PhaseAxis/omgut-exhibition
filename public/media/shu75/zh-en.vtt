@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.510 --> 00:00:05.105
+脑电极旁，两枚免疫细胞看起来几乎一样。
+Beside a brain electrode, two immune cells look almost alike.
+
+2
+00:00:05.120 --> 00:00:08.265
+其中一枚可能是常驻脑内的小胶质细胞。
+One could be a resident microglial cell.
+
+3
+00:00:08.280 --> 00:00:11.155
+另一枚可能是来自血液的巨噬细胞。
+The other could be a macrophage from the blood.
+
+4
+00:00:11.170 --> 00:00:15.655
+用 IBA1 染色，两者都能亮起来。
+Both can light up with the same stain, IBA1.
+
+5
+00:00:15.670 --> 00:00:18.580
+怎样分辨它们来自哪里？
+How can we tell where they came from?
+
+6
+00:00:19.480 --> 00:00:22.815
+关键在于提前标记其中一个来源。
+The trick is to mark one source in advance.
+
+7
+00:00:22.830 --> 00:00:27.205
+研究者给小鼠照射后，移植了供体骨髓。
+Researchers irradiated mice, then gave them donor bone marrow.
+
+8
+00:00:27.220 --> 00:00:31.825
+供体细胞带有名为 CFP 的荧光标记。
+The donor cells carried a fluorescent tag called CFP.
+
+9
+00:00:31.840 --> 00:00:35.875
+移植后，多数白细胞都带上了这个标记。
+After the transplant, most white blood cells carried the tag.
+
+10
+00:00:35.890 --> 00:00:40.090
+没有植入电极的嵌合鼠，皮层里几乎看不到标记。
+In mice without implants, the cortex showed almost none.
+
+11
+00:00:40.660 --> 00:00:43.475
+现在横着看硅探针留下的轨迹。
+Now look across the track of a silicon probe.
+
+12
+00:00:43.490 --> 00:00:46.115
+如果血液为这里带来了巨噬细胞，
+If blood cells contribute macrophages here,
+
+13
+00:00:46.130 --> 00:00:48.785
+供体标记就应该和染色信号重叠。
+the donor tag should overlap the stain.
+
+14
+00:00:48.800 --> 00:00:53.105
+研究者在固定切片上，按距离分带比较像素。
+In fixed sections, the team compared pixels, band by band.
+
+15
+00:00:53.120 --> 00:00:55.995
+每种颜色的信号都得超过各自的背景。
+Each color had to clear its own background.
+
+16
+00:00:56.010 --> 00:00:58.960
+金色标出两种信号都超过背景的像素。
+Gold marks the pixels that cleared both.
+
+17
+00:00:59.860 --> 00:01:03.695
+先看所有 CFP 阳性像素。
+Start with the pixels positive for CFP.
+
+18
+00:01:03.710 --> 00:01:07.165
+这片区域有多大比例也染上了 IBA1？
+How much of that area also showed IBA1?
+
+19
+00:01:07.180 --> 00:01:10.315
+四个时间点都超过了 60%。
+Over 60% at all four time points.
+
+20
+00:01:10.330 --> 00:01:13.335
+保留重叠部分，换一个分母。
+Now keep the overlap and change the denominator.
+
+21
+00:01:13.350 --> 00:01:16.605
+在 IBA1 阳性区域里，
+Of the area positive for IBA1,
+
+22
+00:01:16.620 --> 00:01:20.345
+植入两周时，约八成也有供体标记。
+roughly 80% showed the donor tag at two weeks.
+
+23
+00:01:20.360 --> 00:01:23.500
+十六周时，约为六成。
+At sixteen weeks, it was about 60%.
+
+24
+00:01:24.070 --> 00:01:27.085
+剩下那些没有供体标记的区域呢？
+What about the patches without a donor tag?
+
+25
+00:01:27.100 --> 00:01:30.605
+部分血细胞也测不到这个标记。
+Some blood cells lacked a detectable tag too.
+
+26
+00:01:30.620 --> 00:01:34.975
+照射本身也可能影响哪些细胞能进入脑内。
+And irradiation itself can influence which cells enter the brain.
+
+27
+00:01:34.990 --> 00:01:39.545
+重叠信号支持血液来源的细胞在这里占有相当比重。
+So the overlap supports a substantial blood contribution here.
+
+28
+00:01:39.560 --> 00:01:43.385
+小鼠皮层的这些切面无法还原迁移路径，
+These snapshots of the mouse cortex cannot trace a route,
+
+29
+00:01:43.400 --> 00:01:47.620
+也无法告诉我们脑膜里的比例。
+or tell us the proportions in the membranes covering the brain.
