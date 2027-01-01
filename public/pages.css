@@ -1,0 +1,52 @@
+/* StyleKit luxe-lookbook https://www.stylekit.top/zh/styles/luxe-lookbook
+   journal.css #141210 #F7F5F1 #9A7B4F #E8E3DB #6B6259 */
+header {border-bottom:1px solid var(--sand)}
+body {min-height:100dvh;display:flex;flex-direction:column}
+main {flex:1}
+nav [aria-current] {text-decoration:underline;text-underline-offset:9px;text-decoration-color:var(--bronze);text-decoration-thickness:2px}
+footer.wrap {margin-top:52px;border-top:1px solid var(--sand);color:var(--muted)}
+#projects,#focus,#stories,.latest {margin-top:38px;border:none;padding-top:0}
+.pick-title,.contact {display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.pick-title {margin-bottom:24px}
+.pick-title h2,.contact .support {margin:0}
+.paper {max-width:1060px;font-size:17px;line-height:1.85;text-wrap:pretty}
+.paper:lang(en) {line-height:1.68;font-size:18px}
+.mission {padding:46px 0 38px;border-bottom:1px solid var(--sand)}
+.mission h1 {font-size:clamp(36px,4vw,58px);margin:0 0 16px}
+.mission p {max-width:48em;margin-bottom:14px}
+.textlink {font-size:16px;text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:6px}
+.textlink:hover {text-decoration-color:var(--ink)}
+#author {padding:46px 0 10px;display:grid;grid-template-columns:34% 1fr;column-gap:8%;align-items:start}
+.portrait {border-radius:8%;aspect-ratio:1;object-fit:cover;grid-row:1/3;width:100%;max-width:354px;align-self:center;justify-self:center}
+.signature h2 {margin:0 0 6px;font-size:clamp(30px,2.8vw,42px)}
+.signature span,.life span {white-space:nowrap}
+.signature p {color:var(--muted);font-size:15px}
+.life {grid-column:2}
+.life p {margin-top:16px}
+.contact {margin-top:24px;justify-content:flex-start;gap:12px 32px;font-size:15px}
+@media(max-width:850px){
+ .bar {display:block;padding-top:14px}
+ .bar .brand {display:block;width:150px}
+ .bar nav {justify-content:space-between;margin-top:8px;font-size:14px;gap:4px}
+ .bar .language {position:absolute;right:0;top:8px}
+ .bar .language svg {display:block}
+ nav [aria-current] {text-underline-offset:6px}
+ .paper {font-size:16px}
+ .paper:lang(en) {font-size:17px}
+ .mission {padding:28px 0}
+ #author {grid-template-columns:24% 1fr;gap:6px 5%;padding-top:28px;align-items:center}
+ .portrait {grid-row:1}
+ .life {grid-column:1/-1}
+ .signature h2 {font-size:clamp(20px,5vw,30px)}
+ .signature p {font-size:13px}
+ #projects,#focus,#stories,.latest {margin-top:22px}
+ .picks {margin-top:36px}
+ footer.wrap {margin-top:32px}
+}
+@media(max-width:400px){
+ .bar nav {font-size:13px}
+ .signature p {font-size:12px}
+ .mission h1 {font-size:31px}
+}
+.signature h2 span {display:inline;font:inherit;letter-spacing:normal;margin:0}
+.contact a[href^="mailto:"] {font-size:16px;text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:6px}
