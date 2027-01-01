@@ -1,0 +1,9 @@
+#shengjian{margin-bottom:28px;scroll-margin-top:100px}
+#shengjian .project-name img{height:auto}
+#shengjian .project-details{min-width:0}
+#shengjian .project-info{line-height:1.65}
+#shengjian .trailer{background:var(--sand);display:grid;align-content:center;min-width:0}
+#shengjian video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--paper)}
+#shengjian .project-details p{line-height:1.65}
+#shengjian .project-links a{text-align:center}
+@media(max-width:800px){#shengjian{grid-template-columns:1fr}}
